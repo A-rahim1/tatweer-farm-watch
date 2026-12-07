@@ -50,3 +50,15 @@
 | 20 | 120 | sparse | sparse | no | stable | 0.515 | 0.529 |
 | 21 | 1389 | green | bare | yes | collapsed | 0.524 | 0.227 |
 | 22 | 1904 | sparse | sparse | no | watch | 0.454 | 0.316 |
+
+## Dating check (4 blocks)
+Loss year from the script compared with Google Earth Pro historical imagery. "By winter N" means the first winter (Dec to Feb) from which the block stays low. 2022 is skipped, so "2023" covers 2021 to 2023.
+
+| block | script | imagery | result |
+|---|---|---|---|
+| 1531 | by 2024, sudden | Mar 2024 large reduction, not yet bare; 2026 bare | consistent |
+| 770 | by 2023, sudden | sparse 2021, bare 2022, mostly bare 2026 | consistent (2022 clearing is inside the window) |
+| 543 | by 2024, sudden | only 2022 and 2026 images | consistent, date not testable |
+| 1129 | by 2023, gradual | 2022 lightly sparse, 2026 bare | consistent, date not testable |
+
+None of the 4 contradicted the script. This is a sanity check on 4 blocks, not an accuracy rate.
