@@ -40,7 +40,7 @@ h2{font-size:16px;margin:0 0 6px;line-height:1.3}
 .year{font-weight:650;min-width:46px;text-align:center}
 .legend{height:10px;border-radius:5px;margin:6px 0 2px}
 .legend-l{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}
 .stat{border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
 .stat b{display:block;font-size:20px}
 .stat small{color:var(--muted);font-size:12px}
@@ -77,35 +77,40 @@ const T = {
     title:"Liwa oasis: palm canopy change", lead:"Each square is about 4 hectares of farmland. Colour shows satellite-measured canopy greenness, winter by winter.",
     green:"Greenness by winter", change:"Change since 2020-21", winter:"Winter",
     less:"Less green", more:"More green", gain:"Gain", loss:"Canopy lost",
-    blocks:"farm blocks", collapsed:"Collapsed", watch:"Watch", stable:"No marked fall",
-    note1:"Satellite estimate of palm canopy, not a salinity reading. Flags have not yet been checked against ground truth.",
+    blocks:"farm blocks", collapsed:"Collapsed", other:"Not flagged",
+    note1:"Satellite estimate of palm canopy, not a salinity reading. It shows where canopy has fallen, not why.",
+    valTitle:"Blind check",
+    val:"We compared 22 blocks with historical imagery, labelled before seeing the flags. 6 of 9 collapsed flags showed visible loss, and 6 of 7 visible losses were flagged. The sample is small and not random. Moderate falls (an earlier \"watch\" level) did not hold up, so they are not flagged.",
     note2:"Winter 2022 reads low across the whole area, so it is not used as the baseline.",
     note3:"Contains modified Copernicus Sentinel data (2020-2026).",
     back:"Back to overview", block:"Farm block", base:"2020-21 average", recent:"2025-26 average",
     idx:"Canopy index", sand:"Bare sand (about 0.10)", chartTitle:"Winter canopy index",
     txt_collapsed:"The palm canopy in this block has fallen sharply since 2020-21.",
-    txt_watch:"The palm canopy in this block is falling.",
-    txt_stable:"No marked fall in canopy in this block.",
+    txt_moderate:"Canopy has fallen moderately here. In our blind check, moderate falls did not show up as visible loss, so this block is not flagged.",
+    txt_other:"Not flagged as collapsed.",
     next:"Possible causes include water stress, salt build-up, pests or clearing. The satellite cannot tell which. Next step: ask ADAFSA about soil and irrigation-water testing, and check irrigation and drainage on the plot.",
     nodata:"no data" },
   ar:{ sub:"الظفرة",
     title:"واحة ليوا: تغيّر الغطاء النخيلي", lead:"كل مربع يمثّل نحو 4 هكتارات من الأراضي الزراعية. اللون يوضّح خضرة الغطاء النباتي المقاسة بالأقمار الصناعية شتاءً بعد شتاء.",
     green:"الخضرة حسب الشتاء", change:"التغيّر منذ 2020-2021", winter:"شتاء",
     less:"أقل خضرة", more:"أكثر خضرة", gain:"زيادة", loss:"فقدان الغطاء",
-    blocks:"كتلة مزرعة", collapsed:"انهيار", watch:"مراقبة", stable:"بلا تراجع ملحوظ",
-    note1:"تقدير من صور الأقمار الصناعية للغطاء النخيلي، وليس قياساً للملوحة. لم تُقارَن العلامات بعد بالواقع الميداني.",
+    blocks:"كتلة مزرعة", collapsed:"انهيار", other:"غير مُعلَّمة",
+    note1:"تقدير من صور الأقمار الصناعية للغطاء النخيلي، وليس قياساً للملوحة. يوضّح أين تراجع الغطاء وليس السبب.",
+    valTitle:"فحص أعمى",
+    val:"قارنّا 22 كتلة بصور تاريخية، وصُنّفت قبل الاطلاع على العلامات. أظهرت 6 من 9 علامات «انهيار» فقداناً ظاهراً، وكانت 6 من 7 حالات فقدان ظاهر مُعلَّمة. العينة صغيرة وغير عشوائية. التراجع المتوسط (مستوى «مراقبة» السابق) لم يثبت، لذلك لا يُعلَّم.",
     note2:"قراءات شتاء 2022 منخفضة في كل المنطقة، لذلك لا تُستخدم كخط أساس.",
     note3:"يتضمن بيانات سنتينل من كوبرنيكوس بعد تعديلها (2020-2026).",
     back:"العودة إلى النظرة العامة", block:"كتلة مزرعة", base:"متوسط 2020-2021", recent:"متوسط 2025-2026",
     idx:"مؤشر الغطاء", sand:"رمال جرداء (نحو 0.10)", chartTitle:"مؤشر الغطاء شتاءً",
     txt_collapsed:"تراجع الغطاء النخيلي في هذه الكتلة بشكل حاد منذ 2020-2021.",
-    txt_watch:"الغطاء النخيلي في هذه الكتلة آخذ في التراجع.",
-    txt_stable:"لا يوجد تراجع ملحوظ في الغطاء في هذه الكتلة.",
+    txt_moderate:"تراجع الغطاء هنا بشكل متوسط. في فحصنا الأعمى لم يظهر التراجع المتوسط كفقدان ظاهر في الصور، لذلك لا تُعلَّم هذه الكتلة.",
+    txt_other:"غير مُعلَّمة كانهيار.",
     next:"من الأسباب المحتملة: الإجهاد المائي أو تراكم الملوحة أو الآفات أو إزالة الأشجار، ولا يستطيع القمر الصناعي التمييز بينها. الخطوة التالية: اسأل هيئة أبوظبي للزراعة والسلامة الغذائية (ADAFSA) عن فحص التربة ومياه الري، وتحقّق من الري والصرف في المزرعة.",
     nodata:"لا توجد بيانات" }
 };
 const YEARS=[2020,2021,2022,2023,2024,2025,2026];
-const FLAGCOL={collapsed:"#c0392b",watch:"#d98a0b",stable:"#2e7d4f"};
+const FLAGCOL={collapsed:"#c0392b",other:"#7a8a80"};
+function dflag(p){return p.flag==="collapsed"?"collapsed":"other"}
 let lang="en", mode="green", year=2026, data=null, layer=null, selId=null, chart=null;
 
 const map=L.map("map",{zoomControl:true});
@@ -139,8 +144,8 @@ function restyle(){ if(layer) layer.setStyle(styleFor); }
 function fmt(v){return v==null?"-":v.toFixed(2)}
 function renderOverview(){
   selId=null; restyle();
-  const t=T[lang]; const c={collapsed:0,watch:0,stable:0};
-  data.features.forEach(f=>c[f.properties.flag]++);
+  const t=T[lang]; const c={collapsed:0,other:0};
+  data.features.forEach(f=>c[dflag(f.properties)]++);
   const legendGrad= mode==="green"
     ? "linear-gradient(90deg,rgb(232,217,168),rgb(16,100,44))"
     : "linear-gradient(90deg,rgb(46,125,79),rgb(235,235,200),rgb(217,138,11),rgb(192,57,43))";
@@ -161,10 +166,10 @@ function renderOverview(){
     <div class="legend-l"><span>${ll[0]}</span><span>${ll[1]}</span></div>
     <div class="stats">
       <div class="stat"><b style="color:${FLAGCOL.collapsed}">${c.collapsed}</b><small>${t.collapsed}</small></div>
-      <div class="stat"><b style="color:${FLAGCOL.watch}">${c.watch}</b><small>${t.watch}</small></div>
-      <div class="stat"><b style="color:${FLAGCOL.stable}">${c.stable}</b><small>${t.stable}</small></div>
+      <div class="stat"><b style="color:${FLAGCOL.other}">${c.other.toLocaleString()}</b><small>${t.other}</small></div>
     </div>
     <div class="sub" style="margin:0">${data.features.length.toLocaleString()} ${t.blocks}</div>
+    <div class="box"><b>${t.valTitle}</b><br>${t.val}</div>
     <div class="note">${t.note1}<br><br>${t.note2}<br><br>${t.note3}</div>`;
   document.getElementById("m1").onclick=()=>{mode="green";restyle();renderOverview()};
   document.getElementById("m2").onclick=()=>{mode="change";restyle();renderOverview()};
@@ -173,24 +178,25 @@ function renderOverview(){
 }
 function renderBlock(p){
   const t=T[lang]; selId=p.id; restyle();
-  const txt=t["txt_"+p.flag];
+  const fl=dflag(p);
+  const txt= fl==="collapsed"? t.txt_collapsed : (p.flag==="watch"? t.txt_moderate : t.txt_other);
   document.getElementById("panel").innerHTML=`
     <button class="link" id="back">${lang==="en"?"&larr;":"&rarr;"} ${t.back}</button>
     <h2 style="margin-top:12px">${t.block} #${p.id}</h2>
-    <span class="badge" style="background:${FLAGCOL[p.flag]}">${t[p.flag]}</span>
+    <span class="badge" style="background:${FLAGCOL[fl]}">${t[fl]}</span>
     <p>${txt}</p>
     <div class="nums">
       <div><b>${fmt(p.baseline)}</b><small>${t.base}</small></div>
       <div><b>${fmt(p.recent)}</b><small>${t.recent}</small></div>
     </div>
     <canvas id="ch"></canvas>
-    ${p.flag!=="stable"?`<div class="box">${t.next}</div>`:""}
+    ${fl==="collapsed"?`<div class="box">${t.next}</div>`:""}
     <div class="note">${t.note1}<br><br>${t.note2}</div>`;
   document.getElementById("back").onclick=renderOverview;
   if(chart) chart.destroy();
   chart=new Chart(document.getElementById("ch"),{type:"line",
     data:{labels:YEARS,datasets:[
-      {label:t.idx,data:YEARS.map(y=>p["w"+y]),borderColor:FLAGCOL[p.flag],backgroundColor:FLAGCOL[p.flag],tension:.2,pointRadius:4},
+      {label:t.idx,data:YEARS.map(y=>p["w"+y]),borderColor:FLAGCOL[fl],backgroundColor:FLAGCOL[fl],tension:.2,pointRadius:4},
       {label:t.sand,data:YEARS.map(()=>0.10),borderColor:"#a89c78",borderDash:[5,4],pointRadius:0}]},
     options:{responsive:true,plugins:{title:{display:true,text:t.chartTitle},legend:{position:"bottom"}},
       scales:{y:{min:0,max:0.9}}}});
