@@ -89,6 +89,9 @@ const T = {
     txt_moderate:"Canopy has fallen moderately here. In our blind check, moderate falls did not show up as visible loss, so this block is not flagged.",
     txt_other:"Not flagged as collapsed.",
     next:"Possible causes include water stress, salt build-up, pests or clearing. The satellite cannot tell which. Next step: ask ADAFSA about soil and irrigation-water testing, and check irrigation and drainage on the plot.",
+    lostBy:"Lost by winter", sudden:"sudden loss", gradual:"gradual loss",
+    window:"Winter 2022 is not used, so this means between winter 2021 and 2023.",
+    dl:"Download inspection list (CSV)",
     nodata:"no data" },
   ar:{ sub:"الظفرة",
     title:"واحة ليوا: تغيّر الغطاء النخيلي", lead:"كل مربع يمثّل نحو 4 هكتارات من الأراضي الزراعية. اللون يوضّح خضرة الغطاء النباتي المقاسة بالأقمار الصناعية شتاءً بعد شتاء.",
@@ -106,6 +109,9 @@ const T = {
     txt_moderate:"تراجع الغطاء هنا بشكل متوسط. في فحصنا الأعمى لم يظهر التراجع المتوسط كفقدان ظاهر في الصور، لذلك لا تُعلَّم هذه الكتلة.",
     txt_other:"غير مُعلَّمة كانهيار.",
     next:"من الأسباب المحتملة: الإجهاد المائي أو تراكم الملوحة أو الآفات أو إزالة الأشجار، ولا يستطيع القمر الصناعي التمييز بينها. الخطوة التالية: اسأل هيئة أبوظبي للزراعة والسلامة الغذائية (ADAFSA) عن فحص التربة ومياه الري، وتحقّق من الري والصرف في المزرعة.",
+    lostBy:"فُقد بحلول شتاء", sudden:"فقدان مفاجئ", gradual:"فقدان تدريجي",
+    window:"شتاء 2022 غير مستخدم، لذلك يعني ذلك بين شتاء 2021 وشتاء 2023.",
+    dl:"تنزيل قائمة الفحص (CSV)",
     nodata:"لا توجد بيانات" }
 };
 const YEARS=[2020,2021,2022,2023,2024,2025,2026];
@@ -169,6 +175,7 @@ function renderOverview(){
       <div class="stat"><b style="color:${FLAGCOL.other}">${c.other.toLocaleString()}</b><small>${t.other}</small></div>
     </div>
     <div class="sub" style="margin:0">${data.features.length.toLocaleString()} ${t.blocks}</div>
+        <p><a href="data/inspection_list.csv" download>${t.dl}</a></p>
     <div class="box"><b>${t.valTitle}</b><br>${t.val}</div>
     <div class="note">${t.note1}<br><br>${t.note2}<br><br>${t.note3}</div>`;
   document.getElementById("m1").onclick=()=>{mode="green";restyle();renderOverview()};
@@ -185,6 +192,7 @@ function renderBlock(p){
     <h2 style="margin-top:12px">${t.block} #${p.id}</h2>
     <span class="badge" style="background:${FLAGCOL[fl]}">${t[fl]}</span>
     <p>${txt}</p>
+    ${p.loss_year?`<p><b>${t.lostBy} ${p.loss_year}</b> · ${t[p.loss_type]}${p.loss_year===2023?`<br><small>${t.window}</small>`:""}</p>`:""}
     <div class="nums">
       <div><b>${fmt(p.baseline)}</b><small>${t.base}</small></div>
       <div><b>${fmt(p.recent)}</b><small>${t.recent}</small></div>

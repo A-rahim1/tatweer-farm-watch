@@ -1,4 +1,5 @@
 import pandas as pd
+import json
 
 df = pd.read_csv("data/block_stats.csv")
 print(df.columns.tolist())
@@ -45,3 +46,12 @@ out = ranked[["rank", "id", "lat", "lon", "baseline", "recent", "drop",
 out = out.rename(columns={"loss_year": "lost_by_winter"})
 out.to_csv("docs/data/inspection_list.csv", index=False)
 print(out.head(10).to_string())
+
+gj = json.load(open("docs/data/blocks.geojson", encoding="utf-8"))
+info = {int(r.id): (int(r.loss_year), r.loss_type) for r in flagged.itertuples()}
+for f in gj["features"]:
+    p = f["properties"]
+    if p["id"] in info:
+        p["loss_year"], p["loss_type"] = info[p["id"]]
+json.dump(gj, open("docs/data/blocks.geojson", "w", encoding="utf-8"), separators=(",", ":"))
+print(sum("loss_year" in f["properties"] for f in gj["features"]), "blocks dated")
