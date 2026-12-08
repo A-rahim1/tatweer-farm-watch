@@ -52,6 +52,12 @@ h2{font-size:16px;margin:0 0 6px;line-height:1.3}
 .nums div small{color:var(--muted)}
 button.link{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font:inherit;text-decoration:underline}
 canvas{max-height:200px}
+.yrow{display:grid;grid-template-columns:78px 1fr 28px;align-items:center;gap:8px;width:100%;background:none;border:1px solid transparent;border-radius:8px;padding:4px 6px;margin:2px 0;color:var(--ink);cursor:pointer;font:inherit;font-size:13.5px;text-align:start}
+.yrow i{display:block;height:10px;border-radius:5px;background:var(--red);opacity:.85}
+.yrow.on{border-color:var(--line);background:rgba(192,57,43,.12)}
+.yrow b{text-align:end}
+.hint{color:var(--muted);font-size:12.5px;margin:6px 0 0}
+aside a{color:var(--accent)}
 @media (max-width:760px){
   main{grid-template-columns:minmax(0,1fr);grid-template-rows:55% 45%}
   [dir=rtl] main{grid-template-columns:minmax(0,1fr)}
@@ -84,11 +90,14 @@ const T = {
     note2:"Winter 2022 reads low across the whole area, so it is not used as the baseline.",
     note3:"Contains modified Copernicus Sentinel data (2020-2026).",
     back:"Back to overview", block:"Farm block", base:"2020-21 average", recent:"2025-26 average",
-    idx:"Canopy index", sand:"Bare sand (about 0.10)", chartTitle:"Winter canopy index",
+    idx:"Green score", sand:"Bare sand level (0)", chartTitle:"Winter green score",
     txt_collapsed:"The palm canopy in this block has fallen sharply since 2020-21.",
     txt_moderate:"Canopy has fallen moderately here. In our blind check, moderate falls did not show up as visible loss, so this block is not flagged.",
     txt_other:"Not flagged as collapsed.",
     next:"Possible causes include water stress, salt build-up, pests or clearing. The satellite cannot tell which. Next step: ask ADAFSA about soil and irrigation-water testing, and check irrigation and drainage on the plot.",
+    score:"Green score", scoreNote:"Green score: 0 = bare sand, 100 = dense palm canopy.", now:"now",
+    copy:"Copy link to this block", copied:"Link copied", byYear:"Collapsed blocks by winter lost", ha:"ha", by:"by",
+    yearNote:"Click a year to show it on the map. \"By 2023\" means between 2021 and 2023.",
     lostBy:"Lost by winter", sudden:"sudden loss", gradual:"gradual loss",
     window:"Winter 2022 is not used, so this means between winter 2021 and 2023.",
     dl:"Download inspection list (CSV)",
@@ -104,11 +113,14 @@ const T = {
     note2:"قراءات شتاء 2022 منخفضة في كل المنطقة، لذلك لا تُستخدم كخط أساس.",
     note3:"يتضمن بيانات سنتينل من كوبرنيكوس بعد تعديلها (2020-2026).",
     back:"العودة إلى النظرة العامة", block:"كتلة مزرعة", base:"متوسط 2020-2021", recent:"متوسط 2025-2026",
-    idx:"مؤشر الغطاء", sand:"رمال جرداء (نحو 0.10)", chartTitle:"مؤشر الغطاء شتاءً",
+    idx:"درجة الخضرة", sand:"مستوى الرمال الجرداء (0)", chartTitle:"درجة الخضرة شتاءً",
     txt_collapsed:"تراجع الغطاء النخيلي في هذه الكتلة بشكل حاد منذ 2020-2021.",
     txt_moderate:"تراجع الغطاء هنا بشكل متوسط. في فحصنا الأعمى لم يظهر التراجع المتوسط كفقدان ظاهر في الصور، لذلك لا تُعلَّم هذه الكتلة.",
     txt_other:"غير مُعلَّمة كانهيار.",
     next:"من الأسباب المحتملة: الإجهاد المائي أو تراكم الملوحة أو الآفات أو إزالة الأشجار، ولا يستطيع القمر الصناعي التمييز بينها. الخطوة التالية: اسأل هيئة أبوظبي للزراعة والسلامة الغذائية (ADAFSA) عن فحص التربة ومياه الري، وتحقّق من الري والصرف في المزرعة.",
+    score:"درجة الخضرة", scoreNote:"درجة الخضرة: 0 = رمال جرداء، 100 = غطاء نخيلي كثيف.", now:"الآن",
+    copy:"نسخ رابط هذه الكتلة", copied:"تم نسخ الرابط", byYear:"كتل الانهيار حسب سنة الفقدان", ha:"هكتار", by:"بحلول",
+    yearNote:"اضغط على سنة لعرضها على الخريطة. «بحلول 2023» تعني بين 2021 و2023.",
     lostBy:"فُقد بحلول شتاء", sudden:"فقدان مفاجئ", gradual:"فقدان تدريجي",
     window:"شتاء 2022 غير مستخدم، لذلك يعني ذلك بين شتاء 2021 وشتاء 2023.",
     dl:"تنزيل قائمة الفحص (CSV)",
@@ -117,7 +129,10 @@ const T = {
 const YEARS=[2020,2021,2022,2023,2024,2025,2026];
 const FLAGCOL={collapsed:"#c0392b",other:"#7a8a80"};
 function dflag(p){return p.flag==="collapsed"?"collapsed":"other"}
-let lang="en", mode="green", year=2026, data=null, layer=null, selId=null, chart=null;
+let lang="en", mode="green", year=2026, hy=null, data=null, layer=null, selId=null, chart=null;
+const layers={};
+function sc(v){return v==null?null:Math.round(Math.max(0,Math.min(1,(v-0.1)/0.6))*100)}
+function setHash(id){try{history.replaceState(null,"",id==null?location.pathname+location.search:"#block="+id)}catch(e){}}
 
 const map=L.map("map",{zoomControl:true});
 const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -141,6 +156,10 @@ function changeCol(r){
 }
 function styleFor(f){
   const p=f.properties;
+  if(hy!=null){
+    const hit=p.loss_year===hy, sel2=p.id===selId;
+    return {fillColor:hit?"#c0392b":"#888",fillOpacity:hit?0.8:0.1,color:(sel2||hit)?"#fff":"#000",weight:sel2?3:(hit?2:0.2),opacity:(sel2||hit)?1:0.2};
+  }
   const col= mode==="green"? greenCol(p["w"+year]) : changeCol(p.rel_adj);
   const sel= p.id===selId;
   return {fillColor:col,fillOpacity:0.62,color:sel?"#fff":"#000",weight:sel?3:0.3,opacity:sel?1:0.35};
@@ -149,9 +168,12 @@ function restyle(){ if(layer) layer.setStyle(styleFor); }
 
 function fmt(v){return v==null?"-":v.toFixed(2)}
 function renderOverview(){
-  selId=null; restyle();
+  selId=null; setHash(null); restyle();
   const t=T[lang]; const c={collapsed:0,other:0};
   data.features.forEach(f=>c[dflag(f.properties)]++);
+  const yc={}; data.features.forEach(f=>{const y=f.properties.loss_year; if(y) yc[y]=(yc[y]||0)+1});
+  const ys=Object.keys(yc).map(Number).sort(); const ymax=Math.max(1,...ys.map(y=>yc[y]));
+  const rows=ys.map(y=>`<button class="yrow ${hy===y?"on":""}" data-y="${y}"><span>${t.by} ${y}</span><i style="width:${Math.round(yc[y]/ymax*100)}%"></i><b>${yc[y]}</b></button>`).join("");
   const legendGrad= mode==="green"
     ? "linear-gradient(90deg,rgb(232,217,168),rgb(16,100,44))"
     : "linear-gradient(90deg,rgb(46,125,79),rgb(235,235,200),rgb(217,138,11),rgb(192,57,43))";
@@ -175,16 +197,18 @@ function renderOverview(){
       <div class="stat"><b style="color:${FLAGCOL.other}">${c.other.toLocaleString()}</b><small>${t.other}</small></div>
     </div>
     <div class="sub" style="margin:0">${data.features.length.toLocaleString()} ${t.blocks}</div>
-        <p><a href="data/inspection_list.csv" download>${t.dl}</a></p>
+    <div class="box"><b>${t.byYear}</b><br><small>${c.collapsed} ${t.blocks} &middot; ${c.collapsed*4} ${t.ha}</small>${rows}<p class="hint">${t.yearNote}</p></div>
+    <p><a href="data/inspection_list.csv" download>${t.dl}</a></p>
     <div class="box"><b>${t.valTitle}</b><br>${t.val}</div>
     <div class="note">${t.note1}<br><br>${t.note2}<br><br>${t.note3}</div>`;
   document.getElementById("m1").onclick=()=>{mode="green";restyle();renderOverview()};
   document.getElementById("m2").onclick=()=>{mode="change";restyle();renderOverview()};
+  document.querySelectorAll(".yrow").forEach(b=>b.onclick=()=>{const y=+b.dataset.y; hy=(hy===y)?null:y; restyle(); renderOverview()});
   const yr=document.getElementById("yr");
   yr.oninput=()=>{year=+yr.value;document.getElementById("yv").textContent=year;restyle()};
 }
 function renderBlock(p){
-  const t=T[lang]; selId=p.id; restyle();
+  const t=T[lang]; selId=p.id; setHash(p.id); restyle();
   const fl=dflag(p);
   const txt= fl==="collapsed"? t.txt_collapsed : (p.flag==="watch"? t.txt_moderate : t.txt_other);
   document.getElementById("panel").innerHTML=`
@@ -194,34 +218,42 @@ function renderBlock(p){
     <p>${txt}</p>
     ${p.loss_year?`<p><b>${t.lostBy} ${p.loss_year}</b> · ${t[p.loss_type]}${p.loss_year===2023?`<br><small>${t.window}</small>`:""}</p>`:""}
     <div class="nums">
-      <div><b>${fmt(p.baseline)}</b><small>${t.base}</small></div>
-      <div><b>${fmt(p.recent)}</b><small>${t.recent}</small></div>
+      <div><b>${sc(p.baseline)}</b><small>${t.score} &middot; ${t.base}</small></div>
+      <div><b>${sc(p.recent)}</b><small>${t.score} &middot; ${t.recent}</small></div>
     </div>
+    <p class="hint">${t.scoreNote}</p>
+    <p><button class="link" id="copy">${t.copy}</button></p>
     <canvas id="ch"></canvas>
     ${fl==="collapsed"?`<div class="box">${t.next}</div>`:""}
     <div class="note">${t.note1}<br><br>${t.note2}</div>`;
   document.getElementById("back").onclick=renderOverview;
+  document.getElementById("copy").onclick=e=>{const b=e.target;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(()=>{b.textContent=t.copied},()=>window.prompt("",location.href))}
+    else window.prompt("",location.href)};
   if(chart) chart.destroy();
   chart=new Chart(document.getElementById("ch"),{type:"line",
     data:{labels:YEARS,datasets:[
-      {label:t.idx,data:YEARS.map(y=>p["w"+y]),borderColor:FLAGCOL[fl],backgroundColor:FLAGCOL[fl],tension:.2,pointRadius:4},
-      {label:t.sand,data:YEARS.map(()=>0.10),borderColor:"#a89c78",borderDash:[5,4],pointRadius:0}]},
+      {label:t.idx,data:YEARS.map(y=>sc(p["w"+y])),borderColor:FLAGCOL[fl],backgroundColor:FLAGCOL[fl],tension:.2,pointRadius:4},
+      {label:t.sand,data:YEARS.map(()=>0),borderColor:"#a89c78",borderDash:[5,4],pointRadius:0}]},
     options:{responsive:true,plugins:{title:{display:true,text:t.chartTitle},legend:{position:"bottom"}},
-      scales:{y:{min:0,max:0.9}}}});
+      scales:{y:{min:0,max:100}}}});
 }
 function setLang(l){
   lang=l; document.documentElement.lang=l; document.documentElement.dir= l==="ar"?"rtl":"ltr";
   document.getElementById("lang").textContent= l==="ar"?"English":"العربية";
   document.getElementById("t-sub").textContent=T[l].sub;
-  renderOverview();
+  const cur=selId; renderOverview();
+  if(cur!=null){const f=data.features.find(x=>x.properties.id===cur); if(f) renderBlock(f.properties)}
 }
 document.getElementById("lang").onclick=()=>setLang(lang==="en"?"ar":"en");
 
 fetch("data/blocks.geojson").then(r=>r.json()).then(d=>{
-  data=d;
-  layer=L.geoJSON(d,{style:styleFor,onEachFeature:(f,l)=>l.on("click",()=>renderBlock(f.properties))}).addTo(map);
+  data=d; const startHash=location.hash;
+  layer=L.geoJSON(d,{style:styleFor,onEachFeature:(f,l)=>{layers[f.properties.id]=l; l.on("click",()=>renderBlock(f.properties))}}).addTo(map);
   map.invalidateSize(); map.fitBounds(layer.getBounds());
   renderOverview();
+  const m=startHash.match(/block=(\d+)/);
+  if(m){const id=+m[1]; const f=data.features.find(x=>x.properties.id===id); if(f){renderBlock(f.properties); map.fitBounds(layers[id].getBounds(),{maxZoom:17})}}
   window.fwmap=map; window.farmwatch={select:id=>{const f=data.features.find(x=>x.properties.id===id);renderBlock(f.properties)}};
 }).catch(e=>{document.getElementById("panel").textContent="Could not load data/blocks.geojson: "+e});
 </script>
