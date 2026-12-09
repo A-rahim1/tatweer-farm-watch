@@ -58,6 +58,18 @@ canvas{max-height:200px}
 .yrow b{text-align:end}
 .hint{color:var(--muted);font-size:12.5px;margin:6px 0 0}
 aside a{color:var(--accent)}
+.finder{display:flex;gap:6px;margin-top:8px}
+.finder input{flex:1;min-width:0;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit}
+.finder button{padding:7px 12px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;cursor:pointer;font:inherit}
+@media (prefers-color-scheme: dark){ .finder button{color:#0d1a12} }
+#report{display:none}
+@media print{
+  header,main{display:none!important}
+  html,body{height:auto;background:#fff;color:#000}
+  #report{display:block;padding:18px;font-size:13px;line-height:1.5;color:#000;background:#fff}
+  #report h2{font-size:20px} #report img{max-width:100%} #report table{border-collapse:collapse;margin:8px 0}
+  #report td{padding:3px 14px 3px 0;vertical-align:top} #report .rn{color:#444;font-size:12px}
+}
 @media (max-width:760px){
   main{grid-template-columns:minmax(0,1fr);grid-template-rows:55% 45%}
   [dir=rtl] main{grid-template-columns:minmax(0,1fr)}
@@ -75,6 +87,7 @@ aside a{color:var(--accent)}
   <div id="map"></div>
   <aside id="panel"></aside>
 </main>
+<div id="report"></div>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script>
@@ -101,6 +114,20 @@ const T = {
     lostBy:"Lost by winter", sudden:"sudden loss", gradual:"gradual loss",
     window:"Winter 2022 is not used, so this means between winter 2021 and 2023.",
     dl:"Download inspection list (CSV)",
+    find:"Find my farm", findGo:"Find", findPh:"23.147, 53.74",
+    findHint:"Paste coordinates (for example 23.147, 53.74), a Google Maps link, or a block number such as #543.",
+    findNone:"Could not read that. Try coordinates such as 23.147, 53.74.",
+    findFar:"No farm block within 1 km of that point. It may be outside the mapped area, or not farmland.",
+    findNear:"No block contains that point. Showing the nearest one, about {d} m away.",
+    neighTitle:"Compared with neighbours",
+    neighLine:"Median of {n} blocks within 1 km: {b} in 2020-21 and {r} in 2025-26.",
+    nb:"Neighbours (median)",
+    cmpWorse:"This block fell much more than its neighbours.",
+    cmpSame:"Neighbouring blocks fell by a similar amount, so this may be an area-wide effect.",
+    cmpOk:"This block has not fallen more than its neighbours.",
+    print:"Print or save report (PDF)", repTitle:"Farm block report", repCoord:"Centre of block",
+    repMaps:"Open in Google Maps", repGen:"Generated", repChecks:"Suggested checks",
+    repMethod:"Method: median winter (December to February) vegetation index from Sentinel-2 images, per 200 m block, 2020-2026. It measures canopy only, not salinity, and cannot tell the cause of a loss.",
     nodata:"no data" },
   ar:{ sub:"الظفرة",
     title:"واحة ليوا: تغيّر الغطاء النخيلي", lead:"كل مربع يمثّل نحو 4 هكتارات من الأراضي الزراعية. اللون يوضّح خضرة الغطاء النباتي المقاسة بالأقمار الصناعية شتاءً بعد شتاء.",
@@ -124,13 +151,80 @@ const T = {
     lostBy:"فُقد بحلول شتاء", sudden:"فقدان مفاجئ", gradual:"فقدان تدريجي",
     window:"شتاء 2022 غير مستخدم، لذلك يعني ذلك بين شتاء 2021 وشتاء 2023.",
     dl:"تنزيل قائمة الفحص (CSV)",
+    find:"ابحث عن مزرعتي", findGo:"بحث", findPh:"23.147, 53.74",
+    findHint:"الصق الإحداثيات (مثل 23.147, 53.74) أو رابط خرائط جوجل أو رقم كتلة مثل #543.",
+    findNone:"تعذّرت قراءة المُدخل. جرّب إحداثيات مثل 23.147, 53.74.",
+    findFar:"لا توجد كتلة مزرعة ضمن كيلومتر واحد من هذه النقطة. قد تكون خارج المنطقة المرسومة أو ليست أرضاً زراعية.",
+    findNear:"لا توجد كتلة تحتوي هذه النقطة. نعرض أقرب كتلة على بُعد نحو {d} م.",
+    neighTitle:"مقارنة بالجوار",
+    neighLine:"وسيط {n} كتلة ضمن كيلومتر واحد: {b} في 2020-2021 و{r} في 2025-2026.",
+    nb:"الجوار (وسيط)",
+    cmpWorse:"تراجعت هذه الكتلة أكثر بكثير من الكتل المجاورة.",
+    cmpSame:"تراجعت الكتل المجاورة بمقدار مشابه، لذلك قد يكون التأثير على مستوى المنطقة.",
+    cmpOk:"لم تتراجع هذه الكتلة أكثر من الكتل المجاورة.",
+    print:"طباعة التقرير أو حفظه (PDF)", repTitle:"تقرير كتلة مزرعة", repCoord:"مركز الكتلة",
+    repMaps:"افتح في خرائط جوجل", repGen:"تاريخ الإنشاء", repChecks:"فحوصات مقترحة",
+    repMethod:"الطريقة: وسيط مؤشر الغطاء النباتي في الشتاء (ديسمبر إلى فبراير) من صور سنتينل-2 لكل كتلة بطول 200 م، 2020-2026. يقيس الغطاء فقط وليس الملوحة، ولا يحدد سبب الفقدان.",
     nodata:"لا توجد بيانات" }
 };
 const YEARS=[2020,2021,2022,2023,2024,2025,2026];
 const FLAGCOL={collapsed:"#c0392b",other:"#7a8a80"};
 function dflag(p){return p.flag==="collapsed"?"collapsed":"other"}
 let lang="en", mode="green", year=2026, hy=null, data=null, layer=null, selId=null, chart=null;
-const layers={};
+const layers={}, cen={};
+let pin=null;
+function ringCenter(f){const r=f.geometry.coordinates[0]; let a=0,b=0; for(let i=0;i<4;i++){a+=r[i][1];b+=r[i][0]} return [a/4,b/4]}
+function dist(a,b){const dy=(a[0]-b[0])*110574, dx=(a[1]-b[1])*111320*Math.cos(a[0]*Math.PI/180); return Math.sqrt(dx*dx+dy*dy)}
+function median(a){a=a.filter(v=>v!=null).sort((x,y)=>x-y); const n=a.length; return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):null}
+function inRing(pt,ring){let ins=false; for(let i=0,j=ring.length-1;i<ring.length;j=i++){const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1]; if(((yi>pt[0])!==(yj>pt[0]))&&(pt[1]<(xj-xi)*(pt[0]-yi)/(yj-yi)+xi)) ins=!ins} return ins}
+function neighStats(p){
+  const c=cen[p.id]; const ns=data.features.filter(f=>f.properties.id!==p.id&&dist(c,cen[f.properties.id])<=1000).map(f=>f.properties);
+  if(ns.length<3) return null;
+  const b=median(ns.map(n=>sc(n.baseline))), r=median(ns.map(n=>sc(n.recent)));
+  const my=sc(p.recent)-sc(p.baseline), nch=r-b;
+  const cmp= my<=-25 ? (nch<=-15?"cmpSame":"cmpWorse") : "cmpOk";
+  return {n:ns.length,b:Math.round(b),r:Math.round(r),cmp,series:YEARS.map(y=>median(ns.map(n=>sc(n["w"+y]))))};
+}
+function goBlock(f,pt){
+  renderBlock(f.properties); map.fitBounds(layers[f.properties.id].getBounds(),{maxZoom:17});
+  if(pin){map.removeLayer(pin); pin=null}
+  if(pt) pin=L.circleMarker(pt,{radius:7,color:"#fff",weight:2,fillColor:"#1f6feb",fillOpacity:1}).addTo(map);
+}
+function findFarm(q){
+  const t=T[lang], msg=document.getElementById("findmsg"); q=q.trim();
+  let m=q.match(/^#?(\d{1,5})$/);
+  if(m){const f=data.features.find(x=>x.properties.id===+m[1]); if(f){goBlock(f,null)} else msg.textContent=t.findNone; return}
+  m=q.match(/(-?\d{1,3}\.\d+)\s*[,;\s]\s*(-?\d{1,3}\.\d+)/);
+  if(!m){msg.textContent=t.findNone; return}
+  let a=+m[1], b=+m[2]; if(a>40&&b<40){const x=a;a=b;b=x}
+  const pt=[a,b];
+  let hit=data.features.find(f=>inRing(pt,f.geometry.coordinates[0]));
+  if(hit){goBlock(hit,pt); return}
+  let best=null, bd=1e9;
+  data.features.forEach(f=>{const d=dist(pt,cen[f.properties.id]); if(d<bd){bd=d;best=f}});
+  if(best&&bd<=1000){goBlock(best,pt); document.getElementById("panel").insertAdjacentHTML("afterbegin",'<p class="hint">'+t.findNear.replace("{d}",Math.round(bd))+'</p>')}
+  else msg.textContent=t.findFar;
+}
+function printReport(p){
+  const t=T[lang], fl=dflag(p), c=cen[p.id], nb=neighStats(p);
+  const img=chart?chart.toBase64Image():"";
+  const gm="https://www.google.com/maps?q="+c[0].toFixed(5)+","+c[1].toFixed(5)+"&z=18&t=k";
+  const el=document.getElementById("report"); el.dir=lang==="ar"?"rtl":"ltr";
+  el.innerHTML=`<h2>${t.repTitle} #${p.id}</h2>
+    <p class="rn">${t.title} &middot; ${t.repGen}: ${new Date().toISOString().slice(0,10)}</p>
+    <table>
+      <tr><td><b>${t[fl]}</b></td><td>${fl==="collapsed"?t.txt_collapsed:t.txt_other}</td></tr>
+      ${p.loss_year?`<tr><td><b>${t.lostBy} ${p.loss_year}</b></td><td>${t[p.loss_type]}${p.loss_year===2023?" &middot; "+t.window:""}</td></tr>`:""}
+      <tr><td><b>${t.score}</b></td><td>${sc(p.baseline)} (${t.base}) &rarr; ${sc(p.recent)} (${t.recent})</td></tr>
+      <tr><td><b>${t.repCoord}</b></td><td>${c[0].toFixed(5)}, ${c[1].toFixed(5)}<br>${t.repMaps}: ${gm}</td></tr>
+      ${nb?`<tr><td><b>${t.neighTitle}</b></td><td>${t.neighLine.replace("{n}",nb.n).replace("{b}",nb.b).replace("{r}",nb.r)} ${t[nb.cmp]}</td></tr>`:""}
+    </table>
+    ${img?`<img src="${img}" alt="">`:""}
+    ${fl==="collapsed"?`<p><b>${t.repChecks}</b><br>${t.next}</p>`:""}
+    <p>${t.valTitle}: ${t.val}</p>
+    <p class="rn">${t.repMethod}<br>${t.note3}<br>${location.origin}${location.pathname}#block=${p.id}</p>`;
+  window.print();
+}
 function sc(v){return v==null?null:Math.round(Math.max(0,Math.min(1,(v-0.1)/0.6))*100)}
 function setHash(id){try{history.replaceState(null,"",id==null?location.pathname+location.search:"#block="+id)}catch(e){}}
 
@@ -181,6 +275,9 @@ function renderOverview(){
   document.getElementById("panel").innerHTML=`
     <h2>${t.title}</h2>
     <p class="sub">${t.lead}</p>
+    <div class="box"><b>${t.find}</b>
+      <div class="finder"><input id="q" type="text" placeholder="${t.findPh}" autocomplete="off"><button id="qgo">${t.findGo}</button></div>
+      <p class="hint">${t.findHint}</p><p class="hint" id="findmsg"></p></div>
     <div class="seg">
       <button id="m1" class="${mode==="green"?"on":""}">${t.green}</button>
       <button id="m2" class="${mode==="change"?"on":""}">${t.change}</button>
@@ -204,6 +301,9 @@ function renderOverview(){
   document.getElementById("m1").onclick=()=>{mode="green";restyle();renderOverview()};
   document.getElementById("m2").onclick=()=>{mode="change";restyle();renderOverview()};
   document.querySelectorAll(".yrow").forEach(b=>b.onclick=()=>{const y=+b.dataset.y; hy=(hy===y)?null:y; restyle(); renderOverview()});
+  const q=document.getElementById("q");
+  document.getElementById("qgo").onclick=()=>findFarm(q.value);
+  q.onkeydown=e=>{if(e.key==="Enter") findFarm(q.value)};
   const yr=document.getElementById("yr");
   yr.oninput=()=>{year=+yr.value;document.getElementById("yv").textContent=year;restyle()};
 }
@@ -211,6 +311,7 @@ function renderBlock(p){
   const t=T[lang]; selId=p.id; setHash(p.id); restyle();
   const fl=dflag(p);
   const txt= fl==="collapsed"? t.txt_collapsed : (p.flag==="watch"? t.txt_moderate : t.txt_other);
+  const nb=neighStats(p);
   document.getElementById("panel").innerHTML=`
     <button class="link" id="back">${lang==="en"?"&larr;":"&rarr;"} ${t.back}</button>
     <h2 style="margin-top:12px">${t.block} #${p.id}</h2>
@@ -222,7 +323,8 @@ function renderBlock(p){
       <div><b>${sc(p.recent)}</b><small>${t.score} &middot; ${t.recent}</small></div>
     </div>
     <p class="hint">${t.scoreNote}</p>
-    <p><button class="link" id="copy">${t.copy}</button></p>
+    ${nb?`<div class="box"><b>${t.neighTitle}</b><br>${t.neighLine.replace("{n}",nb.n).replace("{b}",nb.b).replace("{r}",nb.r)}<br><small>${t[nb.cmp]}</small></div>`:""}
+    <p><button class="link" id="copy">${t.copy}</button> &nbsp;&middot;&nbsp; <button class="link" id="prt">${t.print}</button></p>
     <canvas id="ch"></canvas>
     ${fl==="collapsed"?`<div class="box">${t.next}</div>`:""}
     <div class="note">${t.note1}<br><br>${t.note2}</div>`;
@@ -230,11 +332,13 @@ function renderBlock(p){
   document.getElementById("copy").onclick=e=>{const b=e.target;
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(()=>{b.textContent=t.copied},()=>window.prompt("",location.href))}
     else window.prompt("",location.href)};
+  document.getElementById("prt").onclick=()=>printReport(p);
   if(chart) chart.destroy();
   chart=new Chart(document.getElementById("ch"),{type:"line",
     data:{labels:YEARS,datasets:[
       {label:t.idx,data:YEARS.map(y=>sc(p["w"+y])),borderColor:FLAGCOL[fl],backgroundColor:FLAGCOL[fl],tension:.2,pointRadius:4},
-      {label:t.sand,data:YEARS.map(()=>0),borderColor:"#a89c78",borderDash:[5,4],pointRadius:0}]},
+      {label:t.sand,data:YEARS.map(()=>0),borderColor:"#a89c78",borderDash:[5,4],pointRadius:0}]
+      .concat(nb?[{label:t.nb,data:nb.series,borderColor:"#5b7aa6",backgroundColor:"#5b7aa6",tension:.2,pointRadius:2,borderWidth:1.5}]:[])},
     options:{responsive:true,plugins:{title:{display:true,text:t.chartTitle},legend:{position:"bottom"}},
       scales:{y:{min:0,max:100}}}});
 }
@@ -249,6 +353,7 @@ document.getElementById("lang").onclick=()=>setLang(lang==="en"?"ar":"en");
 
 fetch("data/blocks.geojson").then(r=>r.json()).then(d=>{
   data=d; const startHash=location.hash;
+  data.features.forEach(f=>{cen[f.properties.id]=ringCenter(f)});
   layer=L.geoJSON(d,{style:styleFor,onEachFeature:(f,l)=>{layers[f.properties.id]=l; l.on("click",()=>renderBlock(f.properties))}}).addTo(map);
   map.invalidateSize(); map.fitBounds(layer.getBounds());
   renderOverview();
