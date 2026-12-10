@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Farm Watch Al Dhafra</title>
-<meta name="description" content="Satellite-measured palm canopy loss in the Liwa oasis, dated to a winter. Free public map from open Sentinel-2 data.">
-<meta name="theme-color" content="#163828">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23163828'/%3E%3Cg fill='%23E9C98F' transform='translate(16 16)'%3E%3Cpath id='f' d='M0 0C2 -4 2 -9 0 -13C-2 -9 -2 -4 0 0Z'/%3E%3Cuse href='%23f' transform='rotate(45)'/%3E%3Cuse href='%23f' transform='rotate(90)'/%3E%3Cuse href='%23f' transform='rotate(135)'/%3E%3Cuse href='%23f' transform='rotate(180)'/%3E%3Cuse href='%23f' transform='rotate(225)'/%3E%3Cuse href='%23f' transform='rotate(270)'/%3E%3Cuse href='%23f' transform='rotate(315)'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="Satellite-measured farm canopy loss in the Liwa oasis, dated to a winter. Free public map from open Sentinel-2 data.">
+<meta name="theme-color" content="#121815">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121815'/%3E%3Cg fill='%23E9C98F' transform='translate(16 16)'%3E%3Cpath id='f' d='M0 0C2 -4 2 -9 0 -13C-2 -9 -2 -4 0 0Z'/%3E%3Cuse href='%23f' transform='rotate(45)'/%3E%3Cuse href='%23f' transform='rotate(90)'/%3E%3Cuse href='%23f' transform='rotate(135)'/%3E%3Cuse href='%23f' transform='rotate(180)'/%3E%3Cuse href='%23f' transform='rotate(225)'/%3E%3Cuse href='%23f' transform='rotate(270)'/%3E%3Cuse href='%23f' transform='rotate(315)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="vendor/fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
@@ -19,23 +19,23 @@
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
-  --crown:#163828; --crown-2:#1f4a35; --on-crown:#f1e3c6; --on-crown-2:#b4c6a6;
-  --ground:#efddbb; --ground-2:#e7cfa3; --field:#f7ead0; --line:#d0b07a; --line-soft:#ddc28f;
-  --ink:#1e2a21; --muted:#5a4c31; --link:#1f4a35;
-  --rust:#a3361b; --rust-tint:rgba(163,54,27,.11); --dune:#b06b28; --flat:#7c6e52;
-  --err:#9a2812; --err-tint:rgba(154,40,18,.09);
-  --map-bg:#d9c39a;
+  --crown:#121815; --crown-2:#26302b; --on-crown:#f4f3ee; --on-crown-2:#b9bfb9;
+  --ground:#f6f6f2; --ground-2:#eaece5; --field:#ffffff; --line:#cbd0c7; --line-soft:#e1e4dd;
+  --ink:#0f1411; --muted:#47504a; --link:#0f5132; --data:#2f6b45;
+  --rust:#b42318; --rust-tint:rgba(180,35,24,.09); --dune:#9a5b13; --flat:#6b7069;
+  --err:#b42318; --err-tint:rgba(180,35,24,.08);
+  --map-bg:#e4dfd2;
   --r:6px;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --crown:#0d1d15; --crown-2:#173527; --on-crown:#efe2c6; --on-crown-2:#9fb391;
-    --ground:#172a20; --ground-2:#1f3628; --field:#11231a; --line:#34503d; --line-soft:#2a4232;
-    --ink:#efe4cc; --muted:#c0b292; --link:#e6c48a;
-    --rust:#e2714d; --rust-tint:rgba(226,113,77,.14); --dune:#d99a55; --flat:#a5987b;
-    --err:#ff9c80; --err-tint:rgba(255,156,128,.1);
-    --map-bg:#26332a;
+    --crown:#0b0d0c; --crown-2:#222825; --on-crown:#f2f2ee; --on-crown-2:#a3aba5;
+    --ground:#141816; --ground-2:#1f2522; --field:#0e1110; --line:#3a423d; --line-soft:#272d2a;
+    --ink:#f3f4f0; --muted:#adb5af; --link:#86d6a7; --data:#6fc08f;
+    --rust:#ff7a5c; --rust-tint:rgba(255,122,92,.13); --dune:#e3a35a; --flat:#9aa19b;
+    --err:#ff8a70; --err-tint:rgba(255,138,112,.1);
+    --map-bg:#1d211f;
     color-scheme:dark;
   }
 }
@@ -45,7 +45,7 @@ body{background:var(--ground);color:var(--ink);
   font:400 15px/1.5 "Readex Pro",system-ui,"Segoe UI","Noto Sans Arabic",sans-serif;
   font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--crown);color:var(--on-crown)}
-:focus-visible{outline:2px solid var(--dune);outline-offset:2px;border-radius:3px}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
 button{font:inherit;color:inherit}
 svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 [dir=rtl] svg.flip{transform:scaleX(-1)}
@@ -91,10 +91,10 @@ button.link{background:none;border:0;padding:0;cursor:pointer}
 .finder{display:flex;gap:8px}
 .finder input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--field);color:var(--ink);font:inherit;caret-color:var(--rust)}
 .finder input::placeholder{color:var(--muted);opacity:.85}
-.finder input:focus{outline:none;border-color:var(--crown-2);box-shadow:0 0 0 3px rgba(31,74,53,.18)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:var(--r);border:1px solid var(--crown);
-  background:var(--crown);color:var(--on-crown);cursor:pointer;font-weight:500;transition:background .15s,transform .1s}
-.btn:hover{background:var(--crown-2)} .btn:active{transform:translateY(1px)}
+.finder input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--line-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:var(--r);border:1px solid var(--ink);
+  background:var(--ink);color:var(--ground);cursor:pointer;font-weight:500;transition:opacity .15s,transform .1s}
+.btn:hover{opacity:.86} .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{background:var(--ground-2)}
 .errbox{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--err);background:var(--err-tint);color:var(--err);border-radius:var(--r);
@@ -105,25 +105,31 @@ button.link{background:none;border:0;padding:0;cursor:pointer}
 .nearnote{margin:0 0 12px;padding:8px 11px;border:1px solid var(--line);border-radius:var(--r);background:var(--ground-2);font-size:13.5px}
 
 /* ---------- view switch + slider ---------- */
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r);padding:3px;background:var(--field)}
-.seg button{border:0;background:transparent;padding:7px 8px;border-radius:4px;cursor:pointer;font-size:13.5px;color:var(--muted)}
-.seg button[aria-pressed=true]{background:var(--crown);color:var(--on-crown);font-weight:500}
-.slider{margin-top:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);background:var(--field);padding:9px 8px;border-radius:var(--r);
+  cursor:pointer;font-size:13px;line-height:1.25;font-weight:500;color:var(--ink);transition:border-color .12s,background .12s}
+.seg button:hover{border-color:var(--ink)}
+.seg button::before{content:"";width:12px;height:12px;flex:none;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.seg button[aria-pressed=true]::before{border-width:4px}
+.lbl{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 8px}
+.slider{margin-top:20px}
 .slider.off{opacity:.4}
-input[type=range]{width:100%;margin:0;accent-color:var(--crown);height:22px;cursor:pointer}
+input[type=range]{width:100%;margin:0;accent-color:var(--ink);height:22px;cursor:pointer}
 .ticks{display:flex;justify-content:space-between;padding:0 2px;margin-top:2px}
 .ticks button{background:none;border:0;padding:2px 0;width:34px;font-size:12px;color:var(--muted);cursor:pointer;text-align:center}
 .ticks button.on{color:var(--ink);font-weight:600}
 .ticks button:disabled{cursor:default}
-.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:14px;border-radius:3px;overflow:hidden}
+.key{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;border-radius:3px;overflow:hidden}
 .scale i{height:12px}
-.scale-l{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-top:4px}
+.scale-l{display:flex;justify-content:space-between;color:var(--ink);font-size:12.5px;margin-top:5px}
 
 /* ---------- tally ---------- */
 .tally{display:grid;grid-template-columns:repeat(3,1fr);margin:0}
 .tally div{padding:0 12px;border-inline-start:1px solid var(--line-soft)}
 .tally div:first-child{padding-inline-start:0;border:0}
-.tally dt{font-size:12.5px;color:var(--muted);line-height:1.3}
+.tally dt{font-size:12.5px;color:var(--muted);line-height:1.3;white-space:nowrap}
 .tally dd{margin:2px 0 0;font-size:22px;font-weight:600;letter-spacing:-.01em}
 .tally .c dd{color:var(--rust)}
 
@@ -193,8 +199,8 @@ canvas{max-height:220px}
   background-size:22px 22px;width:40px;height:40px}
 .leaflet-control-layers-expanded{padding:8px 12px;color:var(--on-crown);background:var(--crown);font-size:13.5px}
 .leaflet-control-layers label{font-size:13.5px;margin:2px 0}
-.leaflet-control-layers-selector{accent-color:#e9c98f}
-.leaflet-container .leaflet-control-attribution{background:rgba(22,56,40,.82);color:#d8ccb0;font-size:11px;border-start-start-radius:4px}
+.leaflet-control-layers-selector{accent-color:#f4f3ee}
+.leaflet-container .leaflet-control-attribution{background:rgba(18,24,21,.8);color:#d8ccb0;font-size:11px;border-start-start-radius:4px}
 .leaflet-container .leaflet-control-attribution a{color:#f1e3c6}
 .leaflet-tooltip.tip{background:var(--crown);color:var(--on-crown);border:0;border-radius:4px;padding:4px 9px;font-size:12.5px;box-shadow:0 4px 12px rgba(10,24,16,.3)}
 .leaflet-tooltip.tip::before{display:none}
@@ -206,7 +212,7 @@ canvas{max-height:220px}
   html,body{height:auto;background:#fff;color:#111}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #report{display:block;padding:6px 4px;font-size:12.5px;line-height:1.5;color:#111;background:#fff}
-  #report .rh{display:flex;align-items:center;gap:10px;border-bottom:3px solid #163828;padding-bottom:8px;margin-bottom:12px}
+  #report .rh{display:flex;align-items:center;gap:10px;border-bottom:3px solid #121815;padding-bottom:8px;margin-bottom:12px}
   #report .rh svg{width:26px;height:26px}
   #report .rh span{font-size:12px;color:#555}
   #report h2{font-size:22px;margin:0 0 4px}
@@ -256,23 +262,23 @@ canvas{max-height:220px}
 <script>
 const T = {
   en:{ name:"Farm Watch", sub:"Al Dhafra", meta:"Liwa oasis · Sentinel-2 · winters 2020-2026", mapLbl:"Map of farm blocks",
-    title:"Liwa oasis: palm canopy change", lead:"Each square is about 4 hectares of farmland. Colour shows satellite-measured canopy greenness, winter by winter.",
+    title:"Liwa oasis: farm canopy change", lead:"Each square is about 4 hectares of farmland. Colour shows satellite-measured canopy greenness, winter by winter.",
     green:"Greenness by winter", change:"Change since 2020-21", winter:"Winter",
     less:"Less green", more:"More green", gain:"Gain", loss:"Canopy lost",
     blocks:"farm blocks", collapsed:"Collapsed", other:"Not flagged", mapped:"Blocks mapped",
-    note1:"Satellite estimate of palm canopy, not a salinity reading. It shows where canopy has fallen, not why.",
+    note1:"Satellite estimate of green farm canopy. Liwa farms are mostly date palms, but the satellite sees all green cover, not palms alone. It is not a salinity reading, and it shows where canopy has fallen, not why.",
     valTitle:"Blind check",
     val:"We compared 30 blocks with historical imagery, labelled before seeing the flags. 8 of 12 collapsed flags showed visible loss, and 8 of 9 visible losses were flagged. The sample is small and not random. Moderate falls (an earlier \"watch\" level) did not hold up, so they are not flagged.",
     note2:"Winter 2022 reads low across the whole area, so it is not used as the baseline.",
     note3:"Contains modified Copernicus Sentinel data (2020-2026).",
     back:"Back to overview", block:"Farm block", base:"2020-21 average", recent:"2025-26 average",
     idx:"Green score", sand:"Bare sand level (0)", chartTitle:"Winter green score",
-    txt_collapsed:"The palm canopy in this block has fallen sharply since 2020-21.",
+    txt_collapsed:"The farm canopy in this block has fallen sharply since 2020-21.",
     txt_moderate:"Canopy has fallen moderately here. In our blind check, moderate falls did not show up as visible loss, so this block is not flagged.",
     txt_other:"Not flagged as collapsed.",
     next:"Possible causes include water stress, salt build-up, pests or clearing. The satellite cannot tell which. Next step: ask ADAFSA about soil and irrigation-water testing, and check irrigation and drainage on the plot.",
     nextTitle:"Suggested next step",
-    score:"Green score", scoreNote:"Green score: 0 = bare sand, 100 = dense palm canopy.", now:"now",
+    score:"Green score", scoreNote:"Green score: 0 = bare sand, 100 = dense canopy.", now:"now",
     copy:"Copy link", copied:"Link copied", byYear:"Collapsed blocks by winter lost", ha:"ha", by:"by",
     yearNote:"Click a year to show it on the map. \"By 2023\" means between 2021 and 2023.",
     lostBy:"Lost by winter", sudden:"sudden loss", gradual:"gradual loss",
@@ -297,25 +303,25 @@ const T = {
     topTitle:"Highest-ranked blocks", topNote:"Ranked by fall in green score, as in the inspection list.",
     stripTitle:"Green score, winter by winter", notUsed:"Winter 2022 (hatched) is not used for dating.",
     pts:"points", change2:"Change 2020-21 to 2025-26", lostPlate:"Collapsed, lost by",
-    tip:"Block #{id} · green score {s}", about:"About the data", months:"December {a} to February {b}" },
+    tip:"Block #{id} · green score {s}", about:"About the data", colourBy:"Colour the map by", winterShown:"Winter shown on the map", keyGreen:"Colour key: green score", keyChange:"Colour key: change since 2020-21", keyLo:"0 bare sand", keyHi:"100 dense canopy", months:"December {a} to February {b}" },
   ar:{ name:"رصد المزارع", sub:"الظفرة", meta:"واحة ليوا · سنتينل-2 · فصول الشتاء 2020-2026", mapLbl:"خريطة كتل المزارع",
-    title:"واحة ليوا: تغيّر الغطاء النخيلي", lead:"كل مربع يمثّل نحو 4 هكتارات من الأراضي الزراعية. اللون يوضّح خضرة الغطاء النباتي المقاسة بالأقمار الصناعية شتاءً بعد شتاء.",
+    title:"واحة ليوا: تغيّر الغطاء النباتي في المزارع", lead:"كل مربع يمثّل نحو 4 هكتارات من الأراضي الزراعية. اللون يوضّح خضرة الغطاء النباتي المقاسة بالأقمار الصناعية شتاءً بعد شتاء.",
     green:"الخضرة حسب الشتاء", change:"التغيّر منذ 2020-2021", winter:"شتاء",
     less:"أقل خضرة", more:"أكثر خضرة", gain:"زيادة", loss:"فقدان الغطاء",
     blocks:"كتلة مزرعة", collapsed:"انهيار", other:"غير مُعلَّمة", mapped:"الكتل المرسومة",
-    note1:"تقدير من صور الأقمار الصناعية للغطاء النخيلي، وليس قياساً للملوحة. يوضّح أين تراجع الغطاء وليس السبب.",
+    note1:"تقدير من صور الأقمار الصناعية للغطاء النباتي الأخضر في المزارع. معظم مزارع ليوا نخيل تمر، لكن القمر الصناعي يرى كل الغطاء الأخضر وليس النخيل وحده. ليس قياساً للملوحة، ويوضّح أين تراجع الغطاء وليس السبب.",
     valTitle:"فحص أعمى",
     val:"قارنّا 30 كتلة بصور تاريخية، وصُنّفت قبل الاطلاع على العلامات. أظهرت 8 من 12 علامة «انهيار» فقداناً ظاهراً، وكانت 8 من 9 حالات فقدان ظاهر مُعلَّمة. العينة صغيرة وغير عشوائية. التراجع المتوسط (مستوى «مراقبة» السابق) لم يثبت، لذلك لا يُعلَّم.",
     note2:"قراءات شتاء 2022 منخفضة في كل المنطقة، لذلك لا تُستخدم كخط أساس.",
     note3:"يتضمن بيانات سنتينل من كوبرنيكوس بعد تعديلها (2020-2026).",
     back:"العودة إلى النظرة العامة", block:"كتلة مزرعة", base:"متوسط 2020-2021", recent:"متوسط 2025-2026",
     idx:"درجة الخضرة", sand:"مستوى الرمال الجرداء (0)", chartTitle:"درجة الخضرة شتاءً",
-    txt_collapsed:"تراجع الغطاء النخيلي في هذه الكتلة بشكل حاد منذ 2020-2021.",
+    txt_collapsed:"تراجع الغطاء النباتي في هذه الكتلة بشكل حاد منذ 2020-2021.",
     txt_moderate:"تراجع الغطاء هنا بشكل متوسط. في فحصنا الأعمى لم يظهر التراجع المتوسط كفقدان ظاهر في الصور، لذلك لا تُعلَّم هذه الكتلة.",
     txt_other:"غير مُعلَّمة كانهيار.",
     next:"من الأسباب المحتملة: الإجهاد المائي أو تراكم الملوحة أو الآفات أو إزالة الأشجار، ولا يستطيع القمر الصناعي التمييز بينها. الخطوة التالية: اسأل هيئة أبوظبي للزراعة والسلامة الغذائية (ADAFSA) عن فحص التربة ومياه الري، وتحقّق من الري والصرف في المزرعة.",
     nextTitle:"الخطوة التالية المقترحة",
-    score:"درجة الخضرة", scoreNote:"درجة الخضرة: 0 = رمال جرداء، 100 = غطاء نخيلي كثيف.", now:"الآن",
+    score:"درجة الخضرة", scoreNote:"درجة الخضرة: 0 = رمال جرداء، 100 = غطاء نباتي كثيف.", now:"الآن",
     copy:"نسخ الرابط", copied:"تم نسخ الرابط", byYear:"كتل الانهيار حسب سنة الفقدان", ha:"هكتار", by:"بحلول",
     yearNote:"اضغط على سنة لعرضها على الخريطة. «بحلول 2023» تعني بين 2021 و2023.",
     lostBy:"فُقد بحلول شتاء", sudden:"فقدان مفاجئ", gradual:"فقدان تدريجي",
@@ -340,7 +346,7 @@ const T = {
     topTitle:"الكتل الأعلى في الترتيب", topNote:"مرتبة حسب مقدار تراجع درجة الخضرة، كما في قائمة الفحص.",
     stripTitle:"درجة الخضرة شتاءً بعد شتاء", notUsed:"شتاء 2022 (المظلّل بخطوط) لا يُستخدم لتحديد سنة الفقدان.",
     pts:"نقطة", change2:"التغيّر من 2020-2021 إلى 2025-2026", lostPlate:"انهيار، فُقد بحلول",
-    tip:"كتلة #{id} · درجة الخضرة {s}", about:"عن البيانات", months:"ديسمبر {a} إلى فبراير {b}" }
+    tip:"كتلة #{id} · درجة الخضرة {s}", about:"عن البيانات", colourBy:"لوّن الخريطة حسب", winterShown:"الشتاء المعروض على الخريطة", keyGreen:"دليل الألوان: درجة الخضرة", keyChange:"دليل الألوان: التغيّر منذ 2020-2021", keyLo:"0 رمال جرداء", keyHi:"100 غطاء كثيف", months:"ديسمبر {a} إلى فبراير {b}" }
 };
 /* keep year ranges and #ids left-to-right inside Arabic text */
 Object.keys(T.ar).forEach(k=>{T.ar[k]=T.ar[k].replace(/#?\{id\}|#\d+|\d{4}-\d{2,4}/g,m=>"\u2066"+m+"\u2069")});
@@ -354,7 +360,7 @@ const IC={
   fwd:'<svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   alert:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>'
 };
-const MARK='<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#163828" transform="translate(16 16)"><path id="rf" d="M0 0C2.2-4.5 2.2-10 0-14.5C-2.2-10-2.2-4.5 0 0Z"/><use href="#rf" transform="rotate(45)"/><use href="#rf" transform="rotate(90)"/><use href="#rf" transform="rotate(135)"/><use href="#rf" transform="rotate(180)"/><use href="#rf" transform="rotate(225)"/><use href="#rf" transform="rotate(270)"/><use href="#rf" transform="rotate(315)"/></g></svg>';
+const MARK='<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#121815" transform="translate(16 16)"><path id="rf" d="M0 0C2.2-4.5 2.2-10 0-14.5C-2.2-10-2.2-4.5 0 0Z"/><use href="#rf" transform="rotate(45)"/><use href="#rf" transform="rotate(90)"/><use href="#rf" transform="rotate(135)"/><use href="#rf" transform="rotate(180)"/><use href="#rf" transform="rotate(225)"/><use href="#rf" transform="rotate(270)"/><use href="#rf" transform="rotate(315)"/></g></svg>';
 function dflag(p){return p.flag==="collapsed"?"collapsed":"other"}
 function wl(y){return String(y)}
 function iso(s){return "\u2066"+s+"\u2069"}
@@ -479,7 +485,7 @@ function renderOverview(){
     .sort((a,b)=>(b.baseline-b.recent)-(a.baseline-a.recent)).slice(0,5);
   const topRows=top.map((p,i)=>`<li><button data-id="${p.id}"><span class="n">${i+1}</span><span class="id">${hid(p.id)}</span>${strip(p,false)}<span class="d">${pair2(sc(p.baseline),sc(p.recent))}</span></button></li>`).join("");
   const steps=[0,1,2,3,4,5,6].map(k=> mode==="green"? greenT(k/6) : changeCol(-0.3+k*(1.1/6)));
-  const ll= mode==="green"? [t.less,t.more] : [t.gain,t.loss];
+  const ll= mode==="green"? [t.keyLo,t.keyHi] : [t.gain,t.loss];
   document.getElementById("panel").innerHTML=`
     <section class="sec">
       <h2>${t.title}</h2>
@@ -491,16 +497,19 @@ function renderOverview(){
       <p class="hint" id="qh">${t.findHint}</p><div id="findmsg" role="alert" aria-live="assertive"></div>
     </section>
     <section class="sec">
-      <div class="seg" role="group">
+      <span class="lbl">${t.colourBy}</span>
+      <div class="seg" role="group" aria-label="${t.colourBy}">
         <button id="m1" aria-pressed="${mode==="green"}">${t.green}</button>
         <button id="m2" aria-pressed="${mode==="change"}">${t.change}</button>
       </div>
       <div class="slider ${mode==="green"?"":"off"}">
+        <label class="lbl" for="yr">${t.winterShown}</label>
         <input id="yr" type="range" min="2020" max="2026" step="1" value="${year}" ${mode==="green"?"":"disabled"} aria-label="${t.winter}" aria-valuetext="${t.winter} ${wl(year)}">
         <div class="ticks">${YEARS.map(y=>`<button data-yr="${y}" class="${y===year?"on":""}" ${mode==="green"?"":"disabled"} tabindex="-1">${y}</button>`).join("")}</div>
       </div>
+      <div class="key"><span class="lbl">${mode==="green"?t.keyGreen:t.keyChange}</span>
       <div class="scale" aria-hidden="true">${steps.map(s=>`<i style="background:${s}"></i>`).join("")}</div>
-      <div class="scale-l"><span>${ll[0]}</span><span>${ll[1]}</span></div>
+      <div class="scale-l"><span>${ll[0]}</span><span>${ll[1]}</span></div></div>
     </section>
     <section class="sec">
       <dl class="tally">
@@ -585,7 +594,7 @@ function renderBlock(p){
     else window.prompt("",location.href)};
   document.getElementById("prt").onclick=()=>printReport(p);
   if(chart) chart.destroy();
-  const lineC= fl==="collapsed"? css("--rust") : css("--crown-2");
+  const lineC= fl==="collapsed"? css("--rust") : css("--data");
   const grid=css("--line-soft"), tick=css("--muted"), dune=css("--dune");
   Chart.defaults.font.family='"Readex Pro",system-ui,sans-serif';
   chart=new Chart(document.getElementById("ch"),{type:"line",
@@ -596,7 +605,7 @@ function renderBlock(p){
     options:{responsive:true,animation:{duration:500},layout:{padding:{left:6,right:6}},
       plugins:{title:{display:true,text:t.chartTitle,color:css("--ink"),font:{size:13,weight:"600"},align:"start"},
         legend:{position:"bottom",rtl:lang==="ar",labels:{color:tick,boxWidth:14,boxHeight:2,font:{size:11.5}}},
-        tooltip:{rtl:lang==="ar",backgroundColor:"#163828",titleColor:"#f1e3c6",bodyColor:"#f1e3c6"}},
+        tooltip:{rtl:lang==="ar",backgroundColor:"#121815",titleColor:"#f4f3ee",bodyColor:"#f4f3ee"}},
       scales:{x:{reverse:lang==="ar",ticks:{color:tick,font:{size:11}},grid:{display:false}},
         y:{min:0,max:100,position:lang==="ar"?"right":"left",ticks:{color:tick,stepSize:25,font:{size:11}},grid:{color:grid}}}}});
 }
