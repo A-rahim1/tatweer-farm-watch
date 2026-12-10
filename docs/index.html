@@ -4,103 +4,262 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Farm Watch Al Dhafra</title>
+<meta name="description" content="Satellite-measured palm canopy loss in the Liwa oasis, dated to a winter. Free public map from open Sentinel-2 data.">
+<meta name="theme-color" content="#163828">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23163828'/%3E%3Cg fill='%23E9C98F' transform='translate(16 16)'%3E%3Cpath id='f' d='M0 0C2 -4 2 -9 0 -13C-2 -9 -2 -4 0 0Z'/%3E%3Cuse href='%23f' transform='rotate(45)'/%3E%3Cuse href='%23f' transform='rotate(90)'/%3E%3Cuse href='%23f' transform='rotate(135)'/%3E%3Cuse href='%23f' transform='rotate(180)'/%3E%3Cuse href='%23f' transform='rotate(225)'/%3E%3Cuse href='%23f' transform='rotate(270)'/%3E%3Cuse href='%23f' transform='rotate(315)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="vendor/fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
+/* Readex Pro: SIL Open Font License, see vendor/fonts/OFL.txt */
+@font-face{font-family:"Readex Pro";font-style:normal;font-display:swap;font-weight:160 700;
+  src:url(vendor/fonts/readex-pro-arabic.woff2) format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Readex Pro";font-style:normal;font-display:swap;font-weight:160 700;
+  src:url(vendor/fonts/readex-pro-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 :root{
-  --bg:#f6f3ec; --panel:#fffdf8; --ink:#1f2a24; --muted:#5f6b63; --line:#ddd6c6;
-  --green:#2e7d4f; --amber:#d98a0b; --red:#c0392b; --accent:#1f5c3a; --err:#b3261e;
+  --crown:#163828; --crown-2:#1f4a35; --on-crown:#f1e3c6; --on-crown-2:#b4c6a6;
+  --ground:#efddbb; --ground-2:#e7cfa3; --field:#f7ead0; --line:#d0b07a; --line-soft:#ddc28f;
+  --ink:#1e2a21; --muted:#5a4c31; --link:#1f4a35;
+  --rust:#a3361b; --rust-tint:rgba(163,54,27,.11); --dune:#b06b28; --flat:#7c6e52;
+  --err:#9a2812; --err-tint:rgba(154,40,18,.09);
+  --map-bg:#d9c39a;
+  --r:6px;
+  color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#141a16; --panel:#1b231e; --ink:#eef2ee; --muted:#a3b0a6; --line:#2c3a31; --accent:#6fcf97; --err:#ff8a80; }
+  :root{
+    --crown:#0d1d15; --crown-2:#173527; --on-crown:#efe2c6; --on-crown-2:#9fb391;
+    --ground:#172a20; --ground-2:#1f3628; --field:#11231a; --line:#34503d; --line-soft:#2a4232;
+    --ink:#efe4cc; --muted:#c0b292; --link:#e6c48a;
+    --rust:#e2714d; --rust-tint:rgba(226,113,77,.14); --dune:#d99a55; --flat:#a5987b;
+    --err:#ff9c80; --err-tint:rgba(255,156,128,.1);
+    --map-bg:#26332a;
+    color-scheme:dark;
+  }
 }
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;
-  background:var(--panel);border-bottom:1px solid var(--line);height:52px}
-header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
-header h1 span{color:var(--muted);font-weight:450}
-#lang{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;
-  padding:5px 12px;cursor:pointer;font:inherit}
-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:minmax(0,1fr);height:calc(100% - 52px)}
-#map{height:100%;min-height:300px;background:#cfd8cf}
-aside{min-height:0;padding:16px;overflow:auto;background:var(--panel);border-left:1px solid var(--line)}
-[dir=rtl] aside{border-left:0;border-right:1px solid var(--line)}
-[dir=rtl] main{grid-template-columns:360px minmax(0,1fr)}
-[dir=rtl] #map{order:2}
-h2{font-size:16px;margin:0 0 6px;line-height:1.3}
-.sub{color:var(--muted);margin:0 0 14px}
-.seg{display:flex;gap:6px;margin:12px 0}
-.seg button{flex:1;padding:8px 6px;border:1px solid var(--line);background:transparent;color:var(--ink);
-  border-radius:8px;cursor:pointer;font:inherit;font-size:13.5px}
-.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-@media (prefers-color-scheme: dark){ .seg button.on{color:#0d1a12} }
-.row{display:flex;align-items:center;gap:10px;margin:10px 0}
-.row input[type=range]{flex:1}
-.year{font-weight:650;min-width:46px;text-align:center}
-.legend{height:10px;border-radius:5px;margin:6px 0 2px}
-.legend-l{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}
-.stat{border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
-.stat b{display:block;font-size:20px}
-.stat small{color:var(--muted);font-size:12px}
-.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
-.badge{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-weight:650;font-size:13px}
-.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
-.nums{display:flex;gap:18px;margin:8px 0}
-.nums div b{display:block;font-size:19px}
-.nums div small{color:var(--muted)}
-button.link{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font:inherit;text-decoration:underline}
-canvas{max-height:200px}
-.yrow{display:grid;grid-template-columns:78px 1fr 28px;align-items:center;gap:8px;width:100%;background:none;border:1px solid transparent;border-radius:8px;padding:4px 6px;margin:2px 0;color:var(--ink);cursor:pointer;font:inherit;font-size:13.5px;text-align:start}
-.yrow i{display:block;height:10px;border-radius:5px;background:var(--red);opacity:.85}
-.yrow.on{border-color:var(--line);background:rgba(192,57,43,.12)}
-.yrow b{text-align:end}
-.hint{color:var(--muted);font-size:12.5px;margin:6px 0 0}
-aside a{color:var(--accent)}
-.finder{display:flex;gap:6px;margin-top:8px}
-.finder input{flex:1;min-width:0;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit}
-.finder button{padding:7px 12px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;cursor:pointer;font:inherit}
-@media (prefers-color-scheme: dark){ .finder button{color:#0d1a12} }
-.errbox{display:flex;gap:8px;align-items:flex-start;border:2px solid var(--err);background:rgba(214,69,57,.14);color:var(--err);border-radius:8px;padding:8px 10px;margin-top:8px;font-weight:650;font-size:13.5px;line-height:1.4}
-.finder input.bad{border-color:var(--err);box-shadow:0 0 0 2px rgba(214,69,57,.35)}
+html,body{height:100%;margin:0}
+body{background:var(--ground);color:var(--ink);
+  font:400 15px/1.5 "Readex Pro",system-ui,"Segoe UI","Noto Sans Arabic",sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+::selection{background:var(--crown);color:var(--on-crown)}
+:focus-visible{outline:2px solid var(--dune);outline-offset:2px;border-radius:3px}
+button{font:inherit;color:inherit}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] svg.flip{transform:scaleX(-1)}
+
+/* ---------- shell ---------- */
+header{height:58px;display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--crown);color:var(--on-crown)}
+.mark{width:30px;height:30px;flex:none}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand h1{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--on-crown-2);font-size:14px;white-space:nowrap}
+.meta{margin-inline-start:auto;color:var(--on-crown-2);font-size:12.5px;white-space:nowrap}
+#lang{margin-inline-start:14px;border:1px solid rgba(241,227,198,.38);background:transparent;color:var(--on-crown);
+  border-radius:999px;padding:5px 14px;cursor:pointer;font-size:14px;transition:background .15s}
+#lang:hover{background:rgba(241,227,198,.1)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100% - 58px)}
+[dir=rtl] main{grid-template-columns:400px minmax(0,1fr)}
+[dir=rtl] .mapwrap{order:2}
+.mapwrap{position:relative;min-height:300px}
+#map{position:absolute;inset:0;background:var(--map-bg)}
+aside{min-height:0;overflow:auto;background:var(--ground);border-inline-start:1px solid var(--line);
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+aside::-webkit-scrollbar{width:10px} aside::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;border:3px solid var(--ground)}
+.sec{padding:18px 22px;border-bottom:1px solid var(--line-soft)}
+.sec:last-child{border-bottom:0}
+
+/* ---------- winter plate on the map ---------- */
+#plate{position:absolute;z-index:900;inset-block-end:22px;inset-inline-start:12px;background:var(--crown);color:var(--on-crown);
+  border-radius:var(--r);padding:8px 14px 9px;box-shadow:0 6px 18px rgba(10,24,16,.28);pointer-events:none;min-width:120px}
+#plate small{display:block;color:var(--on-crown-2);font-size:12px;line-height:1.3}
+#plate b{display:block;font-size:26px;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+#plate.lost b{color:#f0a184}
+
+/* ---------- type ---------- */
+h2{font-size:21px;line-height:1.25;font-weight:600;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:14.5px;font-weight:600;margin:0 0 10px}
+p{margin:0 0 10px}
+.lead{color:var(--muted);margin:0}
+.hint{color:var(--muted);font-size:13px;margin:8px 0 0;line-height:1.45}
+a,button.link{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+button.link{background:none;border:0;padding:0;cursor:pointer}
+
+/* ---------- find ---------- */
+.finder{display:flex;gap:8px}
+.finder input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--field);color:var(--ink);font:inherit;caret-color:var(--rust)}
+.finder input::placeholder{color:var(--muted);opacity:.85}
+.finder input:focus{outline:none;border-color:var(--crown-2);box-shadow:0 0 0 3px rgba(31,74,53,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:var(--r);border:1px solid var(--crown);
+  background:var(--crown);color:var(--on-crown);cursor:pointer;font-weight:500;transition:background .15s,transform .1s}
+.btn:hover{background:var(--crown-2)} .btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--ground-2)}
+.errbox{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--err);background:var(--err-tint);color:var(--err);border-radius:var(--r);
+  padding:9px 11px;margin-top:10px;font-weight:500;font-size:13.5px;line-height:1.45}
+.finder input.bad{border-color:var(--err);box-shadow:0 0 0 3px var(--err-tint)}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .finder input.shake{animation:shake .25s 2}
+.nearnote{margin:0 0 12px;padding:8px 11px;border:1px solid var(--line);border-radius:var(--r);background:var(--ground-2);font-size:13.5px}
+
+/* ---------- view switch + slider ---------- */
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r);padding:3px;background:var(--field)}
+.seg button{border:0;background:transparent;padding:7px 8px;border-radius:4px;cursor:pointer;font-size:13.5px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--crown);color:var(--on-crown);font-weight:500}
+.slider{margin-top:16px}
+.slider.off{opacity:.4}
+input[type=range]{width:100%;margin:0;accent-color:var(--crown);height:22px;cursor:pointer}
+.ticks{display:flex;justify-content:space-between;padding:0 2px;margin-top:2px}
+.ticks button{background:none;border:0;padding:2px 0;width:34px;font-size:12px;color:var(--muted);cursor:pointer;text-align:center}
+.ticks button.on{color:var(--ink);font-weight:600}
+.ticks button:disabled{cursor:default}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:14px;border-radius:3px;overflow:hidden}
+.scale i{height:12px}
+.scale-l{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-top:4px}
+
+/* ---------- tally ---------- */
+.tally{display:grid;grid-template-columns:repeat(3,1fr);margin:0}
+.tally div{padding:0 12px;border-inline-start:1px solid var(--line-soft)}
+.tally div:first-child{padding-inline-start:0;border:0}
+.tally dt{font-size:12.5px;color:var(--muted);line-height:1.3}
+.tally dd{margin:2px 0 0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.tally .c dd{color:var(--rust)}
+
+/* ---------- year bars ---------- */
+.yrow{display:grid;grid-template-columns:84px 1fr 28px;align-items:center;gap:10px;width:100%;background:none;border:1px solid transparent;
+  border-radius:4px;padding:5px 6px;margin:1px 0;cursor:pointer;font-size:13.5px;text-align:start;transition:background .12s}
+.yrow:hover{background:var(--ground-2)}
+.yrow i{display:block;height:12px;border-radius:2px;background:var(--rust)}
+.yrow.on{background:var(--rust-tint);border-color:var(--rust)}
+.yrow b{text-align:end;font-weight:600}
+
+/* ---------- ranked rows ---------- */
+.rank{list-style:none;margin:0;padding:0}
+.rank button{display:grid;grid-template-columns:22px 52px 1fr 66px;align-items:center;gap:10px;width:100%;padding:7px 6px;background:none;border:0;
+  border-bottom:1px solid var(--line-soft);cursor:pointer;text-align:start;font-size:13.5px;transition:background .12s}
+.rank li:last-child button{border-bottom:0}
+.rank button:hover{background:var(--ground-2)}
+.rank .n{color:var(--muted);font-size:12px}
+.rank .id{font-weight:600}
+.rank .d{text-align:end;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.dl{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:500}
+
+/* ---------- winter strip (signature) ---------- */
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.strip .t{position:relative;border-radius:3px;height:12px;font-style:normal}
+.strip.big .t{height:46px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;font-size:13px;font-weight:600}
+.strip .t.nu{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.0) 0 4px,rgba(255,255,255,.55) 4px 6px)}
+.strip.big .t.lost::after{content:"";position:absolute;inset-inline:0;bottom:-7px;height:3px;border-radius:2px;background:var(--rust)}
+.strip-y{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:10px;font-size:11.5px;color:var(--muted);text-align:center}
+.strip-y span.lost{color:var(--rust);font-weight:600}
+@media (prefers-reduced-motion: no-preference){
+  .strip.big.grow .t{animation:rise .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--k) * 55ms);transform-origin:bottom}
+  @keyframes rise{from{transform:scaleY(.35);opacity:.45}to{transform:none;opacity:1}}
+}
+
+/* ---------- block view ---------- */
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;color:var(--link);font-size:14px}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.bhead h2{font-size:27px;margin:0}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap}
+.badge.collapsed{background:var(--rust);color:#fff3ea}
+.badge.other{border:1px solid var(--line);color:var(--muted)}
+.lossline{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:10px}
+.lossline b{color:var(--rust);font-weight:600}
+.pair{display:flex;align-items:center;gap:16px;margin:18px 0 0}
+.pair div b{display:block;font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.pair div small{color:var(--muted);font-size:12.5px}
+.pair .arr{color:var(--muted)}
+.pair .delta{margin-inline-start:auto;text-align:end}
+.pair .delta b{font-size:18px}
+.pair .delta.down b{color:var(--rust)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.tint{border:1px solid var(--line);background:var(--ground-2);border-radius:var(--r);padding:12px 14px;font-size:14px}
+canvas{max-height:220px}
+.notes{font-size:12.5px;color:var(--muted)}
+.notes p{margin:0 0 8px}
+
+/* ---------- leaflet in the world ---------- */
+.leaflet-container{font-family:"Readex Pro",system-ui,sans-serif}
+.leaflet-bar,.leaflet-touch .leaflet-bar{border:0;box-shadow:0 4px 14px rgba(10,24,16,.25);border-radius:var(--r);overflow:hidden}
+.leaflet-bar a,.leaflet-touch .leaflet-bar a{background:var(--crown);color:var(--on-crown);border-bottom:1px solid rgba(241,227,198,.18);font:400 20px/30px "Readex Pro",sans-serif}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--crown-2);color:var(--on-crown)}
+.leaflet-bar a.leaflet-disabled{background:var(--crown);color:rgba(241,227,198,.35)}
+.leaflet-control-layers,.leaflet-touch .leaflet-control-layers{border:0;border-radius:var(--r);background:var(--crown);color:var(--on-crown);box-shadow:0 4px 14px rgba(10,24,16,.25)}
+.leaflet-control-layers-toggle,.leaflet-retina .leaflet-control-layers-toggle,.leaflet-touch .leaflet-control-layers-toggle{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1e3c6' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 2.5 8 12 13l9.5-5z'/%3E%3Cpath d='m2.5 12 9.5 5 9.5-5M2.5 16l9.5 5 9.5-5'/%3E%3C/svg%3E");
+  background-size:22px 22px;width:40px;height:40px}
+.leaflet-control-layers-expanded{padding:8px 12px;color:var(--on-crown);background:var(--crown);font-size:13.5px}
+.leaflet-control-layers label{font-size:13.5px;margin:2px 0}
+.leaflet-control-layers-selector{accent-color:#e9c98f}
+.leaflet-container .leaflet-control-attribution{background:rgba(22,56,40,.82);color:#d8ccb0;font-size:11px;border-start-start-radius:4px}
+.leaflet-container .leaflet-control-attribution a{color:#f1e3c6}
+.leaflet-tooltip.tip{background:var(--crown);color:var(--on-crown);border:0;border-radius:4px;padding:4px 9px;font-size:12.5px;box-shadow:0 4px 12px rgba(10,24,16,.3)}
+.leaflet-tooltip.tip::before{display:none}
+
+/* ---------- print report ---------- */
 #report{display:none}
 @media print{
   header,main{display:none!important}
-  html,body{height:auto;background:#fff;color:#000}
-  #report{display:block;padding:18px;font-size:13px;line-height:1.5;color:#000;background:#fff}
-  #report h2{font-size:20px} #report img{max-width:100%} #report table{border-collapse:collapse;margin:8px 0}
-  #report td{padding:3px 14px 3px 0;vertical-align:top} #report .rn{color:#444;font-size:12px}
+  html,body{height:auto;background:#fff;color:#111}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #report{display:block;padding:6px 4px;font-size:12.5px;line-height:1.5;color:#111;background:#fff}
+  #report .rh{display:flex;align-items:center;gap:10px;border-bottom:3px solid #163828;padding-bottom:8px;margin-bottom:12px}
+  #report .rh svg{width:26px;height:26px}
+  #report .rh span{font-size:12px;color:#555}
+  #report h2{font-size:22px;margin:0 0 4px}
+  #report img{max-width:100%;max-height:230px}
+  #report table{border-collapse:collapse;margin:10px 0;width:100%}
+  #report td{padding:5px 14px 5px 0;vertical-align:top;border-bottom:1px solid #e5dcc8}
+  [dir=rtl] #report td,#report[dir=rtl] td{padding:5px 0 5px 14px}
+  #report td:first-child{width:30%;font-weight:600}
+  #report .rn{color:#555;font-size:11px}
+  #report .strip{max-width:420px;margin:6px 0 2px}
+  #report .strip-y{max-width:420px;color:#555}
+  #report .strip.big .t{height:34px;font-size:12px}
 }
+
+/* ---------- small screens ---------- */
+@media (max-width:900px){ .meta{display:none} }
 @media (max-width:760px){
-  main{grid-template-columns:minmax(0,1fr);grid-template-rows:55% 45%}
-  [dir=rtl] main{grid-template-columns:minmax(0,1fr)}
-  [dir=rtl] #map{order:0}
-  aside{border-left:0;border-top:1px solid var(--line)}
+  header{height:54px;padding:0 14px}
+  .brand span{display:none}
+  main,[dir=rtl] main{grid-template-columns:minmax(0,1fr);grid-template-rows:52% 48%;height:calc(100% - 54px)}
+  [dir=rtl] .mapwrap{order:0}
+  aside{border-inline-start:0;border-top:1px solid var(--line)}
+  .sec{padding:16px}
+  #plate{inset-block-end:14px;padding:6px 11px 7px;min-width:0}
+  #plate b{font-size:20px}
 }
 </style>
 </head>
 <body>
 <header>
-  <h1>Farm Watch <span id="t-sub">Al Dhafra</span></h1>
-  <button id="lang" aria-label="language">العربية</button>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="#e9c98f" transform="translate(16 16)">
+    <path id="frond" d="M0 0C2.2-4.5 2.2-10 0-14.5C-2.2-10-2.2-4.5 0 0Z"/>
+    <use href="#frond" transform="rotate(45)"/><use href="#frond" transform="rotate(90)"/><use href="#frond" transform="rotate(135)"/>
+    <use href="#frond" transform="rotate(180)"/><use href="#frond" transform="rotate(225)"/><use href="#frond" transform="rotate(270)"/><use href="#frond" transform="rotate(315)"/>
+    <circle r="2.6" fill="#163828"/></g></svg>
+  <div class="brand"><h1 id="t-name">Farm Watch</h1><span id="t-sub">Al Dhafra</span></div>
+  <div class="meta" id="t-meta"></div>
+  <button id="lang" lang="ar">العربية</button>
 </header>
 <main>
-  <div id="map"></div>
-  <aside id="panel"></aside>
+  <div class="mapwrap"><div id="map" role="region" aria-label="Map"></div><div id="plate" aria-hidden="true"></div></div>
+  <aside id="panel" aria-live="polite"></aside>
 </main>
 <div id="report"></div>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script>
 const T = {
-  en:{ sub:"Al Dhafra",
+  en:{ name:"Farm Watch", sub:"Al Dhafra", meta:"Liwa oasis · Sentinel-2 · winters 2020-2026", mapLbl:"Map of farm blocks",
     title:"Liwa oasis: palm canopy change", lead:"Each square is about 4 hectares of farmland. Colour shows satellite-measured canopy greenness, winter by winter.",
     green:"Greenness by winter", change:"Change since 2020-21", winter:"Winter",
     less:"Less green", more:"More green", gain:"Gain", loss:"Canopy lost",
-    blocks:"farm blocks", collapsed:"Collapsed", other:"Not flagged",
+    blocks:"farm blocks", collapsed:"Collapsed", other:"Not flagged", mapped:"Blocks mapped",
     note1:"Satellite estimate of palm canopy, not a salinity reading. It shows where canopy has fallen, not why.",
     valTitle:"Blind check",
     val:"We compared 30 blocks with historical imagery, labelled before seeing the flags. 8 of 12 collapsed flags showed visible loss, and 8 of 9 visible losses were flagged. The sample is small and not random. Moderate falls (an earlier \"watch\" level) did not hold up, so they are not flagged.",
@@ -112,8 +271,9 @@ const T = {
     txt_moderate:"Canopy has fallen moderately here. In our blind check, moderate falls did not show up as visible loss, so this block is not flagged.",
     txt_other:"Not flagged as collapsed.",
     next:"Possible causes include water stress, salt build-up, pests or clearing. The satellite cannot tell which. Next step: ask ADAFSA about soil and irrigation-water testing, and check irrigation and drainage on the plot.",
+    nextTitle:"Suggested next step",
     score:"Green score", scoreNote:"Green score: 0 = bare sand, 100 = dense palm canopy.", now:"now",
-    copy:"Copy link to this block", copied:"Link copied", byYear:"Collapsed blocks by winter lost", ha:"ha", by:"by",
+    copy:"Copy link", copied:"Link copied", byYear:"Collapsed blocks by winter lost", ha:"ha", by:"by",
     yearNote:"Click a year to show it on the map. \"By 2023\" means between 2021 and 2023.",
     lostBy:"Lost by winter", sudden:"sudden loss", gradual:"gradual loss",
     window:"Winter 2022 is not used, so this means between winter 2021 and 2023.",
@@ -130,15 +290,19 @@ const T = {
     cmpWorse:"This block fell much more than its neighbours.",
     cmpSame:"Neighbouring blocks fell by a similar amount, so this may be an area-wide effect.",
     cmpOk:"This block has not fallen more than its neighbours.",
-    print:"Print or save report (PDF)", repTitle:"Farm block report", repCoord:"Centre of block",
+    print:"Print report (PDF)", repTitle:"Farm block report", repCoord:"Centre of block",
     repMaps:"Open in Google Maps", repGen:"Generated", repChecks:"Suggested checks",
     repMethod:"Method: median winter (December to February) vegetation index from Sentinel-2 images, per 200 m block, 2020-2026. It measures canopy only, not salinity, and cannot tell the cause of a loss.",
-    nodata:"no data" },
-  ar:{ sub:"الظفرة",
+    nodata:"no data",
+    topTitle:"Highest-ranked blocks", topNote:"Ranked by fall in green score, as in the inspection list.",
+    stripTitle:"Green score, winter by winter", notUsed:"Winter 2022 (hatched) is not used for dating.",
+    pts:"points", change2:"Change 2020-21 to 2025-26", lostPlate:"Collapsed, lost by",
+    tip:"Block #{id} · green score {s}", about:"About the data", months:"December {a} to February {b}" },
+  ar:{ name:"رصد المزارع", sub:"الظفرة", meta:"واحة ليوا · سنتينل-2 · فصول الشتاء 2020-2026", mapLbl:"خريطة كتل المزارع",
     title:"واحة ليوا: تغيّر الغطاء النخيلي", lead:"كل مربع يمثّل نحو 4 هكتارات من الأراضي الزراعية. اللون يوضّح خضرة الغطاء النباتي المقاسة بالأقمار الصناعية شتاءً بعد شتاء.",
     green:"الخضرة حسب الشتاء", change:"التغيّر منذ 2020-2021", winter:"شتاء",
     less:"أقل خضرة", more:"أكثر خضرة", gain:"زيادة", loss:"فقدان الغطاء",
-    blocks:"كتلة مزرعة", collapsed:"انهيار", other:"غير مُعلَّمة",
+    blocks:"كتلة مزرعة", collapsed:"انهيار", other:"غير مُعلَّمة", mapped:"الكتل المرسومة",
     note1:"تقدير من صور الأقمار الصناعية للغطاء النخيلي، وليس قياساً للملوحة. يوضّح أين تراجع الغطاء وليس السبب.",
     valTitle:"فحص أعمى",
     val:"قارنّا 30 كتلة بصور تاريخية، وصُنّفت قبل الاطلاع على العلامات. أظهرت 8 من 12 علامة «انهيار» فقداناً ظاهراً، وكانت 8 من 9 حالات فقدان ظاهر مُعلَّمة. العينة صغيرة وغير عشوائية. التراجع المتوسط (مستوى «مراقبة» السابق) لم يثبت، لذلك لا يُعلَّم.",
@@ -150,8 +314,9 @@ const T = {
     txt_moderate:"تراجع الغطاء هنا بشكل متوسط. في فحصنا الأعمى لم يظهر التراجع المتوسط كفقدان ظاهر في الصور، لذلك لا تُعلَّم هذه الكتلة.",
     txt_other:"غير مُعلَّمة كانهيار.",
     next:"من الأسباب المحتملة: الإجهاد المائي أو تراكم الملوحة أو الآفات أو إزالة الأشجار، ولا يستطيع القمر الصناعي التمييز بينها. الخطوة التالية: اسأل هيئة أبوظبي للزراعة والسلامة الغذائية (ADAFSA) عن فحص التربة ومياه الري، وتحقّق من الري والصرف في المزرعة.",
+    nextTitle:"الخطوة التالية المقترحة",
     score:"درجة الخضرة", scoreNote:"درجة الخضرة: 0 = رمال جرداء، 100 = غطاء نخيلي كثيف.", now:"الآن",
-    copy:"نسخ رابط هذه الكتلة", copied:"تم نسخ الرابط", byYear:"كتل الانهيار حسب سنة الفقدان", ha:"هكتار", by:"بحلول",
+    copy:"نسخ الرابط", copied:"تم نسخ الرابط", byYear:"كتل الانهيار حسب سنة الفقدان", ha:"هكتار", by:"بحلول",
     yearNote:"اضغط على سنة لعرضها على الخريطة. «بحلول 2023» تعني بين 2021 و2023.",
     lostBy:"فُقد بحلول شتاء", sudden:"فقدان مفاجئ", gradual:"فقدان تدريجي",
     window:"شتاء 2022 غير مستخدم، لذلك يعني ذلك بين شتاء 2021 وشتاء 2023.",
@@ -168,14 +333,37 @@ const T = {
     cmpWorse:"تراجعت هذه الكتلة أكثر بكثير من الكتل المجاورة.",
     cmpSame:"تراجعت الكتل المجاورة بمقدار مشابه، لذلك قد يكون التأثير على مستوى المنطقة.",
     cmpOk:"لم تتراجع هذه الكتلة أكثر من الكتل المجاورة.",
-    print:"طباعة التقرير أو حفظه (PDF)", repTitle:"تقرير كتلة مزرعة", repCoord:"مركز الكتلة",
+    print:"طباعة التقرير (PDF)", repTitle:"تقرير كتلة مزرعة", repCoord:"مركز الكتلة",
     repMaps:"افتح في خرائط جوجل", repGen:"تاريخ الإنشاء", repChecks:"فحوصات مقترحة",
     repMethod:"الطريقة: وسيط مؤشر الغطاء النباتي في الشتاء (ديسمبر إلى فبراير) من صور سنتينل-2 لكل كتلة بطول 200 م، 2020-2026. يقيس الغطاء فقط وليس الملوحة، ولا يحدد سبب الفقدان.",
-    nodata:"لا توجد بيانات" }
+    nodata:"لا توجد بيانات",
+    topTitle:"الكتل الأعلى في الترتيب", topNote:"مرتبة حسب مقدار تراجع درجة الخضرة، كما في قائمة الفحص.",
+    stripTitle:"درجة الخضرة شتاءً بعد شتاء", notUsed:"شتاء 2022 (المظلّل بخطوط) لا يُستخدم لتحديد سنة الفقدان.",
+    pts:"نقطة", change2:"التغيّر من 2020-2021 إلى 2025-2026", lostPlate:"انهيار، فُقد بحلول",
+    tip:"كتلة #{id} · درجة الخضرة {s}", about:"عن البيانات", months:"ديسمبر {a} إلى فبراير {b}" }
 };
+/* keep year ranges and #ids left-to-right inside Arabic text */
+Object.keys(T.ar).forEach(k=>{T.ar[k]=T.ar[k].replace(/#?\{id\}|#\d+|\d{4}-\d{2,4}/g,m=>"\u2066"+m+"\u2069")});
 const YEARS=[2020,2021,2022,2023,2024,2025,2026];
-const FLAGCOL={collapsed:"#c0392b",other:"#7a8a80"};
+const IC={
+  search:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>',
+  back:'<svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  dl:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
+  link:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
+  print:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17H4.5V10.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V17H17"/><path d="M7 14h10v6.5H7z"/></svg>',
+  fwd:'<svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  alert:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>'
+};
+const MARK='<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#163828" transform="translate(16 16)"><path id="rf" d="M0 0C2.2-4.5 2.2-10 0-14.5C-2.2-10-2.2-4.5 0 0Z"/><use href="#rf" transform="rotate(45)"/><use href="#rf" transform="rotate(90)"/><use href="#rf" transform="rotate(135)"/><use href="#rf" transform="rotate(180)"/><use href="#rf" transform="rotate(225)"/><use href="#rf" transform="rotate(270)"/><use href="#rf" transform="rotate(315)"/></g></svg>';
 function dflag(p){return p.flag==="collapsed"?"collapsed":"other"}
+function wl(y){return String(y)}
+function iso(s){return "\u2066"+s+"\u2069"}
+function arr(){return lang==="ar"?" ← ":" → "}
+function pair2(a,b){return lang==="ar"? iso(b)+arr()+iso(a) : a+arr()+b}
+function hid(id){return iso("#"+id)}
+function signed(d){return iso((d>0?"+":d<0?"−":"")+Math.abs(d))}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
 let lang="en", mode="green", year=2026, hy=null, data=null, layer=null, selId=null, chart=null;
 const layers={}, cen={};
 let pin=null;
@@ -194,16 +382,17 @@ function neighStats(p){
 function goBlock(f,pt){
   renderBlock(f.properties); map.fitBounds(layers[f.properties.id].getBounds(),{maxZoom:17});
   if(pin){map.removeLayer(pin); pin=null}
-  if(pt) pin=L.circleMarker(pt,{radius:7,color:"#fff",weight:2,fillColor:"#1f6feb",fillOpacity:1}).addTo(map);
+  if(pt) pin=L.circleMarker(pt,{radius:7,color:"#fff",weight:2.5,fillColor:"#b06b28",fillOpacity:1}).addTo(map);
 }
-function findClear(){const m=document.getElementById("findmsg"); if(m) m.innerHTML=""; const i=document.getElementById("q"); if(i) i.classList.remove("bad","shake")}
+function findClear(){const m=document.getElementById("findmsg"); if(m) m.innerHTML=""; const i=document.getElementById("q"); if(i){i.classList.remove("bad","shake"); i.removeAttribute("aria-invalid")}}
 function findErr(txt){
-  const m=document.getElementById("findmsg"); m.innerHTML='<div class="errbox"><span>&#9888;</span><span></span></div>';
-  m.querySelector("span:last-child").textContent=txt;
-  const i=document.getElementById("q"); i.classList.remove("shake"); i.classList.add("bad"); void i.offsetWidth; i.classList.add("shake");
+  const m=document.getElementById("findmsg"); m.innerHTML='<div class="errbox">'+IC.alert+'<span></span></div>';
+  m.querySelector("span").textContent=txt;
+  const i=document.getElementById("q"); i.classList.remove("shake"); i.classList.add("bad"); i.setAttribute("aria-invalid","true"); void i.offsetWidth; i.classList.add("shake");
 }
 function findFarm(q){
   const t=T[lang]; q=q.trim(); findClear();
+  if(!q){findErr(t.findNone); return}
   if(/https?:|www\.|goo\.gl|maps\./i.test(q)){findErr(t.findLink); return}
   let m=q.match(/^#?(\d{1,5})$/);
   if(m){const f=data.features.find(x=>x.properties.id===+m[1]); if(f){goBlock(f,null)} else findErr(t.findNone); return}
@@ -216,32 +405,32 @@ function findFarm(q){
   if(hit){goBlock(hit,pt); return}
   let best=null, bd=1e9;
   data.features.forEach(f=>{const d=dist(pt,cen[f.properties.id]); if(d<bd){bd=d;best=f}});
-  if(best&&bd<=1000){goBlock(best,pt); document.getElementById("panel").insertAdjacentHTML("afterbegin",'<p class="hint">'+t.findNear.replace("{d}",Math.round(bd))+'</p>')}
+  if(best&&bd<=1000){goBlock(best,pt); document.getElementById("bsec").insertAdjacentHTML("afterbegin",'<p class="nearnote">'+t.findNear.replace("{d}",Math.round(bd))+'</p>')}
   else findErr(t.findFar);
-}
-function printReport(p){
-  const t=T[lang], fl=dflag(p), c=cen[p.id], nb=neighStats(p);
-  const img=chart?chart.toBase64Image():"";
-  const gm="https://www.google.com/maps?q="+c[0].toFixed(5)+","+c[1].toFixed(5)+"&z=18&t=k";
-  const el=document.getElementById("report"); el.dir=lang==="ar"?"rtl":"ltr";
-  el.innerHTML=`<h2>${t.repTitle} #${p.id}</h2>
-    <p class="rn">${t.title} &middot; ${t.repGen}: ${new Date().toISOString().slice(0,10)}</p>
-    <table>
-      <tr><td><b>${t[fl]}</b></td><td>${fl==="collapsed"?t.txt_collapsed:t.txt_other}</td></tr>
-      ${p.loss_year?`<tr><td><b>${t.lostBy} ${p.loss_year}</b></td><td>${t[p.loss_type]}${p.loss_year===2023?" &middot; "+t.window:""}</td></tr>`:""}
-      <tr><td><b>${t.score}</b></td><td>${sc(p.baseline)} (${t.base}) &rarr; ${sc(p.recent)} (${t.recent})</td></tr>
-      <tr><td><b>${t.repCoord}</b></td><td>${c[0].toFixed(5)}, ${c[1].toFixed(5)}<br>${t.repMaps}: ${gm}</td></tr>
-      ${nb?`<tr><td><b>${t.neighTitle}</b></td><td>${t.neighLine.replace("{n}",nb.n).replace("{b}",nb.b).replace("{r}",nb.r)} ${t[nb.cmp]}</td></tr>`:""}
-    </table>
-    ${img?`<img src="${img}" alt="">`:""}
-    ${fl==="collapsed"?`<p><b>${t.repChecks}</b><br>${t.next}</p>`:""}
-    <p>${t.valTitle}: ${t.val}</p>
-    <p class="rn">${t.repMethod}<br>${t.note3}<br>${location.origin}${location.pathname}#block=${p.id}</p>`;
-  window.print();
 }
 function sc(v){return v==null?null:Math.round(Math.max(0,Math.min(1,(v-0.1)/0.6))*100)}
 function setHash(id){try{history.replaceState(null,"",id==null?location.pathname+location.search:"#block="+id)}catch(e){}}
 
+/* ---------- colour ---------- */
+function lerp(a,b,t){return Math.round(a+(b-a)*t)}
+function mix(c1,c2,t){return "rgb("+[0,1,2].map(i=>lerp(c1[i],c2[i],t)).join(",")+")"}
+const SAND=[236,214,168], MIDG=[132,150,84], CROWN=[22,76,46];
+function greenT(t){t=Math.max(0,Math.min(1,t)); return t<0.5? mix(SAND,MIDG,t/0.5) : mix(MIDG,CROWN,(t-0.5)/0.5)}
+function greenCol(v){ if(v==null) return "#8a8170"; return greenT((v-0.1)/0.6) }
+function changeCol(r){
+  const t=Math.max(-0.3,Math.min(0.8,r));
+  if(t<=0) return mix([40,110,66],[238,224,190],(t+0.3)/0.3);
+  return t<0.4? mix([238,224,190],[214,142,64],t/0.4): mix([214,142,64],[163,54,27],(t-0.4)/0.4);
+}
+function inkOn(v){return v!=null && (v-0.1)/0.6>0.45 ? "#f6ecd6" : "#2a2416"}
+function strip(p,big){
+  return '<div class="strip'+(big?' big grow':'')+'">'+YEARS.map((y,k)=>{
+    const v=p["w"+y], cls=(y===2022?" nu":"")+(y===p.loss_year?" lost":"");
+    return '<i class="t'+cls+'" style="--k:'+k+';background-color:'+greenCol(v)+';color:'+inkOn(v)+'">'+(big?(v==null?"–":sc(v)):"")+'</i>';
+  }).join("")+'</div>'+(big?'<div class="strip-y">'+YEARS.map(y=>'<span'+(y===p.loss_year?' class="lost"':'')+'>'+wl(y)+'</span>').join("")+'</div>':"");
+}
+
+/* ---------- map ---------- */
 const map=L.map("map",{zoomControl:true});
 const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
   {maxZoom:18,attribution:"Imagery: Esri, Maxar, Earthstar Geographics"});
@@ -250,132 +439,221 @@ const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
 sat.addTo(map);
 L.control.layers({"Satellite":sat,"Map":osm},null,{position:"topleft"}).addTo(map);
 
-function lerp(a,b,t){return Math.round(a+(b-a)*t)}
-function mix(c1,c2,t){return "rgb("+[0,1,2].map(i=>lerp(c1[i],c2[i],t)).join(",")+")"}
-function greenCol(v){
-  if(v==null) return "#888";
-  const t=Math.max(0,Math.min(1,(v-0.1)/0.6));
-  return mix([232,217,168],[16,100,44],t);
-}
-function changeCol(r){
-  const t=Math.max(-0.3,Math.min(0.8,r));
-  if(t<=0) return mix([46,125,79],[235,235,200],(t+0.3)/0.3);
-  return t<0.4? mix([235,235,200],[217,138,11],t/0.4): mix([217,138,11],[192,57,43],(t-0.4)/0.4);
-}
 function styleFor(f){
-  const p=f.properties;
+  const p=f.properties, sel=p.id===selId;
   if(hy!=null){
-    const hit=p.loss_year===hy, sel2=p.id===selId;
-    return {fillColor:hit?"#c0392b":"#888",fillOpacity:hit?0.8:0.1,color:(sel2||hit)?"#fff":"#000",weight:sel2?3:(hit?2:0.2),opacity:(sel2||hit)?1:0.2};
+    const hit=p.loss_year===hy;
+    return {fillColor:hit?"#a3361b":"#20180c",fillOpacity:hit?0.85:0.18,color:sel?"#f1e3c6":(hit?"#fff2e6":"#000"),weight:sel?3:(hit?2:0.2),opacity:(sel||hit)?1:0.15};
   }
   const col= mode==="green"? greenCol(p["w"+year]) : changeCol(p.rel_adj);
-  const sel= p.id===selId;
-  return {fillColor:col,fillOpacity:0.62,color:sel?"#fff":"#000",weight:sel?3:0.3,opacity:sel?1:0.35};
+  return {fillColor:col,fillOpacity:0.68,color:sel?"#fff":"#1b1408",weight:sel?3:0.35,opacity:sel?1:0.4};
 }
-function restyle(){ if(layer) layer.setStyle(styleFor); }
+let hits=null;
+function markHits(){
+  if(hits){map.removeLayer(hits); hits=null}
+  if(hy==null||!data) return;
+  hits=L.layerGroup(data.features.filter(f=>f.properties.loss_year===hy).map(f=>
+    L.circleMarker(cen[f.properties.id],{radius:8,color:"#f6ead2",weight:2.5,fillColor:"#a3361b",fillOpacity:1})
+     .bindTooltip(T[lang].tip.replace("{id}",f.properties.id).replace("{s}",sc(f.properties.recent)??"–"),{className:"tip",direction:"top",offset:[0,-8]})
+     .on("click",()=>goBlock(f,null)))).addTo(map);
+}
+function restyle(){ if(layer) layer.setStyle(styleFor); markHits(); plate(); }
+function plate(){
+  const t=T[lang], el=document.getElementById("plate");
+  el.classList.toggle("lost",hy!=null);
+  if(hy!=null) el.innerHTML="<small>"+t.lostPlate+"</small><b>"+t.winter+" "+hy+"</b>";
+  else if(mode==="green") el.innerHTML="<small>"+t.months.replace("{a}",year-1).replace("{b}",year)+"</small><b>"+t.winter+" "+year+"</b>";
+  else el.innerHTML="<small>"+t.change2+"</small><b>"+pair2("2020-21","2025-26")+"</b>";
+}
 
-function fmt(v){return v==null?"-":v.toFixed(2)}
+/* ---------- overview ---------- */
 function renderOverview(){
   selId=null; setHash(null); restyle();
+  if(chart){chart.destroy(); chart=null}
   const t=T[lang]; const c={collapsed:0,other:0};
   data.features.forEach(f=>c[dflag(f.properties)]++);
   const yc={}; data.features.forEach(f=>{const y=f.properties.loss_year; if(y) yc[y]=(yc[y]||0)+1});
   const ys=Object.keys(yc).map(Number).sort(); const ymax=Math.max(1,...ys.map(y=>yc[y]));
-  const rows=ys.map(y=>`<button class="yrow ${hy===y?"on":""}" data-y="${y}"><span>${t.by} ${y}</span><i style="width:${Math.round(yc[y]/ymax*100)}%"></i><b>${yc[y]}</b></button>`).join("");
-  const legendGrad= mode==="green"
-    ? "linear-gradient(90deg,rgb(232,217,168),rgb(16,100,44))"
-    : "linear-gradient(90deg,rgb(46,125,79),rgb(235,235,200),rgb(217,138,11),rgb(192,57,43))";
+  const rows=ys.map(y=>`<button class="yrow ${hy===y?"on":""}" data-y="${y}" aria-pressed="${hy===y}"><span>${t.by} ${y}</span><i style="width:${Math.round(yc[y]/ymax*100)}%"></i><b>${yc[y]}</b></button>`).join("");
+  const top=data.features.map(f=>f.properties).filter(p=>p.flag==="collapsed"&&p.baseline!=null&&p.recent!=null)
+    .sort((a,b)=>(b.baseline-b.recent)-(a.baseline-a.recent)).slice(0,5);
+  const topRows=top.map((p,i)=>`<li><button data-id="${p.id}"><span class="n">${i+1}</span><span class="id">${hid(p.id)}</span>${strip(p,false)}<span class="d">${pair2(sc(p.baseline),sc(p.recent))}</span></button></li>`).join("");
+  const steps=[0,1,2,3,4,5,6].map(k=> mode==="green"? greenT(k/6) : changeCol(-0.3+k*(1.1/6)));
   const ll= mode==="green"? [t.less,t.more] : [t.gain,t.loss];
   document.getElementById("panel").innerHTML=`
-    <h2>${t.title}</h2>
-    <p class="sub">${t.lead}</p>
-    <div class="box"><b>${t.find}</b>
-      <div class="finder"><input id="q" type="text" placeholder="${t.findPh}" autocomplete="off"><button id="qgo">${t.findGo}</button></div>
-      <p class="hint">${t.findHint}</p><div id="findmsg" role="alert" aria-live="assertive"></div></div>
-    <div class="seg">
-      <button id="m1" class="${mode==="green"?"on":""}">${t.green}</button>
-      <button id="m2" class="${mode==="change"?"on":""}">${t.change}</button>
-    </div>
-    <div class="row" style="${mode==="green"?"":"opacity:.35"}">
-      <span>${t.winter}</span>
-      <input id="yr" type="range" min="2020" max="2026" step="1" value="${year}" ${mode==="green"?"":"disabled"}>
-      <span class="year" id="yv">${year}</span>
-    </div>
-    <div class="legend" style="background:${legendGrad}"></div>
-    <div class="legend-l"><span>${ll[0]}</span><span>${ll[1]}</span></div>
-    <div class="stats">
-      <div class="stat"><b style="color:${FLAGCOL.collapsed}">${c.collapsed}</b><small>${t.collapsed}</small></div>
-      <div class="stat"><b style="color:${FLAGCOL.other}">${c.other.toLocaleString()}</b><small>${t.other}</small></div>
-    </div>
-    <div class="sub" style="margin:0">${data.features.length.toLocaleString()} ${t.blocks}</div>
-    <div class="box"><b>${t.byYear}</b><br><small>${c.collapsed} ${t.blocks} &middot; ${c.collapsed*4} ${t.ha}</small>${rows}<p class="hint">${t.yearNote}</p></div>
-    <p><a href="data/inspection_list.csv" download>${t.dl}</a></p>
-    <div class="box"><b>${t.valTitle}</b><br>${t.val}</div>
-    <div class="note">${t.note1}<br><br>${t.note2}<br><br>${t.note3}</div>`;
-  document.getElementById("m1").onclick=()=>{mode="green";restyle();renderOverview()};
-  document.getElementById("m2").onclick=()=>{mode="change";restyle();renderOverview()};
-  document.querySelectorAll(".yrow").forEach(b=>b.onclick=()=>{const y=+b.dataset.y; hy=(hy===y)?null:y; restyle(); renderOverview()});
+    <section class="sec">
+      <h2>${t.title}</h2>
+      <p class="lead">${t.lead}</p>
+    </section>
+    <section class="sec">
+      <h3><label for="q">${t.find}</label></h3>
+      <div class="finder"><input id="q" type="text" inputmode="decimal" placeholder="${t.findPh}" autocomplete="off" dir="ltr" aria-describedby="qh"><button class="btn" id="qgo">${IC.search}${t.findGo}</button></div>
+      <p class="hint" id="qh">${t.findHint}</p><div id="findmsg" role="alert" aria-live="assertive"></div>
+    </section>
+    <section class="sec">
+      <div class="seg" role="group">
+        <button id="m1" aria-pressed="${mode==="green"}">${t.green}</button>
+        <button id="m2" aria-pressed="${mode==="change"}">${t.change}</button>
+      </div>
+      <div class="slider ${mode==="green"?"":"off"}">
+        <input id="yr" type="range" min="2020" max="2026" step="1" value="${year}" ${mode==="green"?"":"disabled"} aria-label="${t.winter}" aria-valuetext="${t.winter} ${wl(year)}">
+        <div class="ticks">${YEARS.map(y=>`<button data-yr="${y}" class="${y===year?"on":""}" ${mode==="green"?"":"disabled"} tabindex="-1">${y}</button>`).join("")}</div>
+      </div>
+      <div class="scale" aria-hidden="true">${steps.map(s=>`<i style="background:${s}"></i>`).join("")}</div>
+      <div class="scale-l"><span>${ll[0]}</span><span>${ll[1]}</span></div>
+    </section>
+    <section class="sec">
+      <dl class="tally">
+        <div class="c"><dt>${t.collapsed}</dt><dd>${c.collapsed}</dd></div>
+        <div><dt>${t.other}</dt><dd>${c.other.toLocaleString("en")}</dd></div>
+        <div><dt>${t.mapped}</dt><dd>${data.features.length.toLocaleString("en")}</dd></div>
+      </dl>
+    </section>
+    <section class="sec">
+      <h3>${t.byYear}</h3>
+      <p class="hint" style="margin:-4px 0 10px">${c.collapsed} ${t.blocks} · ${c.collapsed*4} ${t.ha}</p>
+      ${rows}
+      <p class="hint">${t.yearNote}</p>
+    </section>
+    <section class="sec">
+      <h3>${t.topTitle}</h3>
+      <ol class="rank">${topRows}</ol>
+      <p class="hint">${t.topNote}</p>
+      <a class="dl" href="data/inspection_list.csv" download>${IC.dl}${t.dl}</a>
+    </section>
+    <section class="sec">
+      <h3>${t.valTitle}</h3>
+      <p style="margin:0">${t.val}</p>
+    </section>
+    <section class="sec notes">
+      <h3>${t.about}</h3>
+      <p>${t.note1}</p><p>${t.note2}</p><p style="margin:0">${t.note3}</p>
+    </section>`;
+  document.getElementById("m1").onclick=()=>{mode="green";hy=null;renderOverview()};
+  document.getElementById("m2").onclick=()=>{mode="change";hy=null;renderOverview()};
+  document.querySelectorAll(".yrow").forEach(b=>b.onclick=()=>{const y=+b.dataset.y; hy=(hy===y)?null:y; renderOverview(); const nb=document.querySelector('.yrow[data-y="'+y+'"]'); if(nb) nb.focus()});
+  document.querySelectorAll(".rank button").forEach(b=>b.onclick=()=>{const f=data.features.find(x=>x.properties.id===+b.dataset.id); if(f) goBlock(f,null)});
   const q=document.getElementById("q");
   document.getElementById("qgo").onclick=()=>findFarm(q.value);
   q.onkeydown=e=>{if(e.key==="Enter") findFarm(q.value)};
   q.oninput=findClear;
   const yr=document.getElementById("yr");
-  yr.oninput=()=>{year=+yr.value;document.getElementById("yv").textContent=year;restyle()};
+  const setYear=y=>{year=y; yr.value=y; yr.setAttribute("aria-valuetext",t.winter+" "+wl(y)); document.querySelectorAll(".ticks button").forEach(b=>b.classList.toggle("on",+b.dataset.yr===y)); hy=null; restyle()};
+  yr.oninput=()=>setYear(+yr.value);
+  document.querySelectorAll(".ticks button").forEach(b=>b.onclick=()=>setYear(+b.dataset.yr));
 }
+
+/* ---------- block ---------- */
 function renderBlock(p){
   const t=T[lang]; selId=p.id; setHash(p.id); restyle();
   const fl=dflag(p);
   const txt= fl==="collapsed"? t.txt_collapsed : (p.flag==="watch"? t.txt_moderate : t.txt_other);
   const nb=neighStats(p);
+  const b0=sc(p.baseline), r0=sc(p.recent), d=(b0!=null&&r0!=null)?r0-b0:null;
   document.getElementById("panel").innerHTML=`
-    <button class="link" id="back">${lang==="en"?"&larr;":"&rarr;"} ${t.back}</button>
-    <h2 style="margin-top:12px">${t.block} #${p.id}</h2>
-    <span class="badge" style="background:${FLAGCOL[fl]}">${t[fl]}</span>
-    <p>${txt}</p>
-    ${p.loss_year?`<p><b>${t.lostBy} ${p.loss_year}</b> · ${t[p.loss_type]}${p.loss_year===2023?`<br><small>${t.window}</small>`:""}</p>`:""}
-    <div class="nums">
-      <div><b>${sc(p.baseline)}</b><small>${t.score} &middot; ${t.base}</small></div>
-      <div><b>${sc(p.recent)}</b><small>${t.score} &middot; ${t.recent}</small></div>
-    </div>
-    <p class="hint">${t.scoreNote}</p>
-    ${nb?`<div class="box"><b>${t.neighTitle}</b><br>${t.neighLine.replace("{n}",nb.n).replace("{b}",nb.b).replace("{r}",nb.r)}<br><small>${t[nb.cmp]}</small></div>`:""}
-    <p><button class="link" id="copy">${t.copy}</button> &nbsp;&middot;&nbsp; <button class="link" id="prt">${t.print}</button></p>
-    <canvas id="ch"></canvas>
-    ${fl==="collapsed"?`<div class="box">${t.next}</div>`:""}
-    <div class="note">${t.note1}<br><br>${t.note2}</div>`;
+    <section class="sec" id="bsec">
+      <button class="back" id="back">${IC.back}${t.back}</button>
+      <div class="bhead"><h2>${t.block} ${hid(p.id)}</h2><span class="badge ${fl}">${t[fl]}</span></div>
+      <p style="margin:10px 0 0">${txt}</p>
+      ${p.loss_year?`<div class="lossline"><b>${t.lostBy} ${p.loss_year}</b><span>${t[p.loss_type]||""}</span></div>${p.loss_year===2023?`<p class="hint">${t.window}</p>`:""}`:""}
+      <div class="pair">
+        <div><b>${b0??"–"}</b><small>${t.base}</small></div>
+        <span class="arr">${IC.fwd}</span>
+        <div><b>${r0??"–"}</b><small>${t.recent}</small></div>
+        ${d!=null?`<div class="delta ${d<0?"down":""}"><b>${signed(d)}</b><small>${t.pts}</small></div>`:""}
+      </div>
+      <p class="hint">${t.scoreNote}</p>
+    </section>
+    <section class="sec">
+      <h3>${t.stripTitle}</h3>
+      ${strip(p,true)}
+      <p class="hint" style="margin-top:12px">${t.notUsed}</p>
+    </section>
+    <section class="sec">
+      <canvas id="ch" role="img" aria-label="${t.chartTitle}"></canvas>
+      ${nb?`<div style="margin-top:14px"><h3 style="margin-bottom:4px">${t.neighTitle}</h3><p style="margin:0">${t.neighLine.replace("{n}",nb.n).replace("{b}",nb.b).replace("{r}",nb.r)}</p><p class="hint">${t[nb.cmp]}</p></div>`:""}
+    </section>
+    ${fl==="collapsed"?`<section class="sec"><div class="tint"><h3 style="margin-bottom:6px">${t.nextTitle}</h3>${t.next}</div></section>`:""}
+    <section class="sec">
+      <div class="actions"><button class="btn ghost" id="copy">${IC.link}<span>${t.copy}</span></button><button class="btn" id="prt">${IC.print}${t.print}</button></div>
+    </section>
+    <section class="sec notes"><p>${t.note1}</p><p style="margin:0">${t.note2}</p></section>`;
+  const panel=document.getElementById("panel"); panel.scrollTop=0;
   document.getElementById("back").onclick=renderOverview;
-  document.getElementById("copy").onclick=e=>{const b=e.target;
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(()=>{b.textContent=t.copied},()=>window.prompt("",location.href))}
+  document.getElementById("copy").onclick=e=>{const s=e.currentTarget.querySelector("span");
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(()=>{s.textContent=t.copied},()=>window.prompt("",location.href))}
     else window.prompt("",location.href)};
   document.getElementById("prt").onclick=()=>printReport(p);
   if(chart) chart.destroy();
+  const lineC= fl==="collapsed"? css("--rust") : css("--crown-2");
+  const grid=css("--line-soft"), tick=css("--muted"), dune=css("--dune");
+  Chart.defaults.font.family='"Readex Pro",system-ui,sans-serif';
   chart=new Chart(document.getElementById("ch"),{type:"line",
-    data:{labels:YEARS,datasets:[
-      {label:t.idx,data:YEARS.map(y=>sc(p["w"+y])),borderColor:FLAGCOL[fl],backgroundColor:FLAGCOL[fl],tension:.2,pointRadius:4},
-      {label:t.sand,data:YEARS.map(()=>0),borderColor:"#a89c78",borderDash:[5,4],pointRadius:0}]
-      .concat(nb?[{label:t.nb,data:nb.series,borderColor:"#5b7aa6",backgroundColor:"#5b7aa6",tension:.2,pointRadius:2,borderWidth:1.5}]:[])},
-    options:{responsive:true,plugins:{title:{display:true,text:t.chartTitle},legend:{position:"bottom"}},
-      scales:{y:{min:0,max:100}}}});
+    data:{labels:YEARS.map(wl),datasets:[
+      {label:t.idx,data:YEARS.map(y=>sc(p["w"+y])),borderColor:lineC,backgroundColor:lineC,tension:.25,pointRadius:4,pointHoverRadius:6,borderWidth:2.5},
+      {label:t.sand,data:YEARS.map(()=>0),borderColor:"#c9a86e",borderDash:[5,4],pointRadius:0,borderWidth:1.5}]
+      .concat(nb?[{label:t.nb,data:nb.series,borderColor:dune,backgroundColor:dune,tension:.25,pointRadius:2,borderWidth:1.5,borderDash:[2,3]}]:[])},
+    options:{responsive:true,animation:{duration:500},layout:{padding:{left:6,right:6}},
+      plugins:{title:{display:true,text:t.chartTitle,color:css("--ink"),font:{size:13,weight:"600"},align:"start"},
+        legend:{position:"bottom",rtl:lang==="ar",labels:{color:tick,boxWidth:14,boxHeight:2,font:{size:11.5}}},
+        tooltip:{rtl:lang==="ar",backgroundColor:"#163828",titleColor:"#f1e3c6",bodyColor:"#f1e3c6"}},
+      scales:{x:{reverse:lang==="ar",ticks:{color:tick,font:{size:11}},grid:{display:false}},
+        y:{min:0,max:100,position:lang==="ar"?"right":"left",ticks:{color:tick,stepSize:25,font:{size:11}},grid:{color:grid}}}}});
 }
+
+/* ---------- print ---------- */
+function printReport(p){
+  const t=T[lang], fl=dflag(p), c=cen[p.id], nb=neighStats(p);
+  const img=chart?chart.toBase64Image():"";
+  const gm="https://www.google.com/maps?q="+c[0].toFixed(5)+","+c[1].toFixed(5)+"&z=18&t=k";
+  const el=document.getElementById("report"); el.dir=lang==="ar"?"rtl":"ltr";
+  el.innerHTML=`<div class="rh">${MARK}<div><b>${t.name} · ${t.sub}</b><br><span>${t.title}</span></div></div>
+    <h2>${t.repTitle} ${hid(p.id)}</h2>
+    <p class="rn">${t.repGen}: ${new Date().toISOString().slice(0,10)}</p>
+    <table>
+      <tr><td>${t[fl]}</td><td>${fl==="collapsed"?t.txt_collapsed:t.txt_other}</td></tr>
+      ${p.loss_year?`<tr><td>${t.lostBy} ${p.loss_year}</td><td>${t[p.loss_type]||""}${p.loss_year===2023?" · "+t.window:""}</td></tr>`:""}
+      <tr><td>${t.score}</td><td>${sc(p.baseline)} (${t.base})${arr()}${sc(p.recent)} (${t.recent})</td></tr>
+      <tr><td>${t.repCoord}</td><td>${c[0].toFixed(5)}, ${c[1].toFixed(5)}<br>${t.repMaps}: ${esc(gm)}</td></tr>
+      ${nb?`<tr><td>${t.neighTitle}</td><td>${t.neighLine.replace("{n}",nb.n).replace("{b}",nb.b).replace("{r}",nb.r)} ${t[nb.cmp]}</td></tr>`:""}
+    </table>
+    <p style="margin:12px 0 4px"><b>${t.stripTitle}</b></p>
+    ${strip(p,true).replace(" grow","")}
+    <p class="rn" style="margin-top:10px">${t.notUsed}</p>
+    ${img?`<img src="${img}" alt="">`:""}
+    ${fl==="collapsed"?`<p><b>${t.repChecks}</b><br>${t.next}</p>`:""}
+    <p><b>${t.valTitle}.</b> ${t.val}</p>
+    <p class="rn">${t.repMethod}<br>${t.note3}<br>${esc(location.origin+location.pathname)}#block=${p.id}</p>`;
+  window.print();
+}
+
+/* ---------- language ---------- */
 function setLang(l){
-  lang=l; document.documentElement.lang=l; document.documentElement.dir= l==="ar"?"rtl":"ltr";
-  document.getElementById("lang").textContent= l==="ar"?"English":"العربية";
-  document.getElementById("t-sub").textContent=T[l].sub;
+  lang=l; const t=T[l]; document.documentElement.lang=l; document.documentElement.dir= l==="ar"?"rtl":"ltr";
+  const lb=document.getElementById("lang"); lb.textContent= l==="ar"?"English":"العربية"; lb.lang= l==="ar"?"en":"ar";
+  document.getElementById("t-name").textContent=t.name;
+  document.getElementById("t-sub").textContent=t.sub;
+  document.getElementById("t-meta").textContent=t.meta;
+  document.getElementById("map").setAttribute("aria-label",t.mapLbl);
+  document.title=t.name+" · "+t.sub;
   const cur=selId; renderOverview();
   if(cur!=null){const f=data.features.find(x=>x.properties.id===cur); if(f) renderBlock(f.properties)}
 }
 document.getElementById("lang").onclick=()=>setLang(lang==="en"?"ar":"en");
+document.getElementById("t-meta").textContent=T.en.meta;
 
 fetch("data/blocks.geojson").then(r=>r.json()).then(d=>{
   data=d; const startHash=location.hash;
   data.features.forEach(f=>{cen[f.properties.id]=ringCenter(f)});
-  layer=L.geoJSON(d,{style:styleFor,onEachFeature:(f,l)=>{layers[f.properties.id]=l; l.on("click",()=>renderBlock(f.properties))}}).addTo(map);
+  layer=L.geoJSON(d,{style:styleFor,onEachFeature:(f,l)=>{layers[f.properties.id]=l;
+    l.bindTooltip(()=>T[lang].tip.replace("{id}",f.properties.id).replace("{s}",sc(mode==="green"?f.properties["w"+year]:f.properties.recent)??"–"),{sticky:true,className:"tip",direction:"top",offset:[0,-8]});
+    l.on("click",()=>renderBlock(f.properties))}}).addTo(map);
   map.invalidateSize(); map.fitBounds(layer.getBounds());
   renderOverview();
   const m=startHash.match(/block=(\d+)/);
   if(m){const id=+m[1]; const f=data.features.find(x=>x.properties.id===id); if(f){renderBlock(f.properties); map.fitBounds(layers[id].getBounds(),{maxZoom:17})}}
   window.fwmap=map; window.farmwatch={select:id=>{const f=data.features.find(x=>x.properties.id===id);renderBlock(f.properties)}};
-}).catch(e=>{document.getElementById("panel").textContent="Could not load data/blocks.geojson: "+e});
+}).catch(e=>{document.getElementById("panel").innerHTML='<section class="sec"><div class="errbox">'+IC.alert+'<span></span></div></section>'; document.querySelector("#panel .errbox span").textContent="Could not load data/blocks.geojson: "+e});
 </script>
 </body>
 </html>
