@@ -9,4 +9,4 @@
 | Blind validation against Google Earth imagery | 30 blocks labelled; 8 of 12 "collapsed" flags showed visible loss |
 | Loss dating and loss type (sudden vs gradual) | Done; 23 collapsed blocks dated; checked on 4 blocks against imagery, none contradicted |
 | Inspection list export | Done (23 blocks, ranked by canopy lost, downloadable from the site) |
-| Tested with real people | Not started |
+| Tested with real people | ongoing|
