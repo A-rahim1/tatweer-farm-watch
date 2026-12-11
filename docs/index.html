@@ -273,8 +273,28 @@ canvas{max-height:220px}
 .fclist img{display:block;margin-top:8px;max-width:100%;max-height:140px;border-radius:6px;border:1px solid var(--line)}
 .fcun{display:inline-block;border:1px dashed var(--dune);color:var(--dune);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
 .fcrev{display:inline-block;border:1px solid var(--data);color:var(--data);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
+.rank .id{white-space:nowrap}
 .fcpill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink);margin-inline-start:6px}
 .fcpill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--field),0 0 0 3px var(--ink)}
+.fcsum{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.fcmore{margin-top:8px} .fcmore summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--link);padding:6px 0}
+.fcl{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line-soft)}
+.fcl button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line-soft);padding:8px 4px;cursor:pointer;text-align:start}
+.fcl button:hover{background:var(--ground-2)}
+.fcl .id{font-weight:700;min-width:52px}
+.fcl .fcm{font-size:13.5px} .fcl small{display:block;color:var(--muted);font-size:12px}
+.fcnum{width:20px;height:20px;border-radius:50%;background:#fff;color:#121815;border:2.5px solid #121815;font:700 11px/15px "Readex Pro",system-ui,sans-serif;text-align:center}
+.fcnum.rv{background:#121815;color:#fff;border-color:#fff;box-shadow:0 0 0 1px #121815}
+.acc{border-bottom:1px solid var(--line-soft)}
+.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 22px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary h3{margin:0}
+.acc>summary .am{white-space:nowrap;margin-inline-start:auto;font-size:12.5px;color:var(--muted);font-weight:500}
+.acc>summary:after{content:"";width:8px;height:8px;border-inline-end:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s;margin-inline-start:6px;flex:none}
+.acc[open]>summary:after{transform:rotate(-135deg)}
+.acc>summary:hover{background:var(--ground-2)}
+.acc>.ab{padding:0 22px 18px}
+@media(max-width:700px){.acc>summary{padding:14px 16px}.acc>.ab{padding:0 16px 16px}}
 </style>
 </head>
 <body>
@@ -311,7 +331,10 @@ const FC_EN={
  fcFail:"Could not save. Check your connection and try again.", fcWait:"Please wait a moment before sending another.", fcLoadFail:"Field checks could not be loaded.",
  fcUnrev:"Not yet reviewed", fcRev:"Reviewed", fcOverview:"{n} field checks on {m} blocks, none of which changes a flag.", fcOverNone:"No field checks yet. Open any block to add one.",
  fcOverTitle:"Field checks from the ground", fcOverNote:"Open a block and use “Add a field check”. Blocks with a check show a dot on the map.", fcMapDot:"Field check added",
- fcBy:"{r}", fcRepTitle:"Field checks"
+ fcSummary:"Checks: {n} · Reviewed: {r} · Say the flag matches: {y} · Say it does not: {x}", fcMore:"Show {n} more", fcLess:"Show fewer",
+ fcContact:"Contact for verification (optional)", fcContactHint:"Kept private and never shown on this site. Only the Farm Watch team can see it, to confirm a check is genuine. A phone number or email is fine.",
+ fcListTitle:"Blocks with field checks", fcListNote:"Reviewed checks first. Only the role of each person is shown.", fcRevN:"{n} reviewed", fcChk:"Checks: {n}", fcAll:"Show all {n} blocks",
+ fcSumMeta:"{n} checks", fcKey:"Dot on the map: solid = has a reviewed check, outlined = unreviewed checks only. Zoom in to see the number of checks.", fcRepTitle:"Field checks"
 };
 const FC_AR={
  fcTitle:"فحوصات ميدانية", fcLead:"زرت هذه المزرعة أو اطلعت على صور أحدث؟ أضف ما وجدته. الفحوصات علنية وغير مراجَعة بعد، ولا تغيّر العلامة ولا الدرجة.",
@@ -327,7 +350,10 @@ const FC_AR={
  fcFail:"تعذّر الحفظ. تحقق من الاتصال وحاول مجدداً.", fcWait:"انتظر قليلاً قبل إرسال فحص آخر.", fcLoadFail:"تعذّر تحميل الفحوصات الميدانية.",
  fcUnrev:"غير مراجَع بعد", fcRev:"مراجَع", fcOverview:"{n} فحصاً ميدانياً على {m} كتلة، ولا يغيّر أي منها علامة.", fcOverNone:"لا توجد فحوصات ميدانية بعد. افتح أي كتلة لإضافة فحص.",
  fcOverTitle:"فحوصات من الميدان", fcOverNote:"افتح كتلة واستخدم «إضافة فحص ميداني». تظهر نقطة على الخريطة للكتل التي لها فحص.", fcMapDot:"أُضيف فحص ميداني",
- fcBy:"{r}", fcRepTitle:"الفحوصات الميدانية"
+ fcSummary:"الفحوصات: {n} · المراجَعة: {r} · تقول إن العلامة صحيحة: {y} · تقول إنها غير صحيحة: {x}", fcMore:"عرض {n} أخرى", fcLess:"عرض أقل",
+ fcContact:"وسيلة تواصل للتحقق (اختياري)", fcContactHint:"تبقى خاصة ولا تظهر في الموقع أبداً. لا يراها إلا فريق رصد المزارع للتأكد من صحة الفحص. يمكن إدخال رقم هاتف أو بريد إلكتروني.",
+ fcListTitle:"الكتل التي لها فحوصات ميدانية", fcListNote:"الفحوصات المراجَعة أولاً. تُعرض صفة كل شخص فقط.", fcRevN:"{n} مراجَعة", fcChk:"الفحوصات: {n}", fcAll:"عرض كل الكتل ({n})",
+ fcSumMeta:"{n} فحوصات", fcKey:"النقطة على الخريطة: ممتلئة = لها فحص مراجَع، بحدود فقط = فحوصات غير مراجَعة فقط. قرّب الخريطة لرؤية عدد الفحوصات.", fcRepTitle:"الفحوصات الميدانية"
 };
 const T = {
   en:{ ...FC_EN, name:"Farm Watch", sub:"Al Dhafra", meta:"Liwa oasis · Sentinel-2 · winters 2020-2026", mapLbl:"Map of farm blocks",
@@ -499,8 +525,8 @@ function computePriority(){
   PRLIST.forEach((r,i)=>{r.rank=i+1; PR[r.id]=r});
 }
 function priorityCSV(){
-  const head="priority_rank,id,priority_score,severity_points,winters_low,beyond_neighbours_points,status,lost_by_winter,loss_type,green_2020_21,green_2025_26,lat,lon,map_link";
-  const rows=PRLIST.map(r=>{const c=cen[r.id]; return [r.rank,r.id,r.score,r.drop,r.low,r.local,r.status==="rec"?"recovering":"still_degraded",r.p.loss_year,r.p.loss_type||"",sc(r.p.baseline),sc(r.p.recent),c[0].toFixed(5),c[1].toFixed(5),'"https://www.google.com/maps?q='+c[0].toFixed(5)+","+c[1].toFixed(5)+'&z=18&t=k"'].join(",")});
+  const head="priority_rank,id,priority_score,severity_points,winters_low,beyond_neighbours_points,status,lost_by_winter,loss_type,green_2020_21,green_2025_26,lat,lon,field_checks,field_checks_reviewed,map_link";
+  const rows=PRLIST.map(r=>{const c=cen[r.id]; return [r.rank,r.id,r.score,r.drop,r.low,r.local,r.status==="rec"?"recovering":"still_degraded",r.p.loss_year,r.p.loss_type||"",sc(r.p.baseline),sc(r.p.recent),c[0].toFixed(5),c[1].toFixed(5),(FC[r.id]||[]).length,(FC[r.id]||[]).filter(x=>x.reviewed).length,'"https://www.google.com/maps?q='+c[0].toFixed(5)+","+c[1].toFixed(5)+'&z=18&t=k"'].join(",")});
   return URL.createObjectURL(new Blob(["\ufeff"+head+"\n"+rows.join("\n")+"\n"],{type:"text/csv"}));
 }
 function prioBlock(r,t){
@@ -637,32 +663,20 @@ function renderOverview(){
       <a class="dl" id="dlcsv" href="data/inspection_list.csv" download="farm_watch_inspection_priority.csv">${IC.dl}${t.dl}</a>
     </section>
     ${fcOverview(t)}
-    <section class="sec">
-      <h3>${t.byYear}</h3>
-      <p class="hint" style="margin:-4px 0 10px">${c.collapsed} ${t.blocks} · ${c.collapsed*4} ${t.ha}</p>
-      ${rows}
+    ${acc("yr",t.byYear,c.collapsed+" · "+c.collapsed*4+" "+t.ha,`${rows}
       <p class="hint">${t.yearNote}</p>
-      <p class="hint">${t.stCount.replace("{d}",PRLIST.length-nRec).replace("{r}",nRec)}</p>
-    </section>
-    <section class="sec">
-      <h3>${t.trendTitle}</h3>
-      <canvas id="trend" role="img" aria-label="${t.trendTitle}"></canvas>
-      <p class="hint">${t.trendNote}</p>
-    </section>
-    <section class="sec">
-      <h3>${t.valTitle}</h3>
-      <p style="margin:0">${t.val}</p>
-    </section>
-    <section class="sec notes">
-      <h3>${t.about}</h3>
-      <p>${t.note1}</p><p>${t.note2}</p><p style="margin:0">${t.note3}</p>
-    </section>`;
+      <p class="hint">${t.stCount.replace("{d}",PRLIST.length-nRec).replace("{r}",nRec)}</p>`)}
+    ${acc("tr",t.trendTitle,"",`<canvas id="trend" role="img" aria-label="${t.trendTitle}"></canvas>
+      <p class="hint">${t.trendNote}</p>`)}
+    ${acc("ab",t.valTitle+" · "+t.about,"",`<p style="margin:0 0 12px">${t.val}</p><p class="hint" style="margin:0 0 6px">${t.note1}</p><p class="hint" style="margin:0 0 6px">${t.note2}</p><p class="hint" style="margin:0">${t.note3}</p>`)}`;
   document.getElementById("m1").onclick=()=>{mode="green";hy=null;renderOverview()};
   document.getElementById("m2").onclick=()=>{mode="change";hy=null;renderOverview()};
   document.querySelectorAll(".yrow").forEach(b=>b.onclick=()=>{const y=+b.dataset.y; hy=(hy===y)?null:y; renderOverview(); const nb=document.querySelector('.yrow[data-y="'+y+'"]'); if(nb) nb.focus()});
   document.querySelectorAll(".rank button").forEach(b=>b.onclick=()=>{const f=data.features.find(x=>x.properties.id===+b.dataset.id); if(f) goBlock(f,null)});
+  document.querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{const f=data.features.find(x=>x.properties.id===+b.dataset.fc); if(f) goBlock(f,null)});
   try{const a=document.getElementById("dlcsv"); a.href=priorityCSV()}catch(e){}
-  drawTrend(t);
+  document.querySelectorAll("details.acc").forEach(d=>d.addEventListener("toggle",()=>{d.open?ACC.add(d.dataset.acc):ACC.delete(d.dataset.acc); if(d.open&&d.dataset.acc==="tr") drawTrend(t)}));
+  if(ACC.has("tr")) drawTrend(t);
   const q=document.getElementById("q");
   document.getElementById("qgo").onclick=()=>findFarm(q.value);
   q.onkeydown=e=>{if(e.key==="Enter") findFarm(q.value)};
@@ -744,9 +758,9 @@ function fcHeaders(extra){const h={apikey:CFG.key}; if(/^eyJ/.test(CFG.key)) h.A
 async function loadChecks(){
   if(!FCON) return;
   try{
-    const r=await fetch(FCBASE+"/rest/v1/field_checks?select=id,block_id,check_date,check_type,finding,detection_correct,notes,role,photo_url,status,created_at&status=neq.hidden&order=created_at.desc&limit=1000",{headers:fcHeaders()});
+    const r=await fetch(FCBASE+"/rest/v1/field_checks?select=id,block_id,check_date,check_type,finding,detection_correct,notes,role,photo_url,reviewed,created_at&order=created_at.desc&limit=1000",{headers:fcHeaders()});
     if(!r.ok) throw new Error(r.status);
-    const rows=await r.json(); FC={}; rows.forEach(x=>{(FC[x.block_id]=FC[x.block_id]||[]).push(x)});
+    const rows=await r.json(); FC={}; rows.sort((a,b)=>(b.reviewed-a.reviewed)||(a.created_at<b.created_at?1:-1)); rows.forEach(x=>{(FC[x.block_id]=FC[x.block_id]||[]).push(x)});
     fcLoaded=true; fcFailed=false;
   }catch(e){fcFailed=true}
   drawFcDots();
@@ -755,8 +769,15 @@ function drawFcDots(){
   if(!map||!data) return;
   if(fcDots){map.removeLayer(fcDots); fcDots=null}
   const ids=Object.keys(FC); if(!ids.length) return;
-  fcDots=L.layerGroup(ids.map(id=>cen[id]?L.circleMarker(cen[id],{radius:5,weight:2.5,color:"#fff",fillColor:"#121815",fillOpacity:1,interactive:false}):null).filter(Boolean)).addTo(map);
+  const z=map.getZoom(), r=Math.max(2.5,Math.min(7,2.5+(z-11)*0.9)), w=z<14?1.5:2.5;
+  fcDots=L.layerGroup(ids.map(id=>{
+    if(!cen[id]) return null;
+    const rv=FC[id].some(x=>x.reviewed), n=FC[id].length;
+    if(z>=16) return L.marker(cen[id],{interactive:false,keyboard:false,icon:L.divIcon({className:"fcnum"+(rv?" rv":""),html:String(n),iconSize:[20,20]})});
+    return L.circleMarker(cen[id],{radius:r,weight:w,color:rv?"#fff":"#121815",fillColor:rv?"#121815":"#fff",fillOpacity:1,interactive:false});
+  }).filter(Boolean)).addTo(map);
 }
+map.on("zoomend",drawFcDots);
 function fcSafeUrl(u){return typeof u==="string" && u.indexOf(FCBASE+"/storage/v1/object/public/field-photos/")===0}
 function resizeJpeg(file,max){return new Promise((res,rej)=>{
   const img=new Image(), u=URL.createObjectURL(file);
@@ -773,7 +794,7 @@ async function uploadPhoto(blk,id){
 function fcItem(x,t){
   const f=t["fcF_"+x.finding]||x.finding, ty=t["fcT_"+x.check_type]||"", ro=t["fcR_"+x.role]||"";
   const det=x.detection_correct==="yes"?t.fcYes:x.detection_correct==="no"?t.fcNo:t.fcUnsure;
-  return `<li><div class="fh"><span>${esc(f)}</span><span class="${x.status==="reviewed"?"fcrev":"fcun"}">${x.status==="reviewed"?t.fcRev:t.fcUnrev}</span></div>
+  return `<li><div class="fh"><span>${esc(f)}</span><span class="${x.reviewed?"fcrev":"fcun"}">${x.reviewed?t.fcRev:t.fcUnrev}</span></div>
    <div class="fs">${iso(esc(x.check_date))} · ${esc(ty)} · ${esc(ro)}</div>
    <div class="fs">${t.fcDet} <b>${esc(det)}</b></div>
    ${x.notes?`<p class="fn" dir="auto">${esc(x.notes)}</p>`:""}
@@ -785,7 +806,9 @@ function renderFC(p){
   const opt=(k,arr,pre)=>arr.map(v=>`<option value="${v}">${t[pre+v]}</option>`).join("");
   box.innerHTML=`<h3>${t.fcTitle}</h3><p class="hint" style="margin-top:0">${t.fcLead}</p>
    ${fcFailed?`<p class="hint">${t.fcLoadFail}</p>`:""}
-   ${list.length?`<ul class="fclist">${list.map(x=>fcItem(x,t)).join("")}</ul>`:`<p class="hint">${t.fcNone}</p>`}
+   ${list.length?`<p class="fcsum">${t.fcSummary.replace("{n}",list.length).replace("{r}",list.filter(x=>x.reviewed).length).replace("{y}",list.filter(x=>x.detection_correct==="yes").length).replace("{x}",list.filter(x=>x.detection_correct==="no").length)}</p>
+     <ul class="fclist">${list.slice(0,2).map(x=>fcItem(x,t)).join("")}</ul>
+     ${list.length>2?`<details class="fcmore"><summary>${t.fcMore.replace("{n}",list.length-2)}</summary><ul class="fclist">${list.slice(2).map(x=>fcItem(x,t)).join("")}</ul></details>`:""}`:`<p class="hint">${t.fcNone}</p>`}
    <details style="margin-top:12px"><summary class="btn ghost" style="display:inline-flex;list-style:none">${t.fcAdd}</summary>
    <form class="fcform" id="fcform" novalidate>
      <div><label for="fc_type">${t.fcType}</label><select id="fc_type">${opt(0,["field","imagery"],"fcT_")}</select></div>
@@ -798,6 +821,7 @@ function renderFC(p){
      <div><label for="fc_notes">${t.fcNotes}</label><textarea id="fc_notes" maxlength="500"></textarea></div>
      <div><label for="fc_role">${t.fcRole}</label><select id="fc_role">${opt(0,["inspector","owner_manager","agri_professional","student","other"],"fcR_")}</select></div>
      <div><label for="fc_photo">${t.fcPhoto}</label><input id="fc_photo" type="file" accept="image/*"><p class="hint">${t.fcPhotoHint}</p></div>
+     <div><label for="fc_contact">${t.fcContact}</label><input id="fc_contact" type="text" maxlength="100" autocomplete="off" dir="auto" style="width:100%;font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:var(--r);padding:9px 10px"><p class="hint">${t.fcContactHint}</p></div>
      <div class="fchp" aria-hidden="true"><label>Website<input id="fc_hp" tabindex="-1" autocomplete="off"></label></div>
      <p class="hint" style="margin:0"><b>${t.fcPrivacy}</b></p>
      <div><button class="btn" id="fc_send" type="submit">${t.fcSend}</button></div>
@@ -817,7 +841,7 @@ function renderFC(p){
     if(file){try{photo=await uploadPhoto(await resizeJpeg(file,1280),p.id)}catch(e){photoFail=true}}
     const body={block_id:p.id,check_date:d.value,check_type:document.getElementById("fc_type").value,finding:document.getElementById("fc_find").value,
       detection_correct:document.querySelector('input[name="fc_det"]:checked').value,notes:document.getElementById("fc_notes").value.trim().slice(0,500)||null,
-      role:document.getElementById("fc_role").value,photo_url:photo,status:"unreviewed"};
+      role:document.getElementById("fc_role").value,photo_url:photo,contact:(document.getElementById("fc_contact").value.trim().slice(0,100)||null)};
     try{
       const r=await fetch(FCBASE+"/rest/v1/field_checks",{method:"POST",headers:fcHeaders({"Content-Type":"application/json",Prefer:"return=minimal"}),body:JSON.stringify(body)});
       if(!r.ok) throw new Error(r.status);
@@ -828,10 +852,15 @@ function renderFC(p){
     }catch(e){btn.disabled=false; say("err",t.fcFail)}
   };
 }
+const ACC=new Set();
+function acc(id,title,meta,body){return `<details class="acc" data-acc="${id}" ${ACC.has(id)?"open":""}><summary><h3>${title}</h3><span class="am">${meta||""}</span></summary><div class="ab">${body}</div></details>`}
 function fcOverview(t){
   if(!FCON) return "";
   const ids=Object.keys(FC), n=ids.reduce((a,k)=>a+FC[k].length,0);
-  return `<section class="sec"><h3>${t.fcOverTitle}</h3><p style="margin:0">${n?t.fcOverview.replace("{n}",n).replace("{m}",ids.length):t.fcOverNone}</p><p class="hint">${t.fcOverNote}</p></section>`;
+  const rows=ids.map(k=>{const a=FC[k]; return {id:+k,n:a.length,r:a.filter(x=>x.reviewed).length,roles:[...new Set(a.map(x=>t["fcR_"+x.role]||x.role))]}}).sort((a,b)=>(b.r-a.r)||(b.n-a.n)||(a.id-b.id));
+  const li=r=>`<li><button data-fc="${r.id}"><span class="id">${hid(r.id)}</span><span class="fcm">${t.fcChk.replace("{n}",r.n)}${r.r?" · "+t.fcRevN.replace("{n}",r.r):""}<small>${esc(r.roles.join(", "))}</small></span></button></li>`;
+  return acc("fc",t.fcOverTitle,n?t.fcSumMeta.replace("{n}",n):"",`<p style="margin:0">${n?t.fcOverview.replace("{n}",n).replace("{m}",ids.length):t.fcOverNone}</p>
+    ${n?`<ol class="fcl">${rows.slice(0,6).map(li).join("")}</ol>${rows.length>6?`<details class="fcmore"><summary>${t.fcAll.replace("{n}",rows.length)}</summary><ol class="fcl">${rows.slice(6).map(li).join("")}</ol></details>`:""}<p class="hint">${t.fcListNote} ${t.fcKey}</p>`:`<p class="hint">${t.fcOverNote}</p>`}`);
 }
 
 /* ---------- print ---------- */
