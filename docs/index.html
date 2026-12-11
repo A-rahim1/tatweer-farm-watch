@@ -151,6 +151,18 @@ input[type=range]{width:100%;margin:0;accent-color:var(--ink);height:22px;cursor
 .rank .id{font-weight:600}
 .rank .d{text-align:end;color:var(--muted);font-size:12.5px;white-space:nowrap}
 .dl{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:500}
+.prio{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.prio b{font-size:34px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.prio span{color:var(--muted);font-size:13px}
+.comp{display:grid;grid-template-columns:minmax(0,1.25fr) 1fr 34px;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+.comp i{display:block;height:8px;border-radius:4px;background:var(--line-soft);overflow:hidden}
+.comp i u{display:block;height:100%;background:var(--ink);border-radius:4px}
+.comp b{text-align:end;font-weight:600}
+.comp small{grid-column:1/-1;margin-top:-5px;color:var(--muted);font-size:12px}
+.st{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px;margin-top:12px}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rust)}
+.st.rec::before{background:var(--data)}
+.rank .d b{color:var(--ink);font-weight:600;font-size:13.5px}
 
 /* ---------- winter strip (signature) ---------- */
 .strip{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
@@ -284,10 +296,10 @@ const T = {
     lostBy:"Lost by winter", sudden:"sudden loss", gradual:"gradual loss",
     window:"Winter 2022 is not used, so this means between winter 2021 and 2023.",
     dl:"Download inspection list (CSV)",
-    find:"Find my farm", findGo:"Find", findPh:"23.147, 53.74",
-    findHint:"Paste coordinates (for example 23.147, 53.74) or a block number such as #543.",
+    find:"Find my farm", findGo:"Find", findPh:"23.15, 53.74",
+    findHint:"Paste coordinates (for example 23.15, 53.74) or a block number such as #543.",
     findLink:"Links are not supported. In Google Maps, right-click the farm and copy the coordinates shown at the top of the menu.",
-    findNone:"Could not read that. Enter coordinates as latitude, longitude, for example 23.147, 53.74.",
+    findNone:"Could not read that. Enter coordinates as latitude, longitude, for example 23.15, 53.74.",
     findFar:"No farm block within 1 km of that point. It may be outside the mapped area, or not farmland.",
     findNear:"No block contains that point. Showing the nearest one, about {d} m away.",
     neighTitle:"Compared with neighbours",
@@ -300,10 +312,10 @@ const T = {
     repMaps:"Open in Google Maps", repGen:"Generated", repChecks:"Suggested checks",
     repMethod:"Method: median winter (December to February) vegetation index from Sentinel-2 images, per 200 m block, 2020-2026. It measures canopy only, not salinity, and cannot tell the cause of a loss.",
     nodata:"no data",
-    topTitle:"Highest-ranked blocks", topNote:"Ranked by fall in green score, as in the inspection list.",
+    topTitle:"Inspection priority: top 5", topNote:"Ranked by priority score. The download lists all {n} flagged blocks with their scores.",
     stripTitle:"Green score, winter by winter", notUsed:"Winter 2022 (hatched) is not used for dating.",
     pts:"points", change2:"Change 2020-21 to 2025-26", lostPlate:"Collapsed, lost by",
-    tip:"Block #{id} · green score {s}", about:"About the data", colourBy:"Colour the map by", winterShown:"Winter shown on the map", keyGreen:"Colour key: green score", keyChange:"Colour key: change since 2020-21", keyLo:"0 bare sand", keyHi:"100 dense canopy", months:"December {a} to February {b}" },
+    tip:"Block #{id} · green score {s}", about:"About the data", colourBy:"Colour the map by", winterShown:"Winter shown on the map", keyGreen:"Colour key: green score", keyChange:"Colour key: change since 2020-21", keyLo:"0 bare sand", keyHi:"100 dense canopy", leadRank:"Flagged blocks are ranked so inspectors know where to look first.", defGreen:"Green score: how green the block looks from the satellite in winter, from 0 (bare sand) to 100 (dense canopy).", defColl:"Collapsed: the block's canopy fell by at least half since 2020-21, after allowing for change across the whole area.", prioTitle:"Inspection priority", prioRank:"Rank {r} of {n}", prioSev:"Severity", prioPer:"Persistence", prioLoc:"Worse than neighbours", prioSevH:"fall of {v} points", prioPerH:"low for {v} usable winters", prioLocH:"{v} points beyond the neighbour median", prioNote:"Score out of 100: 40% severity (fall in green score), 30% persistence (usable winters spent low since the loss), 30% fall beyond the median of blocks within 1 km. The weights are a starting choice, not tuned. Satellite data confidence is not yet included.", stDeg:"Still degraded", stRec:"Recovering (not validated)", stDegTxt:"Canopy has stayed low in every usable winter since the loss.", stRecTxt:"Canopy has risen again over the last two winters. This could be replanting or a new crop; it is not validated.", stCount:"Since the loss: {d} still degraded, {r} recovering.", trendTitle:"Whole area, winter by winter", trendNote:"Median green score of all mapped blocks, with the middle half of blocks shaded. The 2022 dip affects the whole area, so it is not counted as farm loss.", trendMed:"Median, all blocks", trendBand:"Middle half of blocks", score100:"score", status:"Status", months:"December {a} to February {b}" },
   ar:{ name:"رصد المزارع", sub:"الظفرة", meta:"واحة ليوا · سنتينل-2 · فصول الشتاء 2020-2026", mapLbl:"خريطة كتل المزارع",
     title:"واحة ليوا: تغيّر الغطاء النباتي في المزارع", lead:"كل مربع يمثّل نحو 4 هكتارات من الأراضي الزراعية. اللون يوضّح خضرة الغطاء النباتي المقاسة بالأقمار الصناعية شتاءً بعد شتاء.",
     green:"الخضرة حسب الشتاء", change:"التغيّر منذ 2020-2021", winter:"شتاء",
@@ -327,10 +339,10 @@ const T = {
     lostBy:"فُقد بحلول شتاء", sudden:"فقدان مفاجئ", gradual:"فقدان تدريجي",
     window:"شتاء 2022 غير مستخدم، لذلك يعني ذلك بين شتاء 2021 وشتاء 2023.",
     dl:"تنزيل قائمة الفحص (CSV)",
-    find:"ابحث عن مزرعتي", findGo:"بحث", findPh:"23.147, 53.74",
-    findHint:"الصق الإحداثيات (مثل 23.147, 53.74) أو رقم كتلة مثل #543.",
+    find:"ابحث عن مزرعتي", findGo:"بحث", findPh:"23.15, 53.74",
+    findHint:"الصق الإحداثيات (مثل 23.15, 53.74) أو رقم كتلة مثل #543.",
     findLink:"الروابط غير مدعومة. في خرائط جوجل، انقر بزر الفأرة الأيمن على المزرعة وانسخ الإحداثيات الظاهرة أعلى القائمة.",
-    findNone:"تعذّرت قراءة المُدخل. أدخل الإحداثيات بصيغة خط العرض ثم خط الطول، مثل 23.147, 53.74.",
+    findNone:"تعذّرت قراءة المُدخل. أدخل الإحداثيات بصيغة خط العرض ثم خط الطول، مثل 23.15, 53.74.",
     findFar:"لا توجد كتلة مزرعة ضمن كيلومتر واحد من هذه النقطة. قد تكون خارج المنطقة المرسومة أو ليست أرضاً زراعية.",
     findNear:"لا توجد كتلة تحتوي هذه النقطة. نعرض أقرب كتلة على بُعد نحو {d} م.",
     neighTitle:"مقارنة بالجوار",
@@ -343,10 +355,10 @@ const T = {
     repMaps:"افتح في خرائط جوجل", repGen:"تاريخ الإنشاء", repChecks:"فحوصات مقترحة",
     repMethod:"الطريقة: وسيط مؤشر الغطاء النباتي في الشتاء (ديسمبر إلى فبراير) من صور سنتينل-2 لكل كتلة بطول 200 م، 2020-2026. يقيس الغطاء فقط وليس الملوحة، ولا يحدد سبب الفقدان.",
     nodata:"لا توجد بيانات",
-    topTitle:"الكتل الأعلى في الترتيب", topNote:"مرتبة حسب مقدار تراجع درجة الخضرة، كما في قائمة الفحص.",
+    topTitle:"أولوية الفحص: أعلى 5", topNote:"مرتبة حسب درجة الأولوية. يحتوي الملف المنزَّل على كل الكتل المُعلَّمة ({n}) مع درجاتها.",
     stripTitle:"درجة الخضرة شتاءً بعد شتاء", notUsed:"شتاء 2022 (المظلّل بخطوط) لا يُستخدم لتحديد سنة الفقدان.",
     pts:"نقطة", change2:"التغيّر من 2020-2021 إلى 2025-2026", lostPlate:"انهيار، فُقد بحلول",
-    tip:"كتلة #{id} · درجة الخضرة {s}", about:"عن البيانات", colourBy:"لوّن الخريطة حسب", winterShown:"الشتاء المعروض على الخريطة", keyGreen:"دليل الألوان: درجة الخضرة", keyChange:"دليل الألوان: التغيّر منذ 2020-2021", keyLo:"0 رمال جرداء", keyHi:"100 غطاء كثيف", months:"ديسمبر {a} إلى فبراير {b}" }
+    tip:"كتلة #{id} · درجة الخضرة {s}", about:"عن البيانات", colourBy:"لوّن الخريطة حسب", winterShown:"الشتاء المعروض على الخريطة", keyGreen:"دليل الألوان: درجة الخضرة", keyChange:"دليل الألوان: التغيّر منذ 2020-2021", keyLo:"0 رمال جرداء", keyHi:"100 غطاء كثيف", leadRank:"تُرتَّب الكتل المُعلَّمة حتى يعرف المفتشون من أين يبدؤون.", defGreen:"درجة الخضرة: مدى خضرة الكتلة كما تظهر من القمر الصناعي في الشتاء، من 0 (رمال جرداء) إلى 100 (غطاء كثيف).", defColl:"انهيار: تراجع غطاء الكتلة إلى النصف على الأقل منذ 2020-2021، بعد احتساب التغيّر في المنطقة كلها.", prioTitle:"أولوية الفحص", prioRank:"الترتيب {r} من {n}", prioSev:"الشدة", prioPer:"الاستمرار", prioLoc:"أسوأ من الجوار", prioSevH:"تراجع بمقدار {v} نقطة", prioPerH:"منخفضة طوال {v} فصول شتاء صالحة", prioLocH:"{v} نقطة أكثر من وسيط الجوار", prioNote:"الدرجة من 100: ‏40% للشدة (تراجع درجة الخضرة)، و30% للاستمرار (فصول الشتاء الصالحة التي بقي فيها الغطاء منخفضاً منذ الفقدان)، و30% للتراجع الزائد عن وسيط الكتل ضمن كيلومتر واحد. الأوزان اختيار أولي وليست معايَرة. لم تُضمَّن بعد درجة الثقة في بيانات الأقمار الصناعية.", stDeg:"ما زالت متدهورة", stRec:"تتعافى (غير مُتحقَّق منه)", stDegTxt:"بقي الغطاء منخفضاً في كل شتاء صالح منذ الفقدان.", stRecTxt:"ارتفع الغطاء مجدداً في آخر شتاءين. قد يكون ذلك إعادة زراعة أو محصولاً جديداً، ولم يُتحقَّق منه.", stCount:"منذ الفقدان: {d} ما زالت متدهورة، و{r} تتعافى.", trendTitle:"المنطقة كلها، شتاءً بعد شتاء", trendNote:"وسيط درجة الخضرة لكل الكتل المرسومة، مع تظليل النصف الأوسط من الكتل. انخفاض 2022 يشمل المنطقة كلها، لذلك لا يُحسب فقداناً في المزارع.", trendMed:"الوسيط، كل الكتل", trendBand:"النصف الأوسط من الكتل", score100:"درجة", status:"الحالة", months:"ديسمبر {a} إلى فبراير {b}" }
 };
 /* keep year ranges and #ids left-to-right inside Arabic text */
 Object.keys(T.ar).forEach(k=>{T.ar[k]=T.ar[k].replace(/#?\{id\}|#\d+|\d{4}-\d{2,4}/g,m=>"\u2066"+m+"\u2069")});
@@ -415,6 +427,48 @@ function findFarm(q){
   else findErr(t.findFar);
 }
 function sc(v){return v==null?null:Math.round(Math.max(0,Math.min(1,(v-0.1)/0.6))*100)}
+const USABLE=[2020,2021,2023,2024,2025,2026];
+const PR={}; let PRLIST=[];
+function computePriority(){
+  PRLIST=data.features.map(f=>f.properties).filter(p=>p.flag==="collapsed"&&p.baseline!=null&&p.recent!=null&&p.loss_year).map(p=>{
+    const drop=sc(p.baseline)-sc(p.recent), nb=neighStats(p);
+    const local=nb? Math.max(0, drop-(nb.b-nb.r)) : 0;
+    const post=USABLE.filter(y=>y>=p.loss_year).map(y=>sc(p["w"+y])).filter(v=>v!=null);
+    const low=post.length, mn=Math.min(...post);
+    const rec= sc(p.w2026)-mn>=15 && sc(p.w2025)-mn>=10;
+    const S=Math.min(1,drop/70), P=Math.min(1,low/4), A=Math.min(1,local/50);
+    return {id:p.id,p,drop,low,local,S,P,A,status:rec?"rec":"deg",score:Math.round(100*(0.4*S+0.3*P+0.3*A))};
+  }).sort((a,b)=>b.score-a.score||b.drop-a.drop);
+  PRLIST.forEach((r,i)=>{r.rank=i+1; PR[r.id]=r});
+}
+function priorityCSV(){
+  const head="priority_rank,id,priority_score,severity_points,winters_low,beyond_neighbours_points,status,lost_by_winter,loss_type,green_2020_21,green_2025_26,lat,lon,map_link";
+  const rows=PRLIST.map(r=>{const c=cen[r.id]; return [r.rank,r.id,r.score,r.drop,r.low,r.local,r.status==="rec"?"recovering":"still_degraded",r.p.loss_year,r.p.loss_type||"",sc(r.p.baseline),sc(r.p.recent),c[0].toFixed(5),c[1].toFixed(5),'"https://www.google.com/maps?q='+c[0].toFixed(5)+","+c[1].toFixed(5)+'&z=18&t=k"'].join(",")});
+  return URL.createObjectURL(new Blob(["\ufeff"+head+"\n"+rows.join("\n")+"\n"],{type:"text/csv"}));
+}
+function prioBlock(r,t){
+  const bar=(lbl,v,val,h)=>`<div class="comp"><span>${lbl}</span><i><u style="width:${Math.round(v*100)}%"></u></i><b>${Math.round(v*100)}</b><small>${h.replace("{v}",val)}</small></div>`;
+  return `<div class="prio"><b>${r.score}</b><span>/ 100 · ${t.prioRank.replace("{r}",r.rank).replace("{n}",PRLIST.length)}</span></div>
+    ${bar(t.prioSev+" (40%)",r.S,r.drop,t.prioSevH)}${bar(t.prioPer+" (30%)",r.P,r.low,t.prioPerH)}${bar(t.prioLoc+" (30%)",r.A,r.local,t.prioLocH)}
+    <p class="hint">${t.prioNote}</p>`;
+}
+let trendChart=null;
+function drawTrend(t){
+  if(trendChart){trendChart.destroy(); trendChart=null}
+  const el=document.getElementById("trend"); if(!el) return;
+  const q=(a,k)=>{a=a.filter(v=>v!=null).sort((x,y)=>x-y); const i=(a.length-1)*k, lo=Math.floor(i); return a[lo]+(a[Math.ceil(i)]-a[lo])*(i-lo)};
+  const per=YEARS.map(y=>data.features.map(f=>sc(f.properties["w"+y])));
+  const tick=css("--muted"), band=css("--line-soft"), ink=css("--data");
+  trendChart=new Chart(el,{type:"line",data:{labels:YEARS.map(String),datasets:[
+    {label:t.trendBand,data:per.map(a=>q(a,.75)),borderWidth:0,pointRadius:0,backgroundColor:band,fill:"+1",order:2},
+    {label:"_",data:per.map(a=>q(a,.25)),borderWidth:0,pointRadius:0,fill:false,order:3},
+    {label:t.trendMed,data:per.map(a=>q(a,.5)),borderColor:ink,backgroundColor:ink,borderWidth:2.5,pointRadius:3,tension:.25,order:0}]},
+    options:{responsive:true,animation:{duration:400},layout:{padding:{left:4,right:4}},
+      plugins:{legend:{position:"bottom",rtl:lang==="ar",labels:{color:tick,boxWidth:14,boxHeight:8,font:{size:11.5},filter:i=>i.text!=="_"}},
+        tooltip:{rtl:lang==="ar",filter:i=>i.dataset.label!=="_",backgroundColor:"#121815",titleColor:"#f4f3ee",bodyColor:"#f4f3ee",callbacks:{label:c=>c.dataset.label+": "+Math.round(c.parsed.y)}}},
+      scales:{x:{reverse:lang==="ar",ticks:{color:tick,font:{size:11}},grid:{display:false}},
+        y:{min:0,max:100,position:lang==="ar"?"right":"left",ticks:{color:tick,stepSize:25,font:{size:11}},grid:{color:band}}}}});
+}
 function setHash(id){try{history.replaceState(null,"",id==null?location.pathname+location.search:"#block="+id)}catch(e){}}
 
 /* ---------- colour ---------- */
@@ -481,15 +535,14 @@ function renderOverview(){
   const yc={}; data.features.forEach(f=>{const y=f.properties.loss_year; if(y) yc[y]=(yc[y]||0)+1});
   const ys=Object.keys(yc).map(Number).sort(); const ymax=Math.max(1,...ys.map(y=>yc[y]));
   const rows=ys.map(y=>`<button class="yrow ${hy===y?"on":""}" data-y="${y}" aria-pressed="${hy===y}"><span>${t.by} ${y}</span><i style="width:${Math.round(yc[y]/ymax*100)}%"></i><b>${yc[y]}</b></button>`).join("");
-  const top=data.features.map(f=>f.properties).filter(p=>p.flag==="collapsed"&&p.baseline!=null&&p.recent!=null)
-    .sort((a,b)=>(b.baseline-b.recent)-(a.baseline-a.recent)).slice(0,5);
-  const topRows=top.map((p,i)=>`<li><button data-id="${p.id}"><span class="n">${i+1}</span><span class="id">${hid(p.id)}</span>${strip(p,false)}<span class="d">${pair2(sc(p.baseline),sc(p.recent))}</span></button></li>`).join("");
+  const topRows=PRLIST.slice(0,5).map(r=>`<li><button data-id="${r.id}"><span class="n">${r.rank}</span><span class="id">${hid(r.id)}</span>${strip(r.p,false)}<span class="d"><b>${r.score}</b> ${t.score100}</span></button></li>`).join("");
+  const nRec=PRLIST.filter(r=>r.status==="rec").length;
   const steps=[0,1,2,3,4,5,6].map(k=> mode==="green"? greenT(k/6) : changeCol(-0.3+k*(1.1/6)));
   const ll= mode==="green"? [t.keyLo,t.keyHi] : [t.gain,t.loss];
   document.getElementById("panel").innerHTML=`
     <section class="sec">
       <h2>${t.title}</h2>
-      <p class="lead">${t.lead}</p>
+      <p class="lead">${t.lead} ${t.leadRank}</p>
     </section>
     <section class="sec">
       <h3><label for="q">${t.find}</label></h3>
@@ -517,18 +570,26 @@ function renderOverview(){
         <div><dt>${t.other}</dt><dd>${c.other.toLocaleString("en")}</dd></div>
         <div><dt>${t.mapped}</dt><dd>${data.features.length.toLocaleString("en")}</dd></div>
       </dl>
+      <p class="hint" style="margin-top:14px">${t.defColl}</p>
+      <p class="hint" style="margin-top:6px">${t.defGreen}</p>
+    </section>
+    <section class="sec">
+      <h3>${t.topTitle}</h3>
+      <ol class="rank">${topRows}</ol>
+      <p class="hint">${t.topNote.replace("{n}",PRLIST.length)}</p>
+      <a class="dl" id="dlcsv" href="data/inspection_list.csv" download="farm_watch_inspection_priority.csv">${IC.dl}${t.dl}</a>
     </section>
     <section class="sec">
       <h3>${t.byYear}</h3>
       <p class="hint" style="margin:-4px 0 10px">${c.collapsed} ${t.blocks} · ${c.collapsed*4} ${t.ha}</p>
       ${rows}
       <p class="hint">${t.yearNote}</p>
+      <p class="hint">${t.stCount.replace("{d}",PRLIST.length-nRec).replace("{r}",nRec)}</p>
     </section>
     <section class="sec">
-      <h3>${t.topTitle}</h3>
-      <ol class="rank">${topRows}</ol>
-      <p class="hint">${t.topNote}</p>
-      <a class="dl" href="data/inspection_list.csv" download>${IC.dl}${t.dl}</a>
+      <h3>${t.trendTitle}</h3>
+      <canvas id="trend" role="img" aria-label="${t.trendTitle}"></canvas>
+      <p class="hint">${t.trendNote}</p>
     </section>
     <section class="sec">
       <h3>${t.valTitle}</h3>
@@ -542,6 +603,8 @@ function renderOverview(){
   document.getElementById("m2").onclick=()=>{mode="change";hy=null;renderOverview()};
   document.querySelectorAll(".yrow").forEach(b=>b.onclick=()=>{const y=+b.dataset.y; hy=(hy===y)?null:y; renderOverview(); const nb=document.querySelector('.yrow[data-y="'+y+'"]'); if(nb) nb.focus()});
   document.querySelectorAll(".rank button").forEach(b=>b.onclick=()=>{const f=data.features.find(x=>x.properties.id===+b.dataset.id); if(f) goBlock(f,null)});
+  try{const a=document.getElementById("dlcsv"); a.href=priorityCSV()}catch(e){}
+  drawTrend(t);
   const q=document.getElementById("q");
   document.getElementById("qgo").onclick=()=>findFarm(q.value);
   q.onkeydown=e=>{if(e.key==="Enter") findFarm(q.value)};
@@ -554,6 +617,7 @@ function renderOverview(){
 
 /* ---------- block ---------- */
 function renderBlock(p){
+  if(trendChart){trendChart.destroy(); trendChart=null}
   const t=T[lang]; selId=p.id; setHash(p.id); restyle();
   const fl=dflag(p);
   const txt= fl==="collapsed"? t.txt_collapsed : (p.flag==="watch"? t.txt_moderate : t.txt_other);
@@ -573,6 +637,7 @@ function renderBlock(p){
       </div>
       <p class="hint">${t.scoreNote}</p>
     </section>
+    ${PR[p.id]?`<section class="sec"><h3>${t.prioTitle}</h3>${prioBlock(PR[p.id],t)}<div class="st ${PR[p.id].status}">${PR[p.id].status==="rec"?t.stRec:t.stDeg}</div><p class="hint">${PR[p.id].status==="rec"?t.stRecTxt:t.stDegTxt}</p></section>`:""}
     <section class="sec">
       <h3>${t.stripTitle}</h3>
       ${strip(p,true)}
@@ -622,6 +687,7 @@ function printReport(p){
     <table>
       <tr><td>${t[fl]}</td><td>${fl==="collapsed"?t.txt_collapsed:t.txt_other}</td></tr>
       ${p.loss_year?`<tr><td>${t.lostBy} ${p.loss_year}</td><td>${t[p.loss_type]||""}${p.loss_year===2023?" · "+t.window:""}</td></tr>`:""}
+      ${PR[p.id]?`<tr><td>${t.prioTitle}</td><td>${PR[p.id].score} / 100 · ${t.prioRank.replace("{r}",PR[p.id].rank).replace("{n}",PRLIST.length)}<br>${t.prioSev} ${Math.round(PR[p.id].S*100)} · ${t.prioPer} ${Math.round(PR[p.id].P*100)} · ${t.prioLoc} ${Math.round(PR[p.id].A*100)}</td></tr><tr><td>${t.status}</td><td>${PR[p.id].status==="rec"?t.stRec:t.stDeg}</td></tr>`:""}
       <tr><td>${t.score}</td><td>${sc(p.baseline)} (${t.base})${arr()}${sc(p.recent)} (${t.recent})</td></tr>
       <tr><td>${t.repCoord}</td><td>${c[0].toFixed(5)}, ${c[1].toFixed(5)}<br>${t.repMaps}: ${esc(gm)}</td></tr>
       ${nb?`<tr><td>${t.neighTitle}</td><td>${t.neighLine.replace("{n}",nb.n).replace("{b}",nb.b).replace("{r}",nb.r)} ${t[nb.cmp]}</td></tr>`:""}
@@ -654,6 +720,7 @@ document.getElementById("t-meta").textContent=T.en.meta;
 fetch("data/blocks.geojson").then(r=>r.json()).then(d=>{
   data=d; const startHash=location.hash;
   data.features.forEach(f=>{cen[f.properties.id]=ringCenter(f)});
+  computePriority();
   layer=L.geoJSON(d,{style:styleFor,onEachFeature:(f,l)=>{layers[f.properties.id]=l;
     l.bindTooltip(()=>T[lang].tip.replace("{id}",f.properties.id).replace("{s}",sc(mode==="green"?f.properties["w"+year]:f.properties.recent)??"–"),{sticky:true,className:"tip",direction:"top",offset:[0,-8]});
     l.on("click",()=>renderBlock(f.properties))}}).addTo(map);
