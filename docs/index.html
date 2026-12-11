@@ -251,6 +251,30 @@ canvas{max-height:220px}
   #plate{inset-block-end:14px;padding:6px 11px 7px;min-width:0}
   #plate b{font-size:20px}
 }
+
+/* ---------- field checks ---------- */
+.fcform{display:grid;gap:12px;margin-top:10px}
+.fcform label,.fcform legend{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 5px;padding:0}
+.fcform select,.fcform input[type=date],.fcform textarea,.fcform input[type=file]{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:var(--r);padding:9px 10px}
+.fcform textarea{min-height:76px;resize:vertical}
+.fcform fieldset{border:0;margin:0;padding:0}
+.fcrad{display:flex;gap:8px;flex-wrap:wrap}
+.fcrad label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500;color:var(--ink);border:1.5px solid var(--line);border-radius:var(--r);padding:7px 11px;background:var(--field);cursor:pointer}
+.fcrad input:checked+span{font-weight:700}
+.fcrad label:has(input:checked){border-color:var(--ink);background:var(--ground-2)}
+.fchp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.fcmsg{font-size:13.5px;font-weight:600;margin-top:8px}
+.fcmsg.ok{color:var(--link)} .fcmsg.err{color:var(--rust)}
+.fclist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.fclist li{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:var(--field);font-size:14px}
+.fclist .fh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600}
+.fclist .fs{color:var(--muted);font-weight:500;font-size:12.5px}
+.fclist .fn{margin:6px 0 0;overflow-wrap:anywhere}
+.fclist img{display:block;margin-top:8px;max-width:100%;max-height:140px;border-radius:6px;border:1px solid var(--line)}
+.fcun{display:inline-block;border:1px dashed var(--dune);color:var(--dune);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
+.fcrev{display:inline-block;border:1px solid var(--data);color:var(--data);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
+.fcpill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink);margin-inline-start:6px}
+.fcpill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--field),0 0 0 3px var(--ink)}
 </style>
 </head>
 <body>
@@ -271,9 +295,42 @@ canvas{max-height:220px}
 <div id="report"></div>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
+<script src="config.js"></script>
 <script>
+const FC_EN={
+ fcTitle:"Field checks", fcLead:"Been to this farm, or looked at newer imagery? Add what you found. Checks are public, are not yet reviewed, and do not change the flag or score.",
+ fcNone:"No checks yet for this block.", fcAdd:"Add a field check", fcType:"How did you check?", fcT_field:"I visited the farm", fcT_imagery:"I looked at imagery or photos",
+ fcDate:"Date of the check", fcFind:"What did you find?",
+ fcF_loss_confirmed:"Canopy loss confirmed", fcF_no_visible_loss:"No visible loss", fcF_cleared:"Trees cleared or removed", fcF_replanted:"Replanted or recovering",
+ fcF_irrigation_issue:"Irrigation problem", fcF_pest_disease:"Pest or disease signs", fcF_other:"Other",
+ fcDet:"Does the satellite flag match what you saw?", fcYes:"Yes", fcNo:"No", fcUnsure:"Not sure",
+ fcNotes:"Notes (optional, up to 500 characters)", fcRole:"Your role", fcR_inspector:"Inspector", fcR_owner_manager:"Farm owner or manager", fcR_agri_professional:"Agriculture professional", fcR_student:"Student", fcR_other:"Other",
+ fcPhoto:"Photo (optional)", fcPhotoHint:"Photos are resized and location data is removed. Do not photograph people, number plates or documents.",
+ fcPrivacy:"Do not enter names, phone numbers or other personal details. Everything you submit is public.",
+ fcSend:"Submit field check", fcSending:"Sending…", fcDone:"Thank you. Your check is saved and shown as not yet reviewed.", fcDonePhoto:"Saved, but the photo could not be uploaded.",
+ fcFail:"Could not save. Check your connection and try again.", fcWait:"Please wait a moment before sending another.", fcLoadFail:"Field checks could not be loaded.",
+ fcUnrev:"Not yet reviewed", fcRev:"Reviewed", fcOverview:"{n} field checks on {m} blocks, none of which changes a flag.", fcOverNone:"No field checks yet. Open any block to add one.",
+ fcOverTitle:"Field checks from the ground", fcOverNote:"Open a block and use “Add a field check”. Blocks with a check show a dot on the map.", fcMapDot:"Field check added",
+ fcBy:"{r}", fcRepTitle:"Field checks"
+};
+const FC_AR={
+ fcTitle:"فحوصات ميدانية", fcLead:"زرت هذه المزرعة أو اطلعت على صور أحدث؟ أضف ما وجدته. الفحوصات علنية وغير مراجَعة بعد، ولا تغيّر العلامة ولا الدرجة.",
+ fcNone:"لا توجد فحوصات لهذه الكتلة بعد.", fcAdd:"إضافة فحص ميداني", fcType:"كيف أجريت الفحص؟", fcT_field:"زرت المزرعة", fcT_imagery:"اطلعت على صور أو لقطات",
+ fcDate:"تاريخ الفحص", fcFind:"ماذا وجدت؟",
+ fcF_loss_confirmed:"تأكّد فقدان الغطاء النباتي", fcF_no_visible_loss:"لا يوجد فقدان ظاهر", fcF_cleared:"أُزيلت الأشجار", fcF_replanted:"أُعيدت الزراعة أو يتعافى",
+ fcF_irrigation_issue:"مشكلة في الري", fcF_pest_disease:"علامات آفات أو أمراض", fcF_other:"أخرى",
+ fcDet:"هل تتطابق علامة القمر الصناعي مع ما رأيته؟", fcYes:"نعم", fcNo:"لا", fcUnsure:"لست متأكداً",
+ fcNotes:"ملاحظات (اختياري، حتى 500 حرف)", fcRole:"صفتك", fcR_inspector:"مفتّش", fcR_owner_manager:"مالك أو مدير مزرعة", fcR_agri_professional:"مختص في الزراعة", fcR_student:"طالب", fcR_other:"أخرى",
+ fcPhoto:"صورة (اختياري)", fcPhotoHint:"تُصغَّر الصورة وتُزال بيانات الموقع منها. لا تصوّر أشخاصاً أو لوحات مركبات أو وثائق.",
+ fcPrivacy:"لا تُدخل أسماء أو أرقام هواتف أو بيانات شخصية. كل ما ترسله علني.",
+ fcSend:"إرسال الفحص", fcSending:"جارٍ الإرسال…", fcDone:"شكراً. حُفظ فحصك ويظهر بوصفه غير مراجَع بعد.", fcDonePhoto:"حُفظ الفحص لكن تعذّر رفع الصورة.",
+ fcFail:"تعذّر الحفظ. تحقق من الاتصال وحاول مجدداً.", fcWait:"انتظر قليلاً قبل إرسال فحص آخر.", fcLoadFail:"تعذّر تحميل الفحوصات الميدانية.",
+ fcUnrev:"غير مراجَع بعد", fcRev:"مراجَع", fcOverview:"{n} فحصاً ميدانياً على {m} كتلة، ولا يغيّر أي منها علامة.", fcOverNone:"لا توجد فحوصات ميدانية بعد. افتح أي كتلة لإضافة فحص.",
+ fcOverTitle:"فحوصات من الميدان", fcOverNote:"افتح كتلة واستخدم «إضافة فحص ميداني». تظهر نقطة على الخريطة للكتل التي لها فحص.", fcMapDot:"أُضيف فحص ميداني",
+ fcBy:"{r}", fcRepTitle:"الفحوصات الميدانية"
+};
 const T = {
-  en:{ name:"Farm Watch", sub:"Al Dhafra", meta:"Liwa oasis · Sentinel-2 · winters 2020-2026", mapLbl:"Map of farm blocks",
+  en:{ ...FC_EN, name:"Farm Watch", sub:"Al Dhafra", meta:"Liwa oasis · Sentinel-2 · winters 2020-2026", mapLbl:"Map of farm blocks",
     title:"Liwa oasis: farm canopy change", lead:"Each square is about 4 hectares of farmland. Colour shows satellite-measured canopy greenness, winter by winter.",
     green:"Greenness by winter", change:"Change since 2020-21", winter:"Winter",
     less:"Less green", more:"More green", gain:"Gain", loss:"Canopy lost",
@@ -316,7 +373,7 @@ const T = {
     stripTitle:"Green score, winter by winter", notUsed:"Winter 2022 (hatched) is not used for dating.",
     pts:"points", change2:"Change 2020-21 to 2025-26", lostPlate:"Collapsed, lost by",
     tip:"Block #{id} · green score {s}", about:"About the data", colourBy:"Colour the map by", winterShown:"Winter shown on the map", keyGreen:"Colour key: green score", keyChange:"Colour key: change since 2020-21", keyLo:"0 bare sand", keyHi:"100 dense canopy", leadRank:"Flagged blocks are ranked so inspectors know where to look first.", defGreen:"Green score: how green the block looks from the satellite in winter, from 0 (bare sand) to 100 (dense canopy).", defColl:"Collapsed: the block's canopy fell by at least half since 2020-21, after allowing for change across the whole area.", prioTitle:"Inspection priority", prioRank:"Rank {r} of {n}", prioSev:"Severity", prioPer:"Persistence", prioLoc:"Worse than neighbours", prioSevH:"fall of {v} points", prioPerH:"low for {v} usable winters", prioLocH:"{v} points beyond the neighbour median", prioNote:"Score out of 100: 40% severity (fall in green score), 30% persistence (usable winters spent low since the loss), 30% fall beyond the median of blocks within 1 km. The weights are a starting choice, not tuned. Satellite data confidence is not yet included.", stDeg:"Still degraded", stRec:"Recovering (not validated)", stDegTxt:"Canopy has stayed low in every usable winter since the loss.", stRecTxt:"Canopy has risen again over the last two winters. This could be replanting or a new crop; it is not validated.", stCount:"Since the loss: {d} still degraded, {r} recovering.", trendTitle:"Whole area, winter by winter", trendNote:"Median green score of all mapped blocks, with the middle half of blocks shaded. The 2022 dip affects the whole area, so it is not counted as farm loss.", trendMed:"Median, all blocks", trendBand:"Middle half of blocks", score100:"score", status:"Status", months:"December {a} to February {b}" },
-  ar:{ name:"رصد المزارع", sub:"الظفرة", meta:"واحة ليوا · سنتينل-2 · فصول الشتاء 2020-2026", mapLbl:"خريطة كتل المزارع",
+  ar:{ ...FC_AR, name:"رصد المزارع", sub:"الظفرة", meta:"واحة ليوا · سنتينل-2 · فصول الشتاء 2020-2026", mapLbl:"خريطة كتل المزارع",
     title:"واحة ليوا: تغيّر الغطاء النباتي في المزارع", lead:"كل مربع يمثّل نحو 4 هكتارات من الأراضي الزراعية. اللون يوضّح خضرة الغطاء النباتي المقاسة بالأقمار الصناعية شتاءً بعد شتاء.",
     green:"الخضرة حسب الشتاء", change:"التغيّر منذ 2020-2021", winter:"شتاء",
     less:"أقل خضرة", more:"أكثر خضرة", gain:"زيادة", loss:"فقدان الغطاء",
@@ -535,7 +592,7 @@ function renderOverview(){
   const yc={}; data.features.forEach(f=>{const y=f.properties.loss_year; if(y) yc[y]=(yc[y]||0)+1});
   const ys=Object.keys(yc).map(Number).sort(); const ymax=Math.max(1,...ys.map(y=>yc[y]));
   const rows=ys.map(y=>`<button class="yrow ${hy===y?"on":""}" data-y="${y}" aria-pressed="${hy===y}"><span>${t.by} ${y}</span><i style="width:${Math.round(yc[y]/ymax*100)}%"></i><b>${yc[y]}</b></button>`).join("");
-  const topRows=PRLIST.slice(0,5).map(r=>`<li><button data-id="${r.id}"><span class="n">${r.rank}</span><span class="id">${hid(r.id)}</span>${strip(r.p,false)}<span class="d"><b>${r.score}</b> ${t.score100}</span></button></li>`).join("");
+  const topRows=PRLIST.slice(0,5).map(r=>`<li><button data-id="${r.id}"><span class="n">${r.rank}</span><span class="id">${hid(r.id)}${FC[r.id]?`<span class="fcpill" title="${t.fcTitle}"></span>`:""}</span>${strip(r.p,false)}<span class="d"><b>${r.score}</b> ${t.score100}</span></button></li>`).join("");
   const nRec=PRLIST.filter(r=>r.status==="rec").length;
   const steps=[0,1,2,3,4,5,6].map(k=> mode==="green"? greenT(k/6) : changeCol(-0.3+k*(1.1/6)));
   const ll= mode==="green"? [t.keyLo,t.keyHi] : [t.gain,t.loss];
@@ -579,6 +636,7 @@ function renderOverview(){
       <p class="hint">${t.topNote.replace("{n}",PRLIST.length)}</p>
       <a class="dl" id="dlcsv" href="data/inspection_list.csv" download="farm_watch_inspection_priority.csv">${IC.dl}${t.dl}</a>
     </section>
+    ${fcOverview(t)}
     <section class="sec">
       <h3>${t.byYear}</h3>
       <p class="hint" style="margin:-4px 0 10px">${c.collapsed} ${t.blocks} · ${c.collapsed*4} ${t.ha}</p>
@@ -648,6 +706,7 @@ function renderBlock(p){
       ${nb?`<div style="margin-top:14px"><h3 style="margin-bottom:4px">${t.neighTitle}</h3><p style="margin:0">${t.neighLine.replace("{n}",nb.n).replace("{b}",nb.b).replace("{r}",nb.r)}</p><p class="hint">${t[nb.cmp]}</p></div>`:""}
     </section>
     ${fl==="collapsed"?`<section class="sec"><div class="tint"><h3 style="margin-bottom:6px">${t.nextTitle}</h3>${t.next}</div></section>`:""}
+    ${FCON?'<section class="sec" id="fcwrap"></section>':""}
     <section class="sec">
       <div class="actions"><button class="btn ghost" id="copy">${IC.link}<span>${t.copy}</span></button><button class="btn" id="prt">${IC.print}${t.print}</button></div>
     </section>
@@ -658,6 +717,7 @@ function renderBlock(p){
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(()=>{s.textContent=t.copied},()=>window.prompt("",location.href))}
     else window.prompt("",location.href)};
   document.getElementById("prt").onclick=()=>printReport(p);
+  renderFC(p);
   if(chart) chart.destroy();
   const lineC= fl==="collapsed"? css("--rust") : css("--data");
   const grid=css("--line-soft"), tick=css("--muted"), dune=css("--dune");
@@ -673,6 +733,105 @@ function renderBlock(p){
         tooltip:{rtl:lang==="ar",backgroundColor:"#121815",titleColor:"#f4f3ee",bodyColor:"#f4f3ee"}},
       scales:{x:{reverse:lang==="ar",ticks:{color:tick,font:{size:11}},grid:{display:false}},
         y:{min:0,max:100,position:lang==="ar"?"right":"left",ticks:{color:tick,stepSize:25,font:{size:11}},grid:{color:grid}}}}});
+}
+
+
+/* ---------- field checks (Supabase REST, plain fetch) ---------- */
+const CFG=window.FW_CONFIG||{}, FCON=!!(CFG.url&&CFG.key);
+const FCBASE=(CFG.url||"").replace(/\/+$/,"");
+let FC={}, fcDots=null, fcLoaded=false, fcFailed=false;
+function fcHeaders(extra){const h={apikey:CFG.key}; if(/^eyJ/.test(CFG.key)) h.Authorization="Bearer "+CFG.key; return Object.assign(h,extra||{})}
+async function loadChecks(){
+  if(!FCON) return;
+  try{
+    const r=await fetch(FCBASE+"/rest/v1/field_checks?select=id,block_id,check_date,check_type,finding,detection_correct,notes,role,photo_url,status,created_at&status=neq.hidden&order=created_at.desc&limit=1000",{headers:fcHeaders()});
+    if(!r.ok) throw new Error(r.status);
+    const rows=await r.json(); FC={}; rows.forEach(x=>{(FC[x.block_id]=FC[x.block_id]||[]).push(x)});
+    fcLoaded=true; fcFailed=false;
+  }catch(e){fcFailed=true}
+  drawFcDots();
+}
+function drawFcDots(){
+  if(!map||!data) return;
+  if(fcDots){map.removeLayer(fcDots); fcDots=null}
+  const ids=Object.keys(FC); if(!ids.length) return;
+  fcDots=L.layerGroup(ids.map(id=>cen[id]?L.circleMarker(cen[id],{radius:5,weight:2.5,color:"#fff",fillColor:"#121815",fillOpacity:1,interactive:false}):null).filter(Boolean)).addTo(map);
+}
+function fcSafeUrl(u){return typeof u==="string" && u.indexOf(FCBASE+"/storage/v1/object/public/field-photos/")===0}
+function resizeJpeg(file,max){return new Promise((res,rej)=>{
+  const img=new Image(), u=URL.createObjectURL(file);
+  img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement("canvas");
+    c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(u); c.toBlob(b=>b?res(b):rej(new Error("blob")),"image/jpeg",.8)};
+  img.onerror=()=>{URL.revokeObjectURL(u); rej(new Error("img"))}; img.src=u})}
+async function uploadPhoto(blk,id){
+  const path="b"+id+"/"+(crypto.randomUUID?crypto.randomUUID():Date.now()+""+Math.random().toString(16).slice(2))+".jpg";
+  const r=await fetch(FCBASE+"/storage/v1/object/field-photos/"+path,{method:"POST",headers:fcHeaders({"Content-Type":"image/jpeg"}),body:blk});
+  if(!r.ok) throw new Error("upload "+r.status);
+  return FCBASE+"/storage/v1/object/public/field-photos/"+path;
+}
+function fcItem(x,t){
+  const f=t["fcF_"+x.finding]||x.finding, ty=t["fcT_"+x.check_type]||"", ro=t["fcR_"+x.role]||"";
+  const det=x.detection_correct==="yes"?t.fcYes:x.detection_correct==="no"?t.fcNo:t.fcUnsure;
+  return `<li><div class="fh"><span>${esc(f)}</span><span class="${x.status==="reviewed"?"fcrev":"fcun"}">${x.status==="reviewed"?t.fcRev:t.fcUnrev}</span></div>
+   <div class="fs">${iso(esc(x.check_date))} · ${esc(ty)} · ${esc(ro)}</div>
+   <div class="fs">${t.fcDet} <b>${esc(det)}</b></div>
+   ${x.notes?`<p class="fn" dir="auto">${esc(x.notes)}</p>`:""}
+   ${fcSafeUrl(x.photo_url)?`<a href="${esc(x.photo_url)}" target="_blank" rel="noopener"><img src="${esc(x.photo_url)}" alt="" loading="lazy"></a>`:""}</li>`;
+}
+function renderFC(p){
+  const box=document.getElementById("fcwrap"); if(!box||!FCON) return;
+  const t=T[lang], list=FC[p.id]||[];
+  const opt=(k,arr,pre)=>arr.map(v=>`<option value="${v}">${t[pre+v]}</option>`).join("");
+  box.innerHTML=`<h3>${t.fcTitle}</h3><p class="hint" style="margin-top:0">${t.fcLead}</p>
+   ${fcFailed?`<p class="hint">${t.fcLoadFail}</p>`:""}
+   ${list.length?`<ul class="fclist">${list.map(x=>fcItem(x,t)).join("")}</ul>`:`<p class="hint">${t.fcNone}</p>`}
+   <details style="margin-top:12px"><summary class="btn ghost" style="display:inline-flex;list-style:none">${t.fcAdd}</summary>
+   <form class="fcform" id="fcform" novalidate>
+     <div><label for="fc_type">${t.fcType}</label><select id="fc_type">${opt(0,["field","imagery"],"fcT_")}</select></div>
+     <div><label for="fc_date">${t.fcDate}</label><input id="fc_date" type="date" min="2020-01-01" required></div>
+     <div><label for="fc_find">${t.fcFind}</label><select id="fc_find">${opt(0,["loss_confirmed","no_visible_loss","cleared","replanted","irrigation_issue","pest_disease","other"],"fcF_")}</select></div>
+     <fieldset><legend>${t.fcDet}</legend><div class="fcrad">
+       <label><input type="radio" name="fc_det" value="yes" checked><span>${t.fcYes}</span></label>
+       <label><input type="radio" name="fc_det" value="no"><span>${t.fcNo}</span></label>
+       <label><input type="radio" name="fc_det" value="unsure"><span>${t.fcUnsure}</span></label></div></fieldset>
+     <div><label for="fc_notes">${t.fcNotes}</label><textarea id="fc_notes" maxlength="500"></textarea></div>
+     <div><label for="fc_role">${t.fcRole}</label><select id="fc_role">${opt(0,["inspector","owner_manager","agri_professional","student","other"],"fcR_")}</select></div>
+     <div><label for="fc_photo">${t.fcPhoto}</label><input id="fc_photo" type="file" accept="image/*"><p class="hint">${t.fcPhotoHint}</p></div>
+     <div class="fchp" aria-hidden="true"><label>Website<input id="fc_hp" tabindex="-1" autocomplete="off"></label></div>
+     <p class="hint" style="margin:0"><b>${t.fcPrivacy}</b></p>
+     <div><button class="btn" id="fc_send" type="submit">${t.fcSend}</button></div>
+     <div id="fc_msg" class="fcmsg" role="status" aria-live="polite"></div>
+   </form></details>`;
+  const d=document.getElementById("fc_date"), today=new Date().toISOString().slice(0,10); d.value=today; d.max=today;
+  document.getElementById("fcform").onsubmit=async ev=>{
+    ev.preventDefault();
+    const msg=document.getElementById("fc_msg"), btn=document.getElementById("fc_send");
+    const say=(c,m)=>{msg.className="fcmsg "+c; msg.textContent=m};
+    if(document.getElementById("fc_hp").value) return;
+    let last=0; try{last=+localStorage.getItem("fw_fc_last")||0}catch(e){}
+    if(Date.now()-last<30000) return say("err",t.fcWait);
+    if(!d.value||d.value>today||d.value<"2020-01-01") return say("err",t.fcFail);
+    btn.disabled=true; say("",t.fcSending);
+    let photo=null, photoFail=false; const file=document.getElementById("fc_photo").files[0];
+    if(file){try{photo=await uploadPhoto(await resizeJpeg(file,1280),p.id)}catch(e){photoFail=true}}
+    const body={block_id:p.id,check_date:d.value,check_type:document.getElementById("fc_type").value,finding:document.getElementById("fc_find").value,
+      detection_correct:document.querySelector('input[name="fc_det"]:checked').value,notes:document.getElementById("fc_notes").value.trim().slice(0,500)||null,
+      role:document.getElementById("fc_role").value,photo_url:photo,status:"unreviewed"};
+    try{
+      const r=await fetch(FCBASE+"/rest/v1/field_checks",{method:"POST",headers:fcHeaders({"Content-Type":"application/json",Prefer:"return=minimal"}),body:JSON.stringify(body)});
+      if(!r.ok) throw new Error(r.status);
+      try{localStorage.setItem("fw_fc_last",String(Date.now()))}catch(e){}
+      await loadChecks(); renderFC(p);
+      document.querySelector("#fcwrap details").open=true;
+      const m2=document.getElementById("fc_msg"); if(m2){m2.className="fcmsg ok"; m2.textContent=photoFail?t.fcDonePhoto:t.fcDone}
+    }catch(e){btn.disabled=false; say("err",t.fcFail)}
+  };
+}
+function fcOverview(t){
+  if(!FCON) return "";
+  const ids=Object.keys(FC), n=ids.reduce((a,k)=>a+FC[k].length,0);
+  return `<section class="sec"><h3>${t.fcOverTitle}</h3><p style="margin:0">${n?t.fcOverview.replace("{n}",n).replace("{m}",ids.length):t.fcOverNone}</p><p class="hint">${t.fcOverNote}</p></section>`;
 }
 
 /* ---------- print ---------- */
@@ -728,6 +887,7 @@ fetch("data/blocks.geojson").then(r=>r.json()).then(d=>{
   renderOverview();
   const m=startHash.match(/block=(\d+)/);
   if(m){const id=+m[1]; const f=data.features.find(x=>x.properties.id===id); if(f){renderBlock(f.properties); map.fitBounds(layers[id].getBounds(),{maxZoom:17})}}
+  loadChecks().then(()=>{if(selId==null) renderOverview()});
   window.fwmap=map; window.farmwatch={select:id=>{const f=data.features.find(x=>x.properties.id===id);renderBlock(f.properties)}};
 }).catch(e=>{document.getElementById("panel").innerHTML='<section class="sec"><div class="errbox">'+IC.alert+'<span></span></div></section>'; document.querySelector("#panel .errbox span").textContent="Could not load data/blocks.geojson: "+e});
 </script>
