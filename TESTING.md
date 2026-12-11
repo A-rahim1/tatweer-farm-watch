@@ -32,6 +32,8 @@ Follow up ask:
 - Device and language: laptop, English. Remote: tasks sent by message, answers and screenshots sent back (screenshots in `testing/session1/`, name and profile picture hidden).
 - Version tested: the site as of 11 Dec morning.
 
+#### Video of tester using site : https://drive.google.com/file/d/11y5GmiCCW9O6AFQgSr_Gd-eE1zMU8YOS/view?usp=sharing
+
 | # | Task | Done without help? | What they said or got stuck on |
 |---|---|---|---|
 | 1 | What does the map show? | Yes | "It shows how the greenery across farming areas in Liwa changed from 2020 to 2026. This could be useful for identifying farm that needs inspection." |
