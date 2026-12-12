@@ -231,6 +231,19 @@ canvas{max-height:220px}
   #report img{max-width:100%;max-height:230px}
   #report table{border-collapse:collapse;margin:10px 0;width:100%}
   #report td{padding:5px 14px 5px 0;vertical-align:top;border-bottom:1px solid #e5dcc8}
+  #report .pk,#report .pkcover{break-after:page;page-break-after:always}
+  #report .pk:last-child{break-after:auto;page-break-after:auto}
+  #report .pkn{font-size:13px;font-weight:500;color:#555}
+  #report .pkt th{text-align:start;font-size:11.5px;border-bottom:2px solid #121815;padding:4px 10px 4px 0}
+  #report .pkf{margin-top:10px;border:1.5px solid #121815;padding:8px 12px}
+  #report .pkh{margin:9px 0 4px;font-weight:700}
+  #report .pkrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  #report .pkopts{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}
+  #report .pkopts.one{display:flex;gap:16px;flex-wrap:wrap}
+  #report .pkopt{display:inline-flex;align-items:center;white-space:nowrap}
+  #report .bx{display:inline-block;width:12px;height:12px;border:1.5px solid #111;margin-inline-end:6px;flex:none}
+  #report .pkl{border-bottom:1px solid #777;height:22px}
+  #report .pkl.s{display:inline-block;width:90px;height:14px}
   [dir=rtl] #report td,#report[dir=rtl] td{padding:5px 0 5px 14px}
   #report td:first-child{width:30%;font-weight:600}
   #report .rn{color:#555;font-size:11px}
@@ -322,6 +335,10 @@ canvas{max-height:220px}
 .fcpg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px}
 .fcpg button{font:inherit;font-weight:600;font-size:13px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:var(--r);padding:7px 12px;cursor:pointer}
 .fcpg button:disabled{opacity:.4;cursor:default}
+.pkui{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.pkh2{margin:0 0 6px;font-weight:700;font-size:13.5px}
+.pkrow2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pkrow2 select{font:inherit;font-size:13.5px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:var(--r);padding:7px 8px}
 </style>
 </head>
 <body>
@@ -410,8 +427,24 @@ const RV_AR={
  rvMeta:"{r} في طور التعافي", rvAllLow:"جميع كتل «الانهيار» الـ {c} ما زالت منخفضة، والتعافي يحدث في كتل كان انخفاضها أخف.", rvSomeRec:"{k} من {c} كتلة انهيار في طور التعافي.",
  rvClick:"اضغط على صف لإظهار هذه الكتل على الخريطة. قد يكون الانخفاض أيضاً تناوباً زراعياً أو أرضاً بوراً، ولا يميّز القمر الصناعي بينها.", rvRepRow:"التعافي"
 };
+const PK_EN={
+ packTitle:"Field pack", packSel:"Blocks to include", pack5:"Top 5", pack10:"Top 10", packAll:"All {n}", packBtn:"Print field pack",
+ packNote:"One page per block in priority order, with coordinates and blank boxes to fill in on site. Print or save as PDF.",
+ packCover:"Field inspection pack", packFor:"Blocks to visit, in priority order", packRank:"Rank", packBlock:"Block", packScore:"Score", packCoord:"Coordinates", packVisited:"Visited",
+ packPage:"Block {i} of {n}", packFound:"What did you find?", packMatch:"Does the satellite flag match what you saw?", packDate:"Date", packRole:"Your role",
+ packNotes:"Notes", packPhoto:"Photo taken", packEnter:"After the visit, record it on the site:", packWarn:"Do not write names or phone numbers. Do not photograph people or number plates.",
+ packNoCause:"The satellite shows less green canopy. It cannot show the cause: that is what the visit is for.", packPrevN:"Field checks already logged for this block: {n}.", packPrevNone:"No field checks logged yet for this block."
+};
+const PK_AR={
+ packTitle:"حزمة الزيارة الميدانية", packSel:"الكتل المطلوب تضمينها", pack5:"أعلى 5", pack10:"أعلى 10", packAll:"الكل ({n})", packBtn:"طباعة حزمة الزيارة",
+ packNote:"صفحة لكل كتلة بترتيب الأولوية، مع الإحداثيات وخانات فارغة تُملأ في الموقع. اطبعها أو احفظها بصيغة PDF.",
+ packCover:"حزمة التفتيش الميداني", packFor:"الكتل المطلوب زيارتها بترتيب الأولوية", packRank:"الترتيب", packBlock:"الكتلة", packScore:"الدرجة", packCoord:"الإحداثيات", packVisited:"تمت الزيارة",
+ packPage:"الكتلة {i} من {n}", packFound:"ماذا وجدت؟", packMatch:"هل تتطابق علامة القمر الصناعي مع ما رأيته؟", packDate:"التاريخ", packRole:"صفتك",
+ packNotes:"ملاحظات", packPhoto:"تم التقاط صورة", packEnter:"بعد الزيارة، سجّل النتيجة على الموقع:", packWarn:"لا تكتب أسماء أو أرقام هواتف. لا تصوّر أشخاصاً أو لوحات مركبات.",
+ packNoCause:"يُظهر القمر الصناعي غطاءً أخضر أقل ولا يُظهر السبب، وهذا هو الغرض من الزيارة.", packPrevN:"الفحوصات الميدانية المسجلة لهذه الكتلة: {n}.", packPrevNone:"لا توجد فحوصات ميدانية مسجلة لهذه الكتلة بعد."
+};
 const T = {
-  en:{ ...FC_EN, ...RV_EN, name:"Farm Watch", sub:"Al Dhafra", meta:"Liwa oasis · Sentinel-2 · winters 2020-2026", mapLbl:"Map of farm blocks",
+  en:{ ...FC_EN, ...RV_EN, ...PK_EN, name:"Farm Watch", sub:"Al Dhafra", meta:"Liwa oasis · Sentinel-2 · winters 2020-2026", mapLbl:"Map of farm blocks",
     title:"Liwa oasis: farm canopy change", lead:"Each square is about 4 hectares of farmland. Colour shows satellite-measured canopy greenness, winter by winter.",
     green:"Greenness by winter", change:"Change since 2020-21", winter:"Winter",
     less:"Less green", more:"More green", gain:"Gain", loss:"Canopy lost",
@@ -454,7 +487,7 @@ const T = {
     stripTitle:"Green score, winter by winter", notUsed:"Winter 2022 (hatched) is not used for dating.",
     pts:"points", change2:"Change 2020-21 to 2025-26", lostPlate:"Collapsed, lost by",
     tip:"Block #{id} · green score {s}", about:"About the data", colourBy:"Colour the map by", winterShown:"Winter shown on the map", keyGreen:"Colour key: green score", keyChange:"Colour key: change since 2020-21", keyLo:"0 bare sand", keyHi:"100 dense canopy", leadRank:"Flagged blocks are ranked so inspectors know where to look first.", defGreen:"Green score: how green the block looks from the satellite in winter, from 0 (bare sand) to 100 (dense canopy).", defColl:"Collapsed: the block's canopy fell by at least half since 2020-21, after allowing for change across the whole area.", prioTitle:"Inspection priority", prioRank:"Rank {r} of {n}", prioSev:"Severity", prioPer:"Persistence", prioLoc:"Worse than neighbours", prioSevH:"fall of {v} points", prioPerH:"low for {v} usable winters", prioLocH:"{v} points beyond the neighbour median", prioNote:"Score out of 100: 40% severity (fall in green score), 30% persistence (usable winters spent low since the loss), 30% fall beyond the median of blocks within 1 km. The weights are a starting choice, not tuned. Satellite data confidence is not yet included.", stDeg:"Still degraded", stRec:"Recovering (not validated)", stDegTxt:"Canopy has stayed low in every usable winter since the loss.", stRecTxt:"Canopy has risen again over the last two winters. This could be replanting or a new crop; it is not validated.", stCount:"Since the loss: {d} still degraded, {r} recovering.", trendTitle:"Whole area, winter by winter", trendNote:"Median green score of all mapped blocks, with the middle half of blocks shaded. The 2022 dip affects the whole area, so it is not counted as farm loss.", trendMed:"Median, all blocks", trendBand:"Middle half of blocks", score100:"score", status:"Status", months:"December {a} to February {b}" },
-  ar:{ ...FC_AR, ...RV_AR, name:"رصد المزارع", sub:"الظفرة", meta:"واحة ليوا · سنتينل-2 · فصول الشتاء 2020-2026", mapLbl:"خريطة كتل المزارع",
+  ar:{ ...FC_AR, ...RV_AR, ...PK_AR, name:"رصد المزارع", sub:"الظفرة", meta:"واحة ليوا · سنتينل-2 · فصول الشتاء 2020-2026", mapLbl:"خريطة كتل المزارع",
     title:"واحة ليوا: تغيّر الغطاء النباتي في المزارع", lead:"كل مربع يمثّل نحو 4 هكتارات من الأراضي الزراعية. اللون يوضّح خضرة الغطاء النباتي المقاسة بالأقمار الصناعية شتاءً بعد شتاء.",
     green:"الخضرة حسب الشتاء", change:"التغيّر منذ 2020-2021", winter:"شتاء",
     less:"أقل خضرة", more:"أكثر خضرة", gain:"زيادة", loss:"فقدان الغطاء",
@@ -751,6 +784,9 @@ function renderOverview(){
       <ol class="rank">${topRows}</ol>
       <p class="hint">${t.topNote.replace("{n}",PRLIST.length)}</p>
       <a class="dl" id="dlcsv" href="data/inspection_list.csv" download="farm_watch_inspection_priority.csv">${IC.dl}${t.dl}</a>
+      <div class="pkui"><p class="pkh2">${t.packTitle}</p>
+        <div class="pkrow2"><select id="pksel" aria-label="${t.packSel}">${[[5,t.pack5],[10,t.pack10],[PRLIST.length,t.packAll.replace("{n}",PRLIST.length)]].filter((o,k,a)=>k<2?o[0]<=PRLIST.length:true).map(o=>`<option value="${o[0]}" ${PKN===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>
+        <button type="button" id="pkgo" class="fcseg">${t.packBtn}</button></div><p class="hint" style="margin:6px 0 0">${t.packNote}</p></div>
     </section>
     ${fcOverview(t)}
     ${acc("rv",t.rvOverTitle,t.rvMeta.replace("{r}",RVN.recovered+RVN.recovering),`<p style="margin:0 0 10px">${t.rvOverLead.replace("{n}",RVN.recovered+RVN.recovering+RVN.slipped+RVN.low)}</p>
@@ -768,6 +804,7 @@ function renderOverview(){
   document.querySelectorAll(".rank button").forEach(b=>b.onclick=()=>{const f=data.features.find(x=>x.properties.id===+b.dataset.id); if(f) goBlock(f,null)});
   document.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{const k=b.dataset.rv; rvSel=(rvSel===k)?null:k; renderOverview(); const nb=document.querySelector('.yrow[data-rv="'+k+'"]'); if(nb) nb.focus()});
   fcDraw();
+  const pkgo=document.getElementById("pkgo"); if(pkgo){document.getElementById("pksel").onchange=e=>{PKN=+e.target.value}; pkgo.onclick=()=>printPack(+document.getElementById("pksel").value)}
   try{const a=document.getElementById("dlcsv"); a.href=priorityCSV()}catch(e){}
   document.querySelectorAll("details.acc").forEach(d=>d.addEventListener("toggle",()=>{d.open?ACC.add(d.dataset.acc):ACC.delete(d.dataset.acc); if(d.open&&d.dataset.acc==="tr") drawTrend(t)}));
   if(ACC.has("tr")) drawTrend(t);
@@ -1030,6 +1067,47 @@ function printReport(p){
     ${fl==="collapsed"?`<p><b>${t.repChecks}</b><br>${t.next}</p>`:""}
     <p><b>${t.valTitle}.</b> ${t.val}</p>
     <p class="rn">${t.repMethod}<br>${t.note3}<br>${esc(location.origin+location.pathname)}#block=${p.id}</p>`;
+  window.print();
+}
+
+
+/* ---------- field pack (print) ---------- */
+let PKN=5;
+function printPack(n){
+  const t=T[lang], list=PRLIST.slice(0,n), el=document.getElementById("report"); el.dir=lang==="ar"?"rtl":"ltr";
+  const head=`<div class="rh">${MARK}<div><b>${t.name} · ${t.sub}</b><br><span>${t.packCover}</span></div></div>`;
+  const today=new Date().toISOString().slice(0,10), base=esc(location.origin+location.pathname);
+  const bx=l=>`<span class="pkopt"><i class="bx"></i>${l}</span>`;
+  const rec=id=>RV[id]&&RV[id].cls!=="steady"?t["rv_"+RV[id].cls]:"";
+  const cover=`<section class="pkcover">${head}<h2>${t.packCover}</h2><p class="rn">${t.repGen}: ${today} · ${list.length}</p>
+    <p style="margin:10px 0 4px"><b>${t.packFor}</b></p>
+    <table class="pkt"><tr><th>${t.packRank}</th><th>${t.packBlock}</th><th>${t.packScore}</th><th>${t.packCoord}</th><th>${t.packVisited}</th></tr>
+    ${list.map(r=>{const c=cen[r.id]; return `<tr><td>${r.rank}</td><td>${hid(r.id)}</td><td>${r.score}</td><td dir="ltr">${c[0].toFixed(5)}, ${c[1].toFixed(5)}</td><td><i class="bx"></i></td></tr>`}).join("")}</table>
+    <p class="rn" style="margin-top:12px">${t.note3}</p><p class="rn">${t.packWarn}</p></section>`;
+  const pages=list.map((r,i)=>{
+    const p=r.p, c=cen[p.id], gm="https://www.google.com/maps?q="+c[0].toFixed(5)+","+c[1].toFixed(5)+"&z=18&t=k", fl=dflag(p), nc=(FC[p.id]||[]).length;
+    return `<section class="pk">${head}
+     <h2>${hid(p.id)} <span class="pkn">${t.packPage.replace("{i}",i+1).replace("{n}",list.length)}</span></h2>
+     <table>
+      <tr><td>${t.prioTitle}</td><td>${r.score} / 100 · ${t.prioRank.replace("{r}",r.rank).replace("{n}",PRLIST.length)}</td></tr>
+      ${p.loss_year?`<tr><td>${t.lostBy} ${p.loss_year}</td><td>${t[p.loss_type]||""}</td></tr>`:""}
+      <tr><td>${t.score}</td><td>${sc(p.baseline)} (${t.base})${arr()}${sc(p.recent)} (${t.recent})</td></tr>
+      ${rec(p.id)?`<tr><td>${t.rvTitle}</td><td>${rec(p.id)}</td></tr>`:""}
+      <tr><td>${t.repCoord}</td><td dir="ltr">${c[0].toFixed(5)}, ${c[1].toFixed(5)}<br>${esc(gm)}</td></tr>
+     </table>
+     ${strip(p,true).replace(" grow","")}
+     <p class="rn" style="margin:6px 0 0">${t.notUsed} ${t.packNoCause}</p>
+     <div class="pkf">
+      <div class="pkrow"><b>${t.packDate}</b> <span class="pkl s"></span> <b>${t.packRole}</b> ${["inspector","owner_manager","agri_professional","other"].map(k=>bx(t["fcR_"+k])).join("")}</div>
+      <p class="pkh">${t.packFound}</p>
+      <div class="pkopts">${["loss_confirmed","no_visible_loss","cleared","replanted","irrigation_issue","pest_disease","other"].map(k=>bx(t["fcF_"+k])).join("")}</div>
+      <p class="pkh">${t.packMatch}</p>
+      <div class="pkopts one">${bx(t.fcYes)}${bx(t.fcNo)}${bx(t.fcUnsure)}${bx(t.packPhoto)}</div>
+      <p class="pkh">${t.packNotes}</p><div class="pkl"></div><div class="pkl"></div><div class="pkl"></div>
+     </div>
+     <p class="rn" style="margin-top:8px">${nc?t.packPrevN.replace("{n}",nc):t.packPrevNone}<br>${t.packEnter} ${base}#block=${p.id}<br>${t.packWarn}</p></section>`;
+  }).join("");
+  el.innerHTML=cover+pages;
   window.print();
 }
 

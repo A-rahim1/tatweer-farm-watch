@@ -23,6 +23,7 @@ In a blind check of 30 stratified blocks, 8 of 12 collapsed flags showed visible
  
 ## Field checks and privacy
 Field checks are public. The form asks people not to enter names or personal details and not to photograph people. An optional contact field is stored privately (the website's key cannot read it) and is used only to confirm a check is genuine. Photos are resized in the browser and lose their location data. The site uses Supabase's publishable key, which is public by design and limited by database rules; no secret key is in this repo.
+- **Field pack:** a printable PDF of the top 5, top 10 or all flagged blocks, in priority order. It has a cover list and one page per block with coordinates, a Maps link, the winter strip, and blank boxes for an inspector to fill in on site and enter afterwards. It needs no signal once printed.
 
 ## Status
 see [STATUS.md](./STATUS.md)
