@@ -295,6 +295,33 @@ canvas{max-height:220px}
 .acc>summary:hover{background:var(--ground-2)}
 .acc>.ab{padding:0 22px 18px}
 @media(max-width:700px){.acc>summary{padding:14px 16px}.acc>.ab{padding:0 16px 16px}}
+.rvnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 8px}
+.rvnums b{display:block;font-size:22px;font-weight:700} .rvnums small{color:var(--muted);font-size:12px}
+.rvbar{height:10px;background:var(--line-soft);border-radius:3px;overflow:hidden} .rvbar i{display:block;height:100%;background:#1f8a4c}
+.st.rv-recovered:before,.st.rv-recovering:before{background:#1f8a4c} .st.rv-slipped:before{background:#c98a1b} .st.rv-low:before{background:var(--rust)}
+.fctri{background:none;border:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.fcctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.fcctl label{display:grid;gap:3px;font-size:12px;font-weight:600;color:var(--muted)}
+.fcctl select{font:inherit;font-size:13.5px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:var(--r);padding:6px 8px}
+.fcsegs{display:flex;gap:6px}
+.fcseg{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:var(--r);padding:7px 10px;cursor:pointer}
+.fcseg[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.fcmapb[aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.fcgs{display:grid;gap:8px;margin-top:6px}
+.fcg{border:1px solid var(--line);border-radius:var(--r);background:var(--field)}
+.fcg>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:9px 12px}
+.fcg>summary::-webkit-details-marker{display:none}
+.fcg>summary:after{content:"";margin-inline-start:auto;width:7px;height:7px;border-inline-end:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none}
+.fcg[open]>summary:after{transform:rotate(-135deg)}
+.fcgo{font:inherit;font-weight:700;color:var(--link);background:none;border:0;border-bottom:1.5px solid currentColor;padding:0;cursor:pointer}
+.fcg .fcm{font-size:13.5px} .fcg .fcm small{display:block;color:var(--muted);font-size:12px}
+.fcg .fclist{margin:0;padding:0 12px 12px}
+.fcl1 .fcln{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:13px;padding:6px 0;border:0;border-top:1px solid var(--line-soft);border-radius:0;background:none}
+.fclist li.fcln{border:0;border-top:1px solid var(--line-soft);border-radius:0;background:none;padding:6px 0}
+.fcln .fd{color:var(--muted);font-size:12.5px}
+.fcpg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px}
+.fcpg button{font:inherit;font-weight:600;font-size:13px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:var(--r);padding:7px 12px;cursor:pointer}
+.fcpg button:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
@@ -330,11 +357,15 @@ const FC_EN={
  fcSend:"Submit field check", fcSending:"Sending…", fcDone:"Thank you. Your check is saved and shown as not yet reviewed.", fcDonePhoto:"Saved, but the photo could not be uploaded.",
  fcFail:"Could not save. Check your connection and try again.", fcWait:"Please wait a moment before sending another.", fcLoadFail:"Field checks could not be loaded.",
  fcUnrev:"Not yet reviewed", fcRev:"Reviewed", fcOverview:"{n} field checks on {m} blocks, none of which changes a flag.", fcOverNone:"No field checks yet. Open any block to add one.",
- fcOverTitle:"Field checks from the ground", fcOverNote:"Open a block and use “Add a field check”. Blocks with a check show a dot on the map.", fcMapDot:"Field check added",
+ fcOverTitle:"Field checks from the ground", fcOverNote:"Open a block and use “Add a field check”.", fcMapDot:"Field check added",
  fcSummary:"Checks: {n} · Reviewed: {r} · Say the flag matches: {y} · Say it does not: {x}", fcMore:"Show {n} more", fcLess:"Show fewer",
  fcContact:"Contact for verification (optional)", fcContactHint:"Kept private and never shown on this site. Only the Farm Watch team can see it, to confirm a check is genuine. A phone number or email is fine.",
  fcListTitle:"Blocks with field checks", fcListNote:"Reviewed checks first. Only the role of each person is shown.", fcRevN:"{n} reviewed", fcChk:"Checks: {n}", fcAll:"Show all {n} blocks",
- fcSumMeta:"{n} checks", fcKey:"Dot on the map: solid = has a reviewed check, outlined = unreviewed checks only. Zoom in to see the number of checks.", fcRepTitle:"Field checks"
+ fcSumMeta:"{n} checks", fcKey:"Dot on the map: solid = has a reviewed check, outlined = unreviewed checks only. Zoom in to see the number of checks.", fcRepTitle:"Field checks",
+ fcViewLine:"One line each", fcViewDetail:"Details", fcViewLbl:"View", fcShowLbl:"Show", fcFAll:"All", fcFRev:"Reviewed", fcFUn:"Not yet reviewed",
+ fcPer:"Per page", fcPerAll:"All", fcPrev:"Previous", fcNext:"Next", fcPageOf:"Page {p} of {n}", fcShowing:"{n} checks on {m} blocks", fcNoMatch:"No checks match this filter.",
+ fcMapOn:"Show on map", fcMapOff:"Hide from map", fcMapKey:"Triangles on the map: solid blue = has a reviewed check, white with blue outline = not yet reviewed. Zoom in to see the number of checks.",
+ fcLatest:"Latest {d}", fcOpenBlock:"Open block"
 };
 const FC_AR={
  fcTitle:"فحوصات ميدانية", fcLead:"زرت هذه المزرعة أو اطلعت على صور أحدث؟ أضف ما وجدته. الفحوصات علنية وغير مراجَعة بعد، ولا تغيّر العلامة ولا الدرجة.",
@@ -349,14 +380,38 @@ const FC_AR={
  fcSend:"إرسال الفحص", fcSending:"جارٍ الإرسال…", fcDone:"شكراً. حُفظ فحصك ويظهر بوصفه غير مراجَع بعد.", fcDonePhoto:"حُفظ الفحص لكن تعذّر رفع الصورة.",
  fcFail:"تعذّر الحفظ. تحقق من الاتصال وحاول مجدداً.", fcWait:"انتظر قليلاً قبل إرسال فحص آخر.", fcLoadFail:"تعذّر تحميل الفحوصات الميدانية.",
  fcUnrev:"غير مراجَع بعد", fcRev:"مراجَع", fcOverview:"{n} فحصاً ميدانياً على {m} كتلة، ولا يغيّر أي منها علامة.", fcOverNone:"لا توجد فحوصات ميدانية بعد. افتح أي كتلة لإضافة فحص.",
- fcOverTitle:"فحوصات من الميدان", fcOverNote:"افتح كتلة واستخدم «إضافة فحص ميداني». تظهر نقطة على الخريطة للكتل التي لها فحص.", fcMapDot:"أُضيف فحص ميداني",
+ fcOverTitle:"فحوصات من الميدان", fcOverNote:"افتح كتلة واستخدم «إضافة فحص ميداني».", fcMapDot:"أُضيف فحص ميداني",
  fcSummary:"الفحوصات: {n} · المراجَعة: {r} · تقول إن العلامة صحيحة: {y} · تقول إنها غير صحيحة: {x}", fcMore:"عرض {n} أخرى", fcLess:"عرض أقل",
  fcContact:"وسيلة تواصل للتحقق (اختياري)", fcContactHint:"تبقى خاصة ولا تظهر في الموقع أبداً. لا يراها إلا فريق رصد المزارع للتأكد من صحة الفحص. يمكن إدخال رقم هاتف أو بريد إلكتروني.",
  fcListTitle:"الكتل التي لها فحوصات ميدانية", fcListNote:"الفحوصات المراجَعة أولاً. تُعرض صفة كل شخص فقط.", fcRevN:"{n} مراجَعة", fcChk:"الفحوصات: {n}", fcAll:"عرض كل الكتل ({n})",
- fcSumMeta:"{n} فحوصات", fcKey:"النقطة على الخريطة: ممتلئة = لها فحص مراجَع، بحدود فقط = فحوصات غير مراجَعة فقط. قرّب الخريطة لرؤية عدد الفحوصات.", fcRepTitle:"الفحوصات الميدانية"
+ fcSumMeta:"{n} فحوصات", fcKey:"النقطة على الخريطة: ممتلئة = لها فحص مراجَع، بحدود فقط = فحوصات غير مراجَعة فقط. قرّب الخريطة لرؤية عدد الفحوصات.", fcRepTitle:"الفحوصات الميدانية",
+ fcViewLine:"سطر لكل كتلة", fcViewDetail:"التفاصيل", fcViewLbl:"العرض", fcShowLbl:"إظهار", fcFAll:"الكل", fcFRev:"مراجَعة", fcFUn:"غير مراجَعة بعد",
+ fcPer:"في الصفحة", fcPerAll:"الكل", fcPrev:"السابق", fcNext:"التالي", fcPageOf:"صفحة {p} من {n}", fcShowing:"{n} فحصاً على {m} كتلة", fcNoMatch:"لا توجد فحوصات مطابقة.",
+ fcMapOn:"إظهار على الخريطة", fcMapOff:"إخفاء من الخريطة", fcMapKey:"المثلثات على الخريطة: أزرق ممتلئ = له فحص مراجَع، أبيض بحدود زرقاء = غير مراجَع بعد. قرّب الخريطة لرؤية عدد الفحوصات.",
+ fcLatest:"الأحدث {d}", fcOpenBlock:"فتح الكتلة"
+};
+const RV_EN={
+ rvTitle:"Recovery", rv_recovered:"Back near its earlier level", rv_recovering:"Recovering", rv_slipped:"Recovered, then slipped back", rv_low:"Still low",
+ rvTxt_recovered:"Greenness has returned close to its level before the dip.", rvTxt_recovering:"Greenness has risen from its lowest point and is still climbing or holding.",
+ rvTxt_slipped:"Greenness rose after its lowest point but fell again in the latest winter.", rvTxt_low:"Greenness is at or near its lowest level and has not meaningfully recovered.",
+ rvBefore:"Before the dip", rvLowest:"Lowest (winter {y})", rvNow:"Now (2026)", rvShare:"Regained {p}% of the drop",
+ rvNote:"Winter 2022 is not used. A rise in greenness is not proof of replanting or repair: crop rotation, fallow years and wet or dry winters can look the same from space.",
+ rvOverTitle:"Recovery watch", rvOverLead:"Of {n} blocks that dipped by 20 points or more, how many are coming back? Winter 2022 is not used.",
+ rvMeta:"{r} coming back", rvAllLow:"All {c} collapsed blocks are still low. Recovery is happening in blocks with milder dips.", rvSomeRec:"{k} of {c} collapsed blocks are coming back.",
+ rvClick:"Click a row to mark those blocks on the map. Dips can also be crop rotation or fallow years, which the satellite cannot tell apart.", rvRepRow:"Recovery"
+};
+const RV_AR={
+ rvTitle:"التعافي", rv_recovered:"عاد قريباً من مستواه السابق", rv_recovering:"في طور التعافي", rv_slipped:"تعافى ثم تراجع مجدداً", rv_low:"ما زال منخفضاً",
+ rvTxt_recovered:"عادت الخضرة قريبة من مستواها قبل الانخفاض.", rvTxt_recovering:"ارتفعت الخضرة عن أدنى مستوى لها وما زالت ترتفع أو تثبت.",
+ rvTxt_slipped:"ارتفعت الخضرة بعد أدنى مستوى لها لكنها تراجعت مجدداً في الشتاء الأخير.", rvTxt_low:"الخضرة عند أدنى مستوياتها أو قريبة منه ولم تتعافَ بشكل ملموس.",
+ rvBefore:"قبل الانخفاض", rvLowest:"الأدنى (شتاء {y})", rvNow:"الآن (2026)", rvShare:"استعادت {p}% من الانخفاض",
+ rvNote:"لا يُستخدم شتاء 2022. ارتفاع الخضرة ليس دليلاً على إعادة الزراعة أو الإصلاح: فالتناوب الزراعي وسنوات البور والشتاء الرطب أو الجاف قد تبدو متشابهة من الفضاء.",
+ rvOverTitle:"متابعة التعافي", rvOverLead:"من بين {n} كتلة انخفضت 20 نقطة أو أكثر، كم منها يعود إلى حالته؟ لا يُستخدم شتاء 2022.",
+ rvMeta:"{r} في طور التعافي", rvAllLow:"جميع كتل «الانهيار» الـ {c} ما زالت منخفضة، والتعافي يحدث في كتل كان انخفاضها أخف.", rvSomeRec:"{k} من {c} كتلة انهيار في طور التعافي.",
+ rvClick:"اضغط على صف لإظهار هذه الكتل على الخريطة. قد يكون الانخفاض أيضاً تناوباً زراعياً أو أرضاً بوراً، ولا يميّز القمر الصناعي بينها.", rvRepRow:"التعافي"
 };
 const T = {
-  en:{ ...FC_EN, name:"Farm Watch", sub:"Al Dhafra", meta:"Liwa oasis · Sentinel-2 · winters 2020-2026", mapLbl:"Map of farm blocks",
+  en:{ ...FC_EN, ...RV_EN, name:"Farm Watch", sub:"Al Dhafra", meta:"Liwa oasis · Sentinel-2 · winters 2020-2026", mapLbl:"Map of farm blocks",
     title:"Liwa oasis: farm canopy change", lead:"Each square is about 4 hectares of farmland. Colour shows satellite-measured canopy greenness, winter by winter.",
     green:"Greenness by winter", change:"Change since 2020-21", winter:"Winter",
     less:"Less green", more:"More green", gain:"Gain", loss:"Canopy lost",
@@ -399,7 +454,7 @@ const T = {
     stripTitle:"Green score, winter by winter", notUsed:"Winter 2022 (hatched) is not used for dating.",
     pts:"points", change2:"Change 2020-21 to 2025-26", lostPlate:"Collapsed, lost by",
     tip:"Block #{id} · green score {s}", about:"About the data", colourBy:"Colour the map by", winterShown:"Winter shown on the map", keyGreen:"Colour key: green score", keyChange:"Colour key: change since 2020-21", keyLo:"0 bare sand", keyHi:"100 dense canopy", leadRank:"Flagged blocks are ranked so inspectors know where to look first.", defGreen:"Green score: how green the block looks from the satellite in winter, from 0 (bare sand) to 100 (dense canopy).", defColl:"Collapsed: the block's canopy fell by at least half since 2020-21, after allowing for change across the whole area.", prioTitle:"Inspection priority", prioRank:"Rank {r} of {n}", prioSev:"Severity", prioPer:"Persistence", prioLoc:"Worse than neighbours", prioSevH:"fall of {v} points", prioPerH:"low for {v} usable winters", prioLocH:"{v} points beyond the neighbour median", prioNote:"Score out of 100: 40% severity (fall in green score), 30% persistence (usable winters spent low since the loss), 30% fall beyond the median of blocks within 1 km. The weights are a starting choice, not tuned. Satellite data confidence is not yet included.", stDeg:"Still degraded", stRec:"Recovering (not validated)", stDegTxt:"Canopy has stayed low in every usable winter since the loss.", stRecTxt:"Canopy has risen again over the last two winters. This could be replanting or a new crop; it is not validated.", stCount:"Since the loss: {d} still degraded, {r} recovering.", trendTitle:"Whole area, winter by winter", trendNote:"Median green score of all mapped blocks, with the middle half of blocks shaded. The 2022 dip affects the whole area, so it is not counted as farm loss.", trendMed:"Median, all blocks", trendBand:"Middle half of blocks", score100:"score", status:"Status", months:"December {a} to February {b}" },
-  ar:{ ...FC_AR, name:"رصد المزارع", sub:"الظفرة", meta:"واحة ليوا · سنتينل-2 · فصول الشتاء 2020-2026", mapLbl:"خريطة كتل المزارع",
+  ar:{ ...FC_AR, ...RV_AR, name:"رصد المزارع", sub:"الظفرة", meta:"واحة ليوا · سنتينل-2 · فصول الشتاء 2020-2026", mapLbl:"خريطة كتل المزارع",
     title:"واحة ليوا: تغيّر الغطاء النباتي في المزارع", lead:"كل مربع يمثّل نحو 4 هكتارات من الأراضي الزراعية. اللون يوضّح خضرة الغطاء النباتي المقاسة بالأقمار الصناعية شتاءً بعد شتاء.",
     green:"الخضرة حسب الشتاء", change:"التغيّر منذ 2020-2021", winter:"شتاء",
     less:"أقل خضرة", more:"أكثر خضرة", gain:"زيادة", loss:"فقدان الغطاء",
@@ -512,21 +567,56 @@ function findFarm(q){
 function sc(v){return v==null?null:Math.round(Math.max(0,Math.min(1,(v-0.1)/0.6))*100)}
 const USABLE=[2020,2021,2023,2024,2025,2026];
 const PR={}; let PRLIST=[];
+const RV={}, RVN={recovered:0,recovering:0,slipped:0,low:0,steady:0};
+function recov(p){
+  const sv=USABLE.map(y=>sc(p["w"+y])); if(sv.some(v=>v==null)) return null;
+  const base=Math.round((sv[0]+sv[1])/2), post=sv.slice(2), tr=Math.min(...post), ty=USABLE[2+post.indexOf(tr)], now=sv[5], depth=base-tr;
+  if(depth<20) return {cls:"steady",base,tr,ty,now,depth,share:null};
+  const rise=now-tr, share=rise/depth; let cls;
+  if(ty===2026||rise<10||share<.25) cls="low"; else if(now<sv[4]-3) cls="slipped"; else if(share>=.8) cls="recovered"; else cls="recovering";
+  return {cls,base,tr,ty,now,depth,share};
+}
+function computeRecovery(){
+  Object.keys(RVN).forEach(k=>RVN[k]=0);
+  data.features.forEach(f=>{const r=recov(f.properties); if(r){RV[f.properties.id]=r; RVN[r.cls]++}});
+}
+const RVCOL={recovered:"#1f8a4c",recovering:"#1f8a4c",slipped:"#c98a1b",low:"#b42318"};
+let rvSel=null, rvPins=null;
+function markRv(){
+  if(rvPins){map.removeLayer(rvPins); rvPins=null}
+  if(!rvSel||!data) return;
+  const z=map.getZoom(), r=Math.max(3,Math.min(8,3+(z-11)*0.9));
+  rvPins=L.layerGroup(data.features.filter(f=>RV[f.properties.id]&&RV[f.properties.id].cls===rvSel).map(f=>
+    L.circleMarker(cen[f.properties.id],{radius:r,color:"#fff",weight:1.5,fillColor:RVCOL[rvSel],fillOpacity:1})
+     .bindTooltip(T[lang].tip.replace("{id}",f.properties.id).replace("{s}",sc(f.properties["w2026"])??"–"),{className:"tip",direction:"top",offset:[0,-8]})
+     .on("click",()=>goBlock(f,null)))).addTo(map);
+}
+function rvBlock(p,t){
+  const r=RV[p.id]; if(!r||r.cls==="steady") return "";
+  const pct=Math.max(0,Math.min(100,Math.round(r.share*100)));
+  return `<section class="sec"><h3>${t.rvTitle}</h3>
+    <div class="st rv-${r.cls}">${t["rv_"+r.cls]}</div>
+    <p style="margin:6px 0 0">${t["rvTxt_"+r.cls]}</p>
+    <div class="rvnums"><div><b>${r.base}</b><small>${t.rvBefore}</small></div><div><b>${r.tr}</b><small>${t.rvLowest.replace("{y}",iso(String(r.ty)))}</small></div><div><b>${r.now}</b><small>${t.rvNow}</small></div></div>
+    <div class="rvbar" role="img" aria-label="${t.rvShare.replace("{p}",pct)}"><i style="width:${pct}%"></i></div>
+    <p class="hint" style="margin-top:6px"><b>${t.rvShare.replace("{p}",pct)}</b></p>
+    <p class="hint">${t.rvNote}</p></section>`;
+}
 function computePriority(){
   PRLIST=data.features.map(f=>f.properties).filter(p=>p.flag==="collapsed"&&p.baseline!=null&&p.recent!=null&&p.loss_year).map(p=>{
     const drop=sc(p.baseline)-sc(p.recent), nb=neighStats(p);
     const local=nb? Math.max(0, drop-(nb.b-nb.r)) : 0;
     const post=USABLE.filter(y=>y>=p.loss_year).map(y=>sc(p["w"+y])).filter(v=>v!=null);
     const low=post.length, mn=Math.min(...post);
-    const rec= sc(p.w2026)-mn>=15 && sc(p.w2025)-mn>=10;
+    const rv=RV[p.id], rec= !!rv&&(rv.cls==="recovering"||rv.cls==="recovered");
     const S=Math.min(1,drop/70), P=Math.min(1,low/4), A=Math.min(1,local/50);
     return {id:p.id,p,drop,low,local,S,P,A,status:rec?"rec":"deg",score:Math.round(100*(0.4*S+0.3*P+0.3*A))};
   }).sort((a,b)=>b.score-a.score||b.drop-a.drop);
   PRLIST.forEach((r,i)=>{r.rank=i+1; PR[r.id]=r});
 }
 function priorityCSV(){
-  const head="priority_rank,id,priority_score,severity_points,winters_low,beyond_neighbours_points,status,lost_by_winter,loss_type,green_2020_21,green_2025_26,lat,lon,field_checks,field_checks_reviewed,map_link";
-  const rows=PRLIST.map(r=>{const c=cen[r.id]; return [r.rank,r.id,r.score,r.drop,r.low,r.local,r.status==="rec"?"recovering":"still_degraded",r.p.loss_year,r.p.loss_type||"",sc(r.p.baseline),sc(r.p.recent),c[0].toFixed(5),c[1].toFixed(5),(FC[r.id]||[]).length,(FC[r.id]||[]).filter(x=>x.reviewed).length,'"https://www.google.com/maps?q='+c[0].toFixed(5)+","+c[1].toFixed(5)+'&z=18&t=k"'].join(",")});
+  const head="priority_rank,id,priority_score,severity_points,winters_low,beyond_neighbours_points,recovery,lowest_green,lowest_winter,lost_by_winter,loss_type,green_2020_21,green_2025_26,lat,lon,field_checks,field_checks_reviewed,map_link";
+  const rows=PRLIST.map(r=>{const c=cen[r.id]; return [r.rank,r.id,r.score,r.drop,r.low,r.local,(RV[r.id]?RV[r.id].cls:""),(RV[r.id]?RV[r.id].tr:""),(RV[r.id]?RV[r.id].ty:""),r.p.loss_year,r.p.loss_type||"",sc(r.p.baseline),sc(r.p.recent),c[0].toFixed(5),c[1].toFixed(5),(FC[r.id]||[]).length,(FC[r.id]||[]).filter(x=>x.reviewed).length,'"https://www.google.com/maps?q='+c[0].toFixed(5)+","+c[1].toFixed(5)+'&z=18&t=k"'].join(",")});
   return URL.createObjectURL(new Blob(["\ufeff"+head+"\n"+rows.join("\n")+"\n"],{type:"text/csv"}));
 }
 function prioBlock(r,t){
@@ -600,7 +690,7 @@ function markHits(){
      .bindTooltip(T[lang].tip.replace("{id}",f.properties.id).replace("{s}",sc(f.properties.recent)??"–"),{className:"tip",direction:"top",offset:[0,-8]})
      .on("click",()=>goBlock(f,null)))).addTo(map);
 }
-function restyle(){ if(layer) layer.setStyle(styleFor); markHits(); plate(); }
+function restyle(){ if(layer) layer.setStyle(styleFor); markHits(); markRv(); plate(); }
 function plate(){
   const t=T[lang], el=document.getElementById("plate");
   el.classList.toggle("lost",hy!=null);
@@ -663,6 +753,9 @@ function renderOverview(){
       <a class="dl" id="dlcsv" href="data/inspection_list.csv" download="farm_watch_inspection_priority.csv">${IC.dl}${t.dl}</a>
     </section>
     ${fcOverview(t)}
+    ${acc("rv",t.rvOverTitle,t.rvMeta.replace("{r}",RVN.recovered+RVN.recovering),`<p style="margin:0 0 10px">${t.rvOverLead.replace("{n}",RVN.recovered+RVN.recovering+RVN.slipped+RVN.low)}</p>
+      ${["recovered","recovering","slipped","low"].map(k=>`<button class="yrow rv ${rvSel===k?"on":""}" data-rv="${k}" aria-pressed="${rvSel===k}"><span>${t["rv_"+k]}</span><i style="width:${Math.round(RVN[k]/Math.max(1,RVN.low)*100)}%;background:${RVCOL[k]}"></i><b>${RVN[k]}</b></button>`).join("")}
+      <p class="hint">${rvCollLine(t)}</p><p class="hint">${t.rvClick}</p>`)}
     ${acc("yr",t.byYear,c.collapsed+" · "+c.collapsed*4+" "+t.ha,`${rows}
       <p class="hint">${t.yearNote}</p>
       <p class="hint">${t.stCount.replace("{d}",PRLIST.length-nRec).replace("{r}",nRec)}</p>`)}
@@ -671,9 +764,10 @@ function renderOverview(){
     ${acc("ab",t.valTitle+" · "+t.about,"",`<p style="margin:0 0 12px">${t.val}</p><p class="hint" style="margin:0 0 6px">${t.note1}</p><p class="hint" style="margin:0 0 6px">${t.note2}</p><p class="hint" style="margin:0">${t.note3}</p>`)}`;
   document.getElementById("m1").onclick=()=>{mode="green";hy=null;renderOverview()};
   document.getElementById("m2").onclick=()=>{mode="change";hy=null;renderOverview()};
-  document.querySelectorAll(".yrow").forEach(b=>b.onclick=()=>{const y=+b.dataset.y; hy=(hy===y)?null:y; renderOverview(); const nb=document.querySelector('.yrow[data-y="'+y+'"]'); if(nb) nb.focus()});
+  document.querySelectorAll(".yrow:not(.rv)").forEach(b=>b.onclick=()=>{const y=+b.dataset.y; hy=(hy===y)?null:y; renderOverview(); const nb=document.querySelector('.yrow[data-y="'+y+'"]'); if(nb) nb.focus()});
   document.querySelectorAll(".rank button").forEach(b=>b.onclick=()=>{const f=data.features.find(x=>x.properties.id===+b.dataset.id); if(f) goBlock(f,null)});
-  document.querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{const f=data.features.find(x=>x.properties.id===+b.dataset.fc); if(f) goBlock(f,null)});
+  document.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{const k=b.dataset.rv; rvSel=(rvSel===k)?null:k; renderOverview(); const nb=document.querySelector('.yrow[data-rv="'+k+'"]'); if(nb) nb.focus()});
+  fcDraw();
   try{const a=document.getElementById("dlcsv"); a.href=priorityCSV()}catch(e){}
   document.querySelectorAll("details.acc").forEach(d=>d.addEventListener("toggle",()=>{d.open?ACC.add(d.dataset.acc):ACC.delete(d.dataset.acc); if(d.open&&d.dataset.acc==="tr") drawTrend(t)}));
   if(ACC.has("tr")) drawTrend(t);
@@ -709,7 +803,8 @@ function renderBlock(p){
       </div>
       <p class="hint">${t.scoreNote}</p>
     </section>
-    ${PR[p.id]?`<section class="sec"><h3>${t.prioTitle}</h3>${prioBlock(PR[p.id],t)}<div class="st ${PR[p.id].status}">${PR[p.id].status==="rec"?t.stRec:t.stDeg}</div><p class="hint">${PR[p.id].status==="rec"?t.stRecTxt:t.stDegTxt}</p></section>`:""}
+    ${PR[p.id]?`<section class="sec"><h3>${t.prioTitle}</h3>${prioBlock(PR[p.id],t)}</section>`:""}
+    ${rvBlock(p,t)}
     <section class="sec">
       <h3>${t.stripTitle}</h3>
       ${strip(p,true)}
@@ -758,26 +853,75 @@ function fcHeaders(extra){const h={apikey:CFG.key}; if(/^eyJ/.test(CFG.key)) h.A
 async function loadChecks(){
   if(!FCON) return;
   try{
-    const r=await fetch(FCBASE+"/rest/v1/field_checks?select=id,block_id,check_date,check_type,finding,detection_correct,notes,role,photo_url,reviewed,created_at&order=created_at.desc&limit=1000",{headers:fcHeaders()});
-    if(!r.ok) throw new Error(r.status);
-    const rows=await r.json(); FC={}; rows.sort((a,b)=>(b.reviewed-a.reviewed)||(a.created_at<b.created_at?1:-1)); rows.forEach(x=>{(FC[x.block_id]=FC[x.block_id]||[]).push(x)});
+    let rows=[], off=0;
+    for(let k=0;k<50;k++){
+      const r=await fetch(FCBASE+"/rest/v1/field_checks?select=id,block_id,check_date,check_type,finding,detection_correct,notes,role,photo_url,reviewed,created_at&order=created_at.desc,id.desc&limit=1000&offset="+off,{headers:fcHeaders()});
+      if(!r.ok) throw new Error(r.status);
+      const part=await r.json(); rows=rows.concat(part); if(part.length<1000) break; off+=1000;
+    }
+    FC={}; rows.sort((a,b)=>(b.reviewed-a.reviewed)||(a.created_at<b.created_at?1:-1)); rows.forEach(x=>{(FC[x.block_id]=FC[x.block_id]||[]).push(x)});
     fcLoaded=true; fcFailed=false;
   }catch(e){fcFailed=true}
-  drawFcDots();
+  fcDraw();
 }
-function drawFcDots(){
+const FCS={view:"line",per:10,page:0,filter:"all",map:false};
+const fcMatch=x=>FCS.filter==="all"||(FCS.filter==="rev")===!!x.reviewed;
+function drawFcTri(){
   if(!map||!data) return;
   if(fcDots){map.removeLayer(fcDots); fcDots=null}
-  const ids=Object.keys(FC); if(!ids.length) return;
-  const z=map.getZoom(), r=Math.max(2.5,Math.min(7,2.5+(z-11)*0.9)), w=z<14?1.5:2.5;
-  fcDots=L.layerGroup(ids.map(id=>{
-    if(!cen[id]) return null;
-    const rv=FC[id].some(x=>x.reviewed), n=FC[id].length;
-    if(z>=16) return L.marker(cen[id],{interactive:false,keyboard:false,icon:L.divIcon({className:"fcnum"+(rv?" rv":""),html:String(n),iconSize:[20,20]})});
-    return L.circleMarker(cen[id],{radius:r,weight:w,color:rv?"#fff":"#121815",fillColor:rv?"#121815":"#fff",fillOpacity:1,interactive:false});
-  }).filter(Boolean)).addTo(map);
+  if(!FCS.map) return;
+  const t=T[lang], z=map.getZoom(), sz=z>=16?30:z>=14?22:15, pts=[];
+  Object.keys(FC).forEach(id=>{
+    if(!cen[id]) return; const a=FC[id].filter(fcMatch); if(!a.length) return;
+    const rv=a.some(x=>x.reviewed), c="#1d4ed8";
+    const svg=`<svg viewBox="0 0 24 22" width="${sz}" height="${Math.round(sz*22/24)}" aria-hidden="true"><path d="M12 1.8 L22.6 20.4 H1.4 Z" fill="${rv?c:"#fff"}" stroke="${rv?"#fff":c}" stroke-width="2.4" stroke-linejoin="round"/>${z>=16?`<text x="12" y="17" text-anchor="middle" font-size="11" font-weight="700" fill="${rv?"#fff":c}" font-family="Readex Pro,system-ui,sans-serif">${a.length}</text>`:""}</svg>`;
+    const m=L.marker(cen[id],{keyboard:false,zIndexOffset:1000,icon:L.divIcon({className:"fctri",html:svg,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]})});
+    m.bindTooltip(hid(+id)+" · "+t.fcChk.replace("{n}",a.length)+" · "+(rv?t.fcRev:t.fcUnrev),{className:"tip",direction:"top",offset:[0,-sz/2]});
+    m.on("click",()=>{const f=data.features.find(x=>x.properties.id===+id); if(f) goBlock(f,null)});
+    pts.push(m);
+  });
+  fcDots=L.layerGroup(pts).addTo(map);
 }
-map.on("zoomend",drawFcDots);
+function fcGroups(){
+  const g=[]; Object.keys(FC).forEach(id=>{const a=FC[id].filter(fcMatch); if(a.length) g.push({id:+id,a,r:a.filter(x=>x.reviewed).length,last:a.reduce((m,x)=>x.check_date>m?x.check_date:m,"")})});
+  return g.sort((a,b)=>((b.r>0)-(a.r>0))||(a.last<b.last?1:a.last>b.last?-1:0)||(a.id-b.id));
+}
+const fcLine=(x,t)=>`<li class="fcln"><span class="fd">${iso(esc(x.check_date))}</span><span class="ff">${esc(t["fcF_"+x.finding]||x.finding)}</span><span class="${x.reviewed?"fcrev":"fcun"}">${x.reviewed?t.fcRev:t.fcUnrev}</span></li>`;
+function fcGroup(g,t){
+  const det=FCS.view==="detail";
+  const body=det?`<ul class="fclist">${g.a.slice(0,3).map(x=>fcItem(x,t)).join("")}</ul>${g.a.length>3?`<details class="fcmore"><summary>${t.fcMore.replace("{n}",g.a.length-3)}</summary><ul class="fclist">${g.a.slice(3).map(x=>fcItem(x,t)).join("")}</ul></details>`:""}`
+    :`<ul class="fclist fcl1">${g.a.map(x=>fcLine(x,t)).join("")}</ul>`;
+  return `<details class="fcg" ${det?"open":""}><summary><button type="button" class="fcgo" data-go="${g.id}" title="${t.fcOpenBlock}">${hid(g.id)}</button><span class="fcm">${t.fcChk.replace("{n}",g.a.length)} · ${g.r?t.fcRevN.replace("{n}",g.r):t.fcUnrev}<small>${t.fcLatest.replace("{d}",iso(esc(g.last)))}</small></span></summary>${body}</details>`;
+}
+function fcDraw(){
+  drawFcTri();
+  const box=document.getElementById("fcbrowse"); if(!box||!FCON) return;
+  const t=T[lang], fid=document.activeElement&&document.activeElement.id;
+  const all=Object.keys(FC).reduce((a,k)=>a+FC[k].length,0);
+  if(fcFailed&&!all){box.innerHTML=`<p class="hint">${t.fcLoadFail}</p>`; return}
+  if(!all){box.innerHTML=`<p style="margin:0">${t.fcOverNone}</p><p class="hint">${t.fcOverNote}</p>`; return}
+  const groups=fcGroups(), per=FCS.per||groups.length||1, pages=Math.max(1,Math.ceil(groups.length/per));
+  if(FCS.page>=pages) FCS.page=pages-1; if(FCS.page<0) FCS.page=0;
+  const slice=groups.slice(FCS.page*per,FCS.page*per+per), n=groups.reduce((a,g)=>a+g.a.length,0);
+  const pb=(id,on,lbl)=>`<button type="button" id="${id}" class="fcseg" aria-pressed="${on}">${lbl}</button>`;
+  box.innerHTML=`<div class="fcctl">
+     <div class="fcsegs" role="group" aria-label="${t.fcViewLbl}">${pb("fcv_line",FCS.view==="line",t.fcViewLine)}${pb("fcv_detail",FCS.view==="detail",t.fcViewDetail)}</div>
+     <label>${t.fcShowLbl}<select id="fcf">${[["all",t.fcFAll],["rev",t.fcFRev],["un",t.fcFUn]].map(o=>`<option value="${o[0]}" ${FCS.filter===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></label>
+     <label>${t.fcPer}<select id="fcp">${[10,15,25,50,0].map(v=>`<option value="${v}" ${FCS.per===v?"selected":""}>${v?v:t.fcPerAll}</option>`).join("")}</select></label>
+     <button type="button" id="fcmap" class="fcseg fcmapb" aria-pressed="${FCS.map}">${FCS.map?t.fcMapOff:t.fcMapOn}</button></div>
+   <p class="hint" style="margin:8px 0">${t.fcShowing.replace("{n}",n).replace("{m}",groups.length)}</p>
+   ${slice.length?`<div class="fcgs">${slice.map(g=>fcGroup(g,t)).join("")}</div>`:`<p class="hint">${t.fcNoMatch}</p>`}
+   ${pages>1?`<div class="fcpg"><button type="button" id="fcprev" ${FCS.page===0?"disabled":""}>${t.fcPrev}</button><span>${t.fcPageOf.replace("{p}",FCS.page+1).replace("{n}",pages)}</span><button type="button" id="fcnext" ${FCS.page>=pages-1?"disabled":""}>${t.fcNext}</button></div>`:""}
+   <p class="hint">${t.fcMapKey}</p>`;
+  const $=id=>document.getElementById(id), go=()=>fcDraw();
+  $("fcv_line").onclick=()=>{FCS.view="line"; go()}; $("fcv_detail").onclick=()=>{FCS.view="detail"; go()};
+  $("fcf").onchange=e=>{FCS.filter=e.target.value; FCS.page=0; go()}; $("fcp").onchange=e=>{FCS.per=+e.target.value; FCS.page=0; go()};
+  $("fcmap").onclick=()=>{FCS.map=!FCS.map; go()};
+  if($("fcprev")) $("fcprev").onclick=()=>{FCS.page--; go()}; if($("fcnext")) $("fcnext").onclick=()=>{FCS.page++; go()};
+  box.querySelectorAll("[data-go]").forEach(b=>b.onclick=e=>{e.preventDefault(); e.stopPropagation(); const f=data.features.find(x=>x.properties.id===+b.dataset.go); if(f) goBlock(f,null)});
+  if(fid){const e=document.getElementById(fid); if(e&&e.focus) e.focus()}
+}
+map.on("zoomend",drawFcTri); map.on("zoomend",markRv);
 function fcSafeUrl(u){return typeof u==="string" && u.indexOf(FCBASE+"/storage/v1/object/public/field-photos/")===0}
 function resizeJpeg(file,max){return new Promise((res,rej)=>{
   const img=new Image(), u=URL.createObjectURL(file);
@@ -853,14 +997,12 @@ function renderFC(p){
   };
 }
 const ACC=new Set();
+function rvCollLine(t){const k=PRLIST.filter(r=>r.status==="rec").length, c=PRLIST.length; return k?t.rvSomeRec.replace("{k}",k).replace("{c}",c):t.rvAllLow.replace("{c}",c)}
 function acc(id,title,meta,body){return `<details class="acc" data-acc="${id}" ${ACC.has(id)?"open":""}><summary><h3>${title}</h3><span class="am">${meta||""}</span></summary><div class="ab">${body}</div></details>`}
 function fcOverview(t){
   if(!FCON) return "";
-  const ids=Object.keys(FC), n=ids.reduce((a,k)=>a+FC[k].length,0);
-  const rows=ids.map(k=>{const a=FC[k]; return {id:+k,n:a.length,r:a.filter(x=>x.reviewed).length,roles:[...new Set(a.map(x=>t["fcR_"+x.role]||x.role))]}}).sort((a,b)=>(b.r-a.r)||(b.n-a.n)||(a.id-b.id));
-  const li=r=>`<li><button data-fc="${r.id}"><span class="id">${hid(r.id)}</span><span class="fcm">${t.fcChk.replace("{n}",r.n)}${r.r?" · "+t.fcRevN.replace("{n}",r.r):""}<small>${esc(r.roles.join(", "))}</small></span></button></li>`;
-  return acc("fc",t.fcOverTitle,n?t.fcSumMeta.replace("{n}",n):"",`<p style="margin:0">${n?t.fcOverview.replace("{n}",n).replace("{m}",ids.length):t.fcOverNone}</p>
-    ${n?`<ol class="fcl">${rows.slice(0,6).map(li).join("")}</ol>${rows.length>6?`<details class="fcmore"><summary>${t.fcAll.replace("{n}",rows.length)}</summary><ol class="fcl">${rows.slice(6).map(li).join("")}</ol></details>`:""}<p class="hint">${t.fcListNote} ${t.fcKey}</p>`:`<p class="hint">${t.fcOverNote}</p>`}`);
+  const n=Object.keys(FC).reduce((a,k)=>a+FC[k].length,0);
+  return acc("fc",t.fcOverTitle,n?t.fcSumMeta.replace("{n}",n):"",`<div id="fcbrowse"></div>`);
 }
 
 /* ---------- print ---------- */
@@ -876,6 +1018,7 @@ function printReport(p){
       <tr><td>${t[fl]}</td><td>${fl==="collapsed"?t.txt_collapsed:t.txt_other}</td></tr>
       ${p.loss_year?`<tr><td>${t.lostBy} ${p.loss_year}</td><td>${t[p.loss_type]||""}${p.loss_year===2023?" · "+t.window:""}</td></tr>`:""}
       ${PR[p.id]?`<tr><td>${t.prioTitle}</td><td>${PR[p.id].score} / 100 · ${t.prioRank.replace("{r}",PR[p.id].rank).replace("{n}",PRLIST.length)}<br>${t.prioSev} ${Math.round(PR[p.id].S*100)} · ${t.prioPer} ${Math.round(PR[p.id].P*100)} · ${t.prioLoc} ${Math.round(PR[p.id].A*100)}</td></tr><tr><td>${t.status}</td><td>${PR[p.id].status==="rec"?t.stRec:t.stDeg}</td></tr>`:""}
+      ${RV[p.id]&&RV[p.id].cls!=="steady"?`<tr><td>${t.rvTitle}</td><td>${t["rv_"+RV[p.id].cls]} · ${t.rvBefore} ${RV[p.id].base}, ${t.rvLowest.replace("{y}",iso(String(RV[p.id].ty)))} ${RV[p.id].tr}, ${t.rvNow} ${RV[p.id].now}</td></tr>`:""}
       <tr><td>${t.score}</td><td>${sc(p.baseline)} (${t.base})${arr()}${sc(p.recent)} (${t.recent})</td></tr>
       <tr><td>${t.repCoord}</td><td>${c[0].toFixed(5)}, ${c[1].toFixed(5)}<br>${t.repMaps}: ${esc(gm)}</td></tr>
       ${nb?`<tr><td>${t.neighTitle}</td><td>${t.neighLine.replace("{n}",nb.n).replace("{b}",nb.b).replace("{r}",nb.r)} ${t[nb.cmp]}</td></tr>`:""}
@@ -908,7 +1051,7 @@ document.getElementById("t-meta").textContent=T.en.meta;
 fetch("data/blocks.geojson").then(r=>r.json()).then(d=>{
   data=d; const startHash=location.hash;
   data.features.forEach(f=>{cen[f.properties.id]=ringCenter(f)});
-  computePriority();
+  computeRecovery(); computePriority();
   layer=L.geoJSON(d,{style:styleFor,onEachFeature:(f,l)=>{layers[f.properties.id]=l;
     l.bindTooltip(()=>T[lang].tip.replace("{id}",f.properties.id).replace("{s}",sc(mode==="green"?f.properties["w"+year]:f.properties.recent)??"–"),{sticky:true,className:"tip",direction:"top",offset:[0,-8]});
     l.on("click",()=>renderBlock(f.properties))}}).addTo(map);

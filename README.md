@@ -21,14 +21,18 @@ Liwa farms are mostly date palms, but the satellite sees all green cover, not pa
 ## How well it works
 In a blind check of 30 stratified blocks, 8 of 12 collapsed flags showed visible loss in historical imagery, and 8 of 9 visible losses were flagged. The sample is small and not random. A softer "watch" level failed the check (0 of 6) and was removed. Loss dating was checked on 4 blocks, none contradicted. Details and failures: `validation/validation_results.md`.
  
+## Field checks and privacy
+Field checks are public. The form asks people not to enter names or personal details and not to photograph people. An optional contact field is stored privately (the website's key cannot read it) and is used only to confirm a check is genuine. Photos are resized in the browser and lose their location data. The site uses Supabase's publishable key, which is public by design and limited by database rules; no secret key is in this repo.
+
 ## Status
-See STATUS.md.
+see [STATUS.md](./STATUS.md)
  
 ## Repo layout
 - `pipeline/` satellite processing and scoring (Python; notebook run in Google Colab)
 - `data/` raw pipeline outputs (block statistics and the raw block map)
 - `docs/` the website (static, served by GitHub Pages); `docs/data/` holds the data the site reads
 - `validation/` how the flags were checked against historical imagery, including failures
+- `supabase/` database setup for field checks; contains no secrets
 - `partnership/` feedback and letters from Al Dhafra entities (shared with permission)
 - `AI_TOOLS.md` AI tools used and for what
 - `WHAT_EXISTS.md` existing monitoring work and how this differs

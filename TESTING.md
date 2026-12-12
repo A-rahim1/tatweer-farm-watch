@@ -82,8 +82,8 @@ What I did with it:
 |---|---|---|
 | 1, 6 | Repositioned as regional screening and inspection priority (site text, README) | Done 11 Dec |
 | 2 | Inspection priority score with breakdown (severity, persistence, fall beyond neighbours) and rank; ranked CSV | Done 11 Dec |
-| 3 | Field-check form per block, results shown on the map | Planned 12-13 Dec |
-| 4 | Status since loss: "still degraded" or "recovering". "Declining" not added: that is the old "watch" level, which failed the blind check (0 of 6) | Done 11 Dec |
+| 3 | Field-check form per block, results shown on the map | Done 12 Dec: form with photo, review flag, private contact, paged list, map triangles |
+| 4 | Status since loss: first "still degraded" or "recovering", then replaced on 12 Dec by recovery monitoring (lowest winter, share of drop regained). "Declining" not added: that is the old "watch" level, which failed the blind check (0 of 6) | Done 12 Dec |
 | 5 | No "abandoned" label. The site says "still degraded" and that the satellite cannot tell the cause | Done 11 Dec |
 
 ## What changed because of testing
@@ -91,5 +91,5 @@ What I did with it:
 | Date | Problem a tester hit | Change made | Commit |
 |---|---|---|---|
 | 11 Dec | Session 1: "worth clarifying what green score actually means and what collapsed refers to" | Plain definitions of "green score" and "collapsed" added to the overview, under the counts (English and Arabic) | |
-| 11 Dec | Session 1: "the only missing is ground level data" (inspector updates with photos) | Field-check form per block | Planned 12-13 Dec |
+| Field-check form per block | Done 12 Dec |
 | 11 Dec | Session 1, task 5: the example coordinate shown on the site (23.147, 53.74) is not inside any farm block, so it opened the nearest block 138 m away | Example changed to 23.15, 53.74, which falls inside block #959 (English and Arabic hints, and task 5 of this script) | |

@@ -11,7 +11,10 @@
 | Website: greenness-by-winter and change views, find my farm, neighbour comparison, printable report | Done |
 | Website redesign (clearer controls, colour key, winter strip per block, Arabic number fixes) | Done 11 Dec |
 | Wording changed from "palm canopy" to "farm canopy" (the satellite sees all green cover) | Done 11 Dec |
-| Inspection priority score with breakdown, status since loss (still degraded / recovering), whole-area trend chart, priority CSV download | Done 11 Dec, after expert feedback (see TESTING.md) |
+| Inspection priority score with breakdown, whole-area trend chart, priority CSV download | Done 11 Dec, after expert feedback (see TESTING.md) |
+| Recovery monitoring: lowest winter, share of the drop regained, status per block, recovery watch on the overview | Done 12 Dec. All 23 collapsed blocks are still low; recovery shows only in milder dips. Not validated against ground truth |
+| Field checks (public form with photo, review flag, private contact, paged list, map triangles), Supabase backend | Done 12 Dec, after tester feedback. Needs real checks from inspectors or owners |
+| Overview tidied: secondary sections collapsed | Done 12 Dec |
 | Blind check round 2 (the 11 unchecked flagged blocks + 11 random unflagged, whole-square labels) | Rules and sheet committed, labelling in progress |
 | Tested with real people | 1 of 2 sessions done (11 Dec: 8 of 8 tasks without help, usefulness 4.5/5); see TESTING.md |
 | Partnership / feedback from Al Dhafra entities | Requests sent 7 Dec, awaiting replies |
