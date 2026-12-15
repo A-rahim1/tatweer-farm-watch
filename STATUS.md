@@ -1,4 +1,4 @@
-# What exists (updated 12 Dec 2026)
+# What exists (updated 15 Dec 2026)
 
 | Part | State |
 |---|---|
@@ -17,7 +17,9 @@
 | Field pack: printable inspection pack (cover list plus one page per block with blank field form) | Done |
 | Overview tidied: secondary sections collapsed | Done 12 Dec |
 | Blind check round 2 (the 11 unchecked flagged blocks + 11 random unflagged, whole-square labels) | Rules and sheet committed, labelling in progress |
-| Tested with real people | 1 of 2 sessions done (11 Dec: 8 of 8 tasks without help, usefulness 4.5/5); see TESTING.md |
+| Tested with real people | 2 of 2 sessions done. Session 1 (11 Dec): 8 of 8 tasks without help, usefulness 4.5/5. Session 2: 5-step walkthrough and 8 questions, usefulness 4.9/5 for inspectors. Both tested remotely and screen-recorded. See TESTING.md, FEEDBACK.md and Evidence/ |
+| Feedback overview and test evidence (videos, screenshots, answers per tester) | Done 15 Dec: FEEDBACK.md and Evidence/ |
+| Demo notice: field checks on the site are a simulation (allowed by the organisers) | Done 15 Dec, in README |
 | Partnership / feedback from Al Dhafra entities | Requests sent 7 Dec, awaiting replies |
 | Native Arabic review | Not started |
 | Demo video, deck | Not started |

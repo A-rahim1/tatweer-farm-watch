@@ -1,8 +1,12 @@
 # User testing
 
-Milestone 3 needs the working core tested with at least 2 real people. Each session follows the same script so results can be compared.
+Milestone 3 needs the working core tested with at least 2 real people. Two sessions were done, both remote and screen-recorded.
 
-## Session script (about 15 minutes, phone or laptop)
+- Overview of all feedback: [FEEDBACK.md](./FEEDBACK.md)
+- Videos, screenshots and answers per tester: [Evidence/](./Evidence/) ([Tester A](./Evidence/TesterA/), [Tester B](./Evidence/TesterB/))
+- **Demo notice:** field checks on the live site, including the test entries made in these sessions, are for demonstration only (a simulation, allowed by the organisers). They are not real inspections.
+
+## Session 1 script (about 15 minutes, phone or laptop)
 
 Given only the link: https://a-rahim1.github.io/tatweer-farm-watch/
 
@@ -29,8 +33,9 @@ Follow up ask:
 ### Session 1
 - Date: 11 Dec 2026
 - Tester: anonymous (asked not to be named; the same reviewer as Feedback 1 below). Background: BSc Agribusiness student (agricultural resource management) at UAE university.
-- Device and language: laptop, English. Remote: tasks sent by message, answers and screenshots sent back (screenshots in `testing/session1/`, name and profile picture hidden).
+- Device and language: laptop, English. Remote: tasks sent by message, answers and screenshots sent back (screenshots in `Evidence/TesterA/screenshots/`, name and profile picture hidden).
 - Version tested: the site as of 11 Dec morning.
+- Evidence: [Evidence/TesterA](./Evidence/TesterA/)
 
 #### Video of tester using site : https://drive.google.com/file/d/11y5GmiCCW9O6AFQgSr_Gd-eE1zMU8YOS/view?usp=sharing
 
@@ -54,12 +59,31 @@ Follow up ask:
 - Permission: agreed to his answers and screenshots being kept in the repo, without his name, id or profile picture.
 
 ### Session 2
-- Date:
-- Tester, background:
-- Device and language:
-- Results:
-- Quote (with permission):
-- Rating:
+- Date: 15/12/2026
+- Tester: anonymous. Background: Undergraduate student in UAE
+- Device and language: Laptop, English. Remote: tasks sent by message, the tester screen-recorded about 4 minutes (face not recorded, name and profile picture hidden) and sent the video over WhatsApp, then answered 8 questions by text. Screenshots are in `Evidence/TesterB/screenshots/`.
+- Version tested: the live site on the test date, including the priority score, recovery status, field checks and field pack added after Session 1.
+- Evidence: [Evidence/TesterB](./Evidence/TesterB/)
+
+#### Video of tester using site : https://drive.google.com/file/d/1MODwdZ_siyI9ZgPFVuz7sMBc7BAeU8Rc/view?usp=sharing
+
+This session used a five-step walkthrough instead of the Session 1 task table, so it could cover the features added after Session 1: top-5 priority list and block page, the two map views, and the field check (finding "Not sure", note "TEST - please ignore", role "Student", contact box empty).
+
+| # | Question | Understood? | What they said |
+|---|---|---|---|
+| 1 | What is the site for, and who for? | Yes | "I think its a map showing how greenery across farming area in Liwa changed over the years. Its helpful for farm inspector and owners too" |
+| 2 | What does the big number next to each block mean? | Yes | "I think it is priority score out of 100, with 100 being most urgent to inspect." |
+| 3 | Which winter did the canopy fall, and is it recovering? | Yes | "Block #543. Lost by 2024, sudden loss. Recovery section shows still low, so there is no significant recovery yet." |
+| 4 | Do you understand the colours in "Change since 2020-21"? | Yes | Green gained greenery, beige no major change, orange and red lost, red the most. "Its great feature" |
+| 5 | After submitting the field check, what did you expect? Was the form confusing? | Yes | "It should appear on the site, with not yet reviewed tag. It was simple and straightforward form." |
+| 6 | How would you use the field-pack PDF on a farm visit? | Yes | "As a checklist. I can visiti each block, tick the options, note down observation. Its actually very useful with one page for each block." |
+| 7 | Most confusing thing? Anything to remove? | n/a | "Nothing much tbh. Took me close look to understand both view of map, but honestly its pretty easy to understand. If you want to add, you can add explanations of both, but honestly it might get ovee congested with too much info. Current version is great" |
+| 8 | Would an inspector or owner use it (1 to 5)? What would you need to see to trust the score? | n/a | "Definitely inspector would use this. Owner might use this, but i think this best for inspectors. 4.9/5 as current version completely rely on satellites, so once actual on field inspection data become available, this would be perfect" |
+
+- Result: answers to questions 1 to 6 matched what the site shows. Nothing to remove.
+- Rating: 4.9 out of 5 for inspectors.
+- Trust: wants real field inspection data before fully trusting the score. Same point as Session 1.
+- Permission: asked "May I quote your answer and keep ss of our chat anonymously for my project?" Answer: "Fine with me".
 
 ## Expert feedback
 
@@ -88,8 +112,10 @@ What I did with it:
 
 ## What changed because of testing
 
-| Date | Problem a tester hit | Change made | Commit |
-|---|---|---|---|
-| 11 Dec | Session 1: "worth clarifying what green score actually means and what collapsed refers to" | Plain definitions of "green score" and "collapsed" added to the overview, under the counts (English and Arabic) | |
-| Field-check form per block | Done 12 Dec |
-| 11 Dec | Session 1, task 5: the example coordinate shown on the site (23.147, 53.74) is not inside any farm block, so it opened the nearest block 138 m away | Example changed to 23.15, 53.74, which falls inside block #959 (English and Arabic hints, and task 5 of this script) | |
+| Date | Problem a tester hit | Change made |
+|---|---|---|
+| 11 Dec | Session 1: "worth clarifying what green score actually means and what collapsed refers to" | Plain definitions of "green score" and "collapsed" added to the overview, under the counts (English and Arabic) |
+| 11 Dec | Session 1, task 5: the example coordinate shown on the site (23.147, 53.74) is not inside any farm block, so it opened the nearest block 138 m away | Example changed to 23.15, 53.74, which falls inside block #959 (English and Arabic hints, and task 5 of the Session 1 script) |
+| 12 Dec | Session 1: "missing: ground level data" | Field-check form per block (photo, review flag, private contact, paged list, map triangles), results on the map, printable field pack |
+| 15 Dec | Session 2: the two map views took a close look to understand; the tester warned that more explanation could clutter the page | No change for now. Revisit if more people find the views unclear |
+
