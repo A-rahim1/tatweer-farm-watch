@@ -58,23 +58,16 @@ Answers are quoted as sent, including typos.
 ## Screenshots
 All screenshots of this session, in order.
 
-**B-01: Instructions for recording, and the start of the task list**
-![B-01 intro and recording setup](screenshots/B-01-intro-and-recording-setup.jpeg)
+![](screenshots/B-01-intro-and-recording-setup.jpeg)
 
-**B-02: Tasks 1 to 4 (open link, top 5, block page, the two map views)**
-![B-02 tasks 1 to 4](screenshots/B-02-tasks-1-to-4.jpeg)
+![](screenshots/B-02-tasks-1-to-4.jpeg)
 
-**B-03: Task 5 (find #543, add a field check), then "Done. I sent the video on whatsapp"**
-![B-03 task 5 and handover](screenshots/B-03-task-5-and-handover.jpeg)
+![](screenshots/B-03-task-5-and-handover.jpeg)
 
-**B-04: The eight follow-up questions**
-![B-04 follow-up questions](screenshots/B-04-follow-up-questions.jpeg)
+![](screenshots/B-04-follow-up-questions.jpeg)
 
-**B-05: Answers 1 to 5**
-![B-05 answers 1 to 5](screenshots/B-05-answers-1-to-5.jpeg)
+![](screenshots/B-05-answers-1-to-5.jpeg)
 
-**B-06: Answers 6 to 8**
-![B-06 answers 6 to 8](screenshots/B-06-answers-6-to-8.jpeg)
+![](screenshots/B-06-answers-6-to-8.jpeg)
 
-**B-07: Answers 7 and 8, and permission to quote anonymously ("Fine with me")**
-![B-07 answers 7 and 8 and permission](screenshots/B-07-answers-7-8-and-permission.jpeg)
+![](screenshots/B-07-answers-7-8-and-permission.jpeg)
