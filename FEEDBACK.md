@@ -10,6 +10,7 @@ Milestone 3 asks for the working core to be tested with at least 2 real people. 
 | Tester A (Session 1) | 11 Dec 2026 | Anonymous. BSc Agribusiness student | 8 tasks, then follow-up questions | 8 of 8 tasks without help. Usefulness **4.5/5** | [Evidence/TesterA](./Evidence/TesterA/) |
 | Tester B (Session 2) | 15/12/2026 | Anonymous. Undergraduate student | Screen-recorded 5-step walkthrough, then 8 questions | Answered all 8 questions correctly for what the site shows. Usefulness **4.9/5** for inspectors | [Evidence/TesterB](./Evidence/TesterB/) |
 | Written expert review (Feedback 1) | 11 Dec 2026 | Same person as Tester A | Read the live site, sent comments | 6 points, all acted on (see below) | [TESTING.md](./TESTING.md#expert-feedback) |
+| University review | 17 Dec 2026 | Ajita Nayar, Co-Chair, UNESCO Chair, Curtin University Dubai | Reviewed the project, sent 3 points | Demo checks labelled; farmer advice is a next step | [partnership/](./partnership/ajita-nayar-feedback.md) |
 | Al Dhafra entities (ADAFSA, EAD, UAEU, ICBA and others) | Requests sent 7 Dec | n/a | n/a | No replies recorded yet | `partnership/` |
 
 ## What both testers agreed on

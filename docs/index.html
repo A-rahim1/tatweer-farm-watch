@@ -443,6 +443,11 @@ const PK_AR={
  packNotes:"ملاحظات", packPhoto:"تم التقاط صورة", packEnter:"بعد الزيارة، سجّل النتيجة على الموقع:", packWarn:"لا تكتب أسماء أو أرقام هواتف. لا تصوّر أشخاصاً أو لوحات مركبات.",
  packNoCause:"يُظهر القمر الصناعي غطاءً أخضر أقل ولا يُظهر السبب، وهذا هو الغرض من الزيارة.", packPrevN:"الفحوصات الميدانية المسجلة لهذه الكتلة: {n}.", packPrevNone:"لا توجد فحوصات ميدانية مسجلة لهذه الكتلة بعد."
 };
+/* demo label for field checks */
+FC_EN.fcLead+=" Entries added before 20 December 2026 are demo entries (a simulation), not real farm visits.";
+FC_EN.fcOverNote+=" Entries added before 20 December 2026 are demo entries (a simulation), not real farm visits.";
+FC_AR.fcLead+=" الإدخالات المضافة قبل 20 ديسمبر 2026 تجريبية (محاكاة) وليست زيارات حقيقية للمزارع.";
+FC_AR.fcOverNote+=" الإدخالات المضافة قبل 20 ديسمبر 2026 تجريبية (محاكاة) وليست زيارات حقيقية للمزارع.";
 const T = {
   en:{ ...FC_EN, ...RV_EN, ...PK_EN, name:"Farm Watch", sub:"Al Dhafra", meta:"Liwa oasis · Sentinel-2 · winters 2020-2026", mapLbl:"Map of farm blocks",
     title:"Liwa oasis: farm canopy change", lead:"Each square is about 4 hectares of farmland. Colour shows satellite-measured canopy greenness, winter by winter.",
@@ -451,7 +456,7 @@ const T = {
     blocks:"farm blocks", collapsed:"Collapsed", other:"Not flagged", mapped:"Blocks mapped",
     note1:"Satellite estimate of green farm canopy. Liwa farms are mostly date palms, but the satellite sees all green cover, not palms alone. It is not a salinity reading, and it shows where canopy has fallen, not why.",
     valTitle:"Blind check",
-    val:"We compared 30 blocks with historical imagery, labelled before seeing the flags. 8 of 12 collapsed flags showed visible loss, and 8 of 9 visible losses were flagged. The sample is small and not random. Moderate falls (an earlier \"watch\" level) did not hold up, so they are not flagged.",
+    val:"We checked all 23 collapsed blocks and 29 other blocks against historical Google Earth imagery. 20 of the 23 collapsed blocks showed a major loss, compared with 4 of the 29 others. Major loss means plant cover dropped a whole class (green to sparse, or sparse to bare) or part of the plot was cleared. Side note: counting only whole-class drops, the figures are 14 of 23 and 2 of 29. For the first 30 blocks, partial clearing was judged from written notes after comparing with the flags. This is a small check against imagery, not field validation. Moderate falls (an earlier \"watch\" level) did not hold up, so they are not flagged.",
     note2:"Winter 2022 reads low across the whole area, so it is not used as the baseline.",
     note3:"Contains modified Copernicus Sentinel data (2020-2026).",
     back:"Back to overview", block:"Farm block", base:"2020-21 average", recent:"2025-26 average",
@@ -494,7 +499,7 @@ const T = {
     blocks:"كتلة مزرعة", collapsed:"انهيار", other:"غير مُعلَّمة", mapped:"الكتل المرسومة",
     note1:"تقدير من صور الأقمار الصناعية للغطاء النباتي الأخضر في المزارع. معظم مزارع ليوا نخيل تمر، لكن القمر الصناعي يرى كل الغطاء الأخضر وليس النخيل وحده. ليس قياساً للملوحة، ويوضّح أين تراجع الغطاء وليس السبب.",
     valTitle:"فحص أعمى",
-    val:"قارنّا 30 كتلة بصور تاريخية، وصُنّفت قبل الاطلاع على العلامات. أظهرت 8 من 12 علامة «انهيار» فقداناً ظاهراً، وكانت 8 من 9 حالات فقدان ظاهر مُعلَّمة. العينة صغيرة وغير عشوائية. التراجع المتوسط (مستوى «مراقبة» السابق) لم يثبت، لذلك لا يُعلَّم.",
+    val:"تحققنا من جميع الكتل المنهارة (23) ومن 29 كتلة أخرى بمقارنتها بصور Google Earth التاريخية. أظهرت 20 من 23 كتلة منهارة فقداناً كبيراً، مقابل 4 من 29 من الكتل الأخرى. الفقدان الكبير يعني تراجع الغطاء النباتي درجة كاملة (من أخضر إلى متناثر، أو من متناثر إلى أجرد) أو إزالة جزء من القطعة. ملاحظة: عند احتساب التراجع بدرجة كاملة فقط تصبح الأرقام 14 من 23 و2 من 29. في أول 30 كتلة، قُدّرت الإزالة الجزئية من الملاحظات المكتوبة بعد المقارنة بالعلامات. هذا فحص محدود بالصور وليس تحققاً ميدانياً. التراجع المتوسط (مستوى «مراقبة» السابق) لم يثبت، لذلك لا يُعلَّم.",
     note2:"قراءات شتاء 2022 منخفضة في كل المنطقة، لذلك لا تُستخدم كخط أساس.",
     note3:"يتضمن بيانات سنتينل من كوبرنيكوس بعد تعديلها (2020-2026).",
     back:"العودة إلى النظرة العامة", block:"كتلة مزرعة", base:"متوسط 2020-2021", recent:"متوسط 2025-2026",

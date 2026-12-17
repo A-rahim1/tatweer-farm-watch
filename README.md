@@ -4,6 +4,15 @@ Tatweer Hackathon Edition 2, Track 1 (Environment).
  
 **Live map:** https://a-rahim1.github.io/tatweer-farm-watch/ (English and Arabic)
  
+## Judge's guide
+1. Open the [live site](https://a-rahim1.github.io/tatweer-farm-watch/) and see the top 5 to inspect.
+2. Open [block #543](https://a-rahim1.github.io/tatweer-farm-watch/#block=543): when it was lost, priority and recovery.
+3. In the overview, open the Field pack for a printable site-visit sheet.
+
+**Proof:** 20 of 23 flagged blocks showed major loss in historical imagery, against 4 of 29 others (14 and 2 counting only whole-class drops) ([details](validation/validation_results.md)).
+**Feedback:** two student testers ([details](FEEDBACK.md)) and a [university review](partnership/ajita-nayar-feedback.md).
+**Limits:** canopy only, not salinity or cause. One oasis. Field checks are demo entries. No field validation.
+
 ## The problem
 - **Place:** Date farms across Al Dhafra, including the Liwa oasis (ADAFSA inspected about 2.35 million palms on 7,513 farms in the region).
 - **Group:** Agriculture and environment inspectors, who cannot visit every farm, and owners and managers of small and family date farms.
@@ -19,10 +28,11 @@ A free, public web map that uses open Sentinel-2 satellite images to show where 
 Liwa farms are mostly date palms, but the satellite sees all green cover, not palms alone. It does **not** measure salinity and cannot tell the cause of a loss.
  
 ## How well it works
-In a blind check of 30 stratified blocks, 8 of 12 collapsed flags showed visible loss in historical imagery, and 8 of 9 visible losses were flagged. The sample is small and not random. A softer "watch" level failed the check (0 of 6) and was removed. Loss dating was checked on 4 blocks, none contradicted. Details and failures: `validation/validation_results.md`.
- 
+All 23 flagged blocks and 29 others were checked against historical imagery. 20 of the 23 flagged blocks showed a major loss (a whole class drop, or part of the plot cleared), against 4 of the 29 others. Counting only whole-class drops: 14 of 23 and 2 of 29. For the first 30 blocks, partial clearing was judged from notes after the comparison. This is a small imagery check, not field validation. A softer "watch" level failed the first check and was removed. Loss dating was checked on 4 blocks, none contradicted. Details: `validation/validation_results.md`.
+
 ## Testing and feedback
 The working core was tested with two people in remote, screen-recorded sessions with written follow-up questions. Tester A finished 8 of 8 tasks without help and rated usefulness 4.5/5. Tester B finished the five-step walkthrough, answered all eight questions and rated usefulness 4.9/5 for inspectors, with the condition that real field data is added. Both ratings are self-reported from a very small sample.
+- University review with a response to each point: [partnership/](./partnership/ajita-nayar-feedback.md)
 - Overview of all feedback: [FEEDBACK.md](./FEEDBACK.md)
 - Videos, screenshots and session write-ups: [Evidence/](./Evidence/)
 - Task script and the changes it caused: [TESTING.md](./TESTING.md)
@@ -46,7 +56,7 @@ see [STATUS.md](./STATUS.md)
 - `validation/` how the flags were checked against historical imagery, including failures
 - `supabase/` database setup for field checks; contains no secrets
 - `FEEDBACK.md` overview of all tester and expert feedback; `Evidence/` videos, screenshots and write-ups of each test session; `TESTING.md` task script and changes made
-- `partnership/` feedback and letters from Al Dhafra entities (shared with permission)
+- `partnership/` reviews and any letters from institutions (shared with permission)
 - `AI_TOOLS.md` AI tools used and for what
 - `WHAT_EXISTS.md` existing monitoring work and how this differs
  
