@@ -12,7 +12,7 @@ Tatweer Hackathon Edition 2, Track 1 (Environment).
 **Proof:** 20 of 23 flagged blocks showed major loss in historical imagery, against 4 of 29 others (14 and 2 counting only whole-class drops) ([details](validation/validation_results.md)).
 **Feedback:** two student testers ([details](FEEDBACK.md)) and a [university review](partnership/ajita-nayar-feedback.md).
 **Limits:** canopy only, not salinity or cause. One oasis. Field checks are demo entries. No field validation.
-**Demo video (3 min):** [watch](To be added) · **Pitch deck:** [pitch_deck.pdf](./pitch_deck.pdf)
+**Demo video (3 min):** [watch](https://drive.google.com/file/d/1viFjKvgVAadxVqEWXwbDrH2WevJ6xwJ5/view?usp=sharing) · **Pitch deck:** [pitch_deck.pdf](./pitch_deck.pdf)
 
 ## The problem
 - **Place:** Date farms across Al Dhafra, including the Liwa oasis (ADAFSA inspected about 2.35 million palms on 7,513 farms in the region).
