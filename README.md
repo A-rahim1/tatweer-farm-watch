@@ -63,7 +63,6 @@ see [STATUS.md](./STATUS.md)
 - `data/` raw pipeline outputs (block statistics and the raw block map)
 - `docs/` the website (static, served by GitHub Pages); `docs/data/` holds the data the site reads
 - `validation/` how the flags were checked against historical imagery, including failures
-- `supabase/` database setup for field checks; contains no secrets
 - `FEEDBACK.md` overview of all tester and expert feedback; `Evidence/` videos, screenshots and write-ups of each test session; `TESTING.md` task script and changes made
 - `partnership/` reviews and any letters from institutions (shared with permission)
 - `AI_TOOLS.md` AI tools used and for what
