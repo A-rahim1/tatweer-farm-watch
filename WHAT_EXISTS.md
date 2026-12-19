@@ -35,6 +35,16 @@ What I could not find in the sources above, and what Farm Watch offers:
 ## What it does not do
 It does not name a cause, measure salinity, count palms, or replace a visit. It cannot tell a failed farm from a rotated or fallow field. A rise in greenness is not proof of repair.
 
+## Other Tatweer Edition 2 entries with similar methods
+Concurrent hackathon entries, not prior art. Checked on 19 Dec 2026 from each project's public README, which may have changed since.
+
+| Entry | What it does | How Farm Watch differs |
+|---|---|---|
+| WAHA (maazkhan-spec) | Sentinel-2 decline alerts for the Liwa crescent, 2017-2026, a "visit first" list and voice notes for farm workers | Farm Watch gives a dated loss year and sudden or gradual type per block, a priority score, recovery tracking, a printable field pack, and an imagery check of every flagged block |
+| Palm Water Twin (ameerkanbar) | Satellite-guided watering schedules per plot | Aimed at irrigation volume, not at finding where canopy was lost |
+| PALM Intelligence (Robel-Delelegn) | Per-palm inspection priorities for a farm the user registers | Per tree on registered farms; Farm Watch covers every mapped block with no registration |
+| Desert Sentinel (robinheera) | Sentinel-2 change detection for dumping and digging in open desert | Same family of method, but it deliberately excludes farm plots |
+
 ## Sources
 1. [Why Al Ain palm trees are being monitored by artificial intelligence, The National (Jan 2021)](https://www.thenationalnews.com/uae/environment/why-al-ain-palm-trees-are-being-monitored-by-artificial-intelligence-1.1148673)
 2. [Detecting and mapping mature, medium and young age date palms in the UAE, UAE University (2021)](https://research.uaeu.ac.ae/en/publications/detecting-and-mapping-mature-medium-and-young-age-date-palms-in-t/)

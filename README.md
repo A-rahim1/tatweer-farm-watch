@@ -68,6 +68,7 @@ see [STATUS.md](./STATUS.md)
 - `partnership/` reviews and any letters from institutions (shared with permission)
 - `AI_TOOLS.md` AI tools used and for what
 - `WHAT_EXISTS.md` existing monitoring work and how this differs
+- `FEASIBILTY.md` Feasibility and impact of farm watch
  
 ## Run the site locally
 ```
