@@ -45,6 +45,9 @@ Concurrent hackathon entries, not prior art. Checked on 19 Dec 2026 from each pr
 | PALM Intelligence (Robel-Delelegn) | Per-palm inspection priorities for a farm the user registers | Per tree on registered farms; Farm Watch covers every mapped block with no registration |
 | Desert Sentinel (robinheera) | Sentinel-2 change detection for dumping and digging in open desert | Same family of method, but it deliberately excludes farm plots |
 
+
+**Before this hackathon I found no free public tool giving dated farm canopy loss for the Liwa oasis. Some Edition 2 entries now overlap (see above). NDVI itself is not new.**
+
 ## Sources
 1. [Why Al Ain palm trees are being monitored by artificial intelligence, The National (Jan 2021)](https://www.thenationalnews.com/uae/environment/why-al-ain-palm-trees-are-being-monitored-by-artificial-intelligence-1.1148673)
 2. [Detecting and mapping mature, medium and young age date palms in the UAE, UAE University (2021)](https://research.uaeu.ac.ae/en/publications/detecting-and-mapping-mature-medium-and-young-age-date-palms-in-t/)
