@@ -21,6 +21,7 @@ Tatweer Hackathon Edition 2, Track 1 (Environment).
 - **University review (17 Dec):** from Ajita Nayar, UNESCO Chair, Curtin University Dubai ([partnership/](./partnership/ajita-nayar-feedback.md)). Her request to label demo field checks clearly is done on the site.
 - **Demo video and pitch deck added (18 Dec).**
 - **Judge's guide and `FEASIBILITY.md` added (19 Dec).**
+- **`JUDGES.md` added (19 Dec):** technical notes, data flow, what is new, and what is real versus demo.
 
 ## The problem
 - **Place:** Date farms across Al Dhafra, including the Liwa oasis (ADAFSA inspected about 2.35 million palms on 7,513 farms in the region).
