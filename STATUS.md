@@ -21,5 +21,4 @@
 | Feedback overview and test evidence (videos, screenshots, answers per tester) | Done 15 Dec: FEEDBACK.md and Evidence/ |
 | Demo notice: field checks on the site are a simulation (allowed by the organisers) | Done 15 Dec, in README |
 | Partnership / feedback | University review received 17 Dec (partnership/). No replies yet from Al Dhafra entities contacted 7 Dec |
-| Native Arabic review | Not started |
-| Demo video, deck | ongoing |
+| Demo video, deck | Done |

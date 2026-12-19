@@ -5,14 +5,22 @@ Tatweer Hackathon Edition 2, Track 1 (Environment).
 **Live map:** https://a-rahim1.github.io/tatweer-farm-watch/ (English and Arabic)
  
 ## Judge's guide
-1. Open the [live site](https://a-rahim1.github.io/tatweer-farm-watch/) and see the top 5 to inspect.
-2. Open [block #543](https://a-rahim1.github.io/tatweer-farm-watch/#block=543): when it was lost, priority and recovery.
-3. In the overview, open the Field pack for a printable site-visit sheet.
 
-**Proof:** 20 of 23 flagged blocks showed major loss in historical imagery, against 4 of 29 others (14 and 2 counting only whole-class drops) ([details](validation/validation_results.md)).
-**Feedback:** two student testers ([details](FEEDBACK.md)) and a [university review](partnership/ajita-nayar-feedback.md).
-**Limits:** canopy only, not salinity or cause. One oasis. Field checks are demo entries. No field validation.
-**Demo video (3 min):** [watch](https://drive.google.com/file/d/1viFjKvgVAadxVqEWXwbDrH2WevJ6xwJ5/view?usp=sharing) · **Pitch deck:** [pitch_deck.pdf](./pitch_deck.pdf)
+| Criterion | Where to look |
+|---|---|
+| **Working MVP** | [Live site](https://a-rahim1.github.io/tatweer-farm-watch/) · [Block #543](https://a-rahim1.github.io/tatweer-farm-watch/#block=543) · [Demo video (3 min)](https://drive.google.com/file/d/1viFjKvgVAadxVqEWXwbDrH2WevJ6xwJ5/view?usp=sharing) · [Pitch deck](./Pitch_Deck.pdf) · Try: open the top 5, click a block, open "Field pack" |
+| **Problem and fit** | [The problem](#the-problem): ADAFSA inspected 7,513 farms in Al Dhafra, and inspectors cannot visit them all. Users: inspectors first, owners and managers second |
+| **Evidence from real users** | [FEEDBACK.md](./FEEDBACK.md) (two testers, university review, what changed) · [Evidence/](./Evidence/) (recordings and screenshots) · [TESTING.md](./TESTING.md) · [Blind check against imagery](./validation/validation_results.md): 20 of 23 flagged blocks showed major loss, against 4 of 29 others (14 and 2 counting only whole-class drops) |
+| **Novelty** | [WHAT_EXISTS.md](./WHAT_EXISTS.md): what exists, and how this differs |
+| **Feasibility and impact** | [FEASIBILITY.md](./FEASIBILITY.md): who runs it, what it costs, who benefits |
+| **Partnership (bonus)** | [University review, Ajita Nayar](./partnership/ajita-nayar-feedback.md). This is feedback received, not an agreement. No Al Dhafra entity has replied yet |
+| **Limits** | Canopy only, not salinity or cause. One oasis. Field checks are demo entries. No field validation |
+
+## Changes since Milestone 3
+- **Blind check completed (17 Dec):** all 23 flagged blocks and 29 others are now checked (it was 12 flagged and 18 others). Result: 20 of 23 flagged blocks showed major loss, against 4 of 29 others. The rules and sample were committed before labelling ([validation/round2/](./validation/round2/)).
+- **University review (17 Dec):** from Ajita Nayar, UNESCO Chair, Curtin University Dubai ([partnership/](./partnership/ajita-nayar-feedback.md)). Her request to label demo field checks clearly is done on the site.
+- **Demo video and pitch deck added (18 Dec).**
+- **Judge's guide and `FEASIBILITY.md` added (19 Dec).**
 
 ## The problem
 - **Place:** Date farms across Al Dhafra, including the Liwa oasis (ADAFSA inspected about 2.35 million palms on 7,513 farms in the region).
