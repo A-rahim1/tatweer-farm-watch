@@ -63,4 +63,4 @@ What else exists, including similar hackathon entries: [WHAT_EXISTS.md](./WHAT_E
 | Cause of any loss, salinity | Not measured. The satellite shows canopy only |
 
 ## Repository history
-33 commits from 6 to 19 December 2026, all from the registered team member. The history shows the early prototype, the fixes after testing (definitions, example coordinate, priority score, field checks, recovery, field pack) and the later checks.
+35 commits from 6 to 19 December 2026, all from the registered team member. The history shows the early prototype, the fixes after testing (definitions, example coordinate, priority score, field checks, recovery, field pack) and the later checks.
